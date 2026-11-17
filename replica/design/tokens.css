@@ -1,0 +1,77 @@
+/* FounderOS clone design tokens — dark is the default theme.
+   Source of truth: replica/design/tokens.json. /replica-brand changes values here + there, nothing else. */
+
+:root {
+  --color-bg: #121316;
+  --color-surface: #1f2126;
+  /* Milestone-1 addition (replica-build): one step above surface, for the auth card icon tile. */
+  --color-surface-2: #26282e;
+  --color-border: #2e3137;
+  --color-border-input: #626a72;
+  --color-text: #f3f5f7;
+  --color-text-muted: #a2a8b0;
+  --color-accent: #f2b554;
+  --color-on-accent: #191405;
+  --color-danger: #f98d8d;
+  --color-success: #63c98f;
+  --color-warning: #f5c069;
+
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-xs-size: 12px;    --text-xs-line: 16px;   --text-xs-weight: 500;
+  --text-sm-line: 20px;    --text-sm-weight: 400;
+  --text-base-line: 24px;  --text-base-weight: 400;
+  --text-lg-size: 20px;    --text-lg-line: 28px;   --text-lg-weight: 600;
+  --text-xl-size: 28px;    --text-xl-line: 34px;   --text-xl-weight: 600;
+  --text-display-size: 40px; --text-display-line: 44px; --text-display-weight: 700;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, .25), 0 8px 24px rgba(0, 0, 0, .35);
+  --shadow-pop: 0 16px 48px rgba(0, 0, 0, .45);
+
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-ease: cubic-bezier(.2, .8, .2, 1);
+
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+
+  /* Milestone-1 additions (replica-build): auth card width, splash bar. */
+  --layout-card-w: 440px;
+  --splash-bar-w: 88px;
+}
+
+/* sm (14px) and base (16px) sizes: --text-sm-size / --text-base-size are 14px and 16px. */
+:root {
+  --text-sm-size: 14px;
+  --text-base-size: 16px;
+}
+
+/* 4-base spacing scale: 1 unit = 4px, up to 16 (64px). */
+:root {
+  --space-0: 0;      --space-1: 4px;    --space-2: 8px;    --space-3: 12px;
+  --space-4: 16px;   --space-5: 20px;   --space-6: 24px;   --space-8: 32px;
+  --space-10: 40px;  --space-12: 48px;  --space-16: 64px;
+}
+
+[data-theme="light"] {
+  --color-bg: #f7f8f9;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f3f5;
+  --color-border: #e2e5e9;
+  --color-border-input: #5f6670;
+  --color-text: #16181c;
+  --color-text-muted: #5b6470;
+  --color-accent: #a05e0d;
+  --color-on-accent: #ffffff;
+  --color-danger: #b3372f;
+  --color-success: #17663f;
+  --color-warning: #8a5d18;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, .06), 0 8px 24px rgba(16, 24, 40, .10);
+  --shadow-pop: 0 16px 48px rgba(16, 24, 40, .16);
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+}

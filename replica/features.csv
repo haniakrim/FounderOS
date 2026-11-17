@@ -1,0 +1,38 @@
+Boot splash with brand mark,boot,must,yes,yes,CrewOS text mark + accent bar at boot; real logo pending /replica-brand
+Session gate while auth resolves,shell,must,yes,partial,2.2s gate stub routes to /login; real session check waits for /replica-backend
+Sign in with Google OAuth,auth,must,yes,no,S03; links to /api/auth/google/start
+Sign in with passkey,auth,should,yes,no,screenshot S03 button
+Sign in with email + password,auth,must,yes,partial,"form + reveal built; fake session layer, no storage yet"
+Forgot password flow,auth,must,yes,no,S03 link to /forgot-password; screen not recorded helper link stub only
+Magic-link sign-in (email only),auth,must,yes,partial,swap link exists; verify is fake
+Theme toggle dark/light/system,shell,must,yes,yes,"system/dark/light, persists to founderos.clone.theme, dark default"
+Email-first company signup,onboarding,must,yes,partial,signup card + fake link step
+Post-auth redirect back to target route,auth,must,yes,partial,routes to /name-company; ?next= not wired yet
+Company dashboard (company-now),workspace,must,gated,partial,agent roster + run timeline; departments screen later
+Operator view / presence,workspace,could,gated,unknown,chunk operator
+Activity timeline,workspace,should,gated,partial,"run-event timeline only, kinds + state labels"
+Cloud computers (machines) screen,compute,must,gated,unknown,"chunk machines; ""up to 100 computers"" (third-party, biased)"
+Sandbox compute frames,compute,should,gated,unknown,"*.sandbox.miosa.ai iframes in CSP; ""250 sandboxes"""
+Machine provisioning pipeline,compute,should,gated,unknown,chunk provisioning; infra-heavy
+Agent roster with skills,agents,must,yes,yes,3 seeded agents with skill chips + status
+Agent task lanes,agents,must,yes,no,"README """"task lanes"""""
+Agent run history,agents,must,yes,partial,latest run + its events; full history list pending
+Write-your-own agents (custom code),agents,should,yes,no,"Nautis """"agents you write yourself"""""
+Unified inbox per channel,comms,must,yes,no,"README; IMAP/SMTP, Slack, WhatsApp"
+Client funnel,crm,must,yes,no,README
+Task board,workspace,must,yes,no,"Nautis """"task board"""""
+Knowledge core (AI context from company knowledge),ai,must,yes,no,"README G-Brain + Obsidian; Nautis ""knowledge core"""
+Finance view,finance,should,yes,no,"Nautis """"Finance view with Stripe and PayPal connectors"""""
+Social accounts + campaigns,growth,should,yes,no,README social accounts + campaigns
+Brand deals,growth,should,yes,no,README + Nautis
+Content Lab,growth,could,yes,no,Nautis mention
+AdPilot,growth,could,yes,no,Nautis mention
+In-app roadmap page,meta,could,gated,unknown,"/glados/roadmap behind login; third-party claim of 15/22 shipped, unverified"
+White-label rename + restyle,branding,could,yes,no,"Nautis """"rename restyle and run it as your own"""""
+Integrations surface,integrations,should,gated,unknown,"README list (Notion, Stripe, PayPal, Wise, Beehiiv, ManyChat, Meta Ads, Fathom, Plaud, Wispr); hosted parity assumed"
+AI model gateway with capacity,billing,should,gated,unknown,Business plan managed compute; waitlist
+Business managed hosting,infra,skip,skip,skip,their infrastructure — own hosting instead
+Miosa backend + websocket protocol,infra,skip,skip,skip,owned system; build your own API
+Skool community + done-for-you service,company,skip,skip,skip,"services and network, not product"
+Third-party connector credentials/data,integrations,skip,skip,skip,user data is theirs
+LLM spend (est. $100–200/mo),ops,skip,skip,skip,"operating cost, not a feature"
