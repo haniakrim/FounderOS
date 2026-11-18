@@ -1,0 +1,48 @@
+{
+  "mode": "layout",
+  "original": {
+    "width": 1800,
+    "height": 946
+  },
+  "clone": {
+    "width": 1800,
+    "height": 946
+  },
+  "compared_at": {
+    "width": 480,
+    "height": 252
+  },
+  "height_delta_pct": 0.0,
+  "score": 27.4,
+  "verdict": "different",
+  "regions": [
+    {
+      "x": 150,
+      "y": 0,
+      "w": 1650,
+      "h": 750,
+      "cells": 32,
+      "where": "top centre"
+    },
+    {
+      "x": 0,
+      "y": 600,
+      "w": 150,
+      "h": 346,
+      "cells": 3,
+      "where": "bottom left"
+    },
+    {
+      "x": 1650,
+      "y": 750,
+      "w": 150,
+      "h": 150,
+      "cells": 1,
+      "where": "bottom right"
+    }
+  ],
+  "files": {
+    "original": "replica/screens/S16-workflows.png",
+    "clone": "replica/clone-screens/S16-workflows.png"
+  }
+}

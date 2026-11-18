@@ -14,7 +14,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary: "bg-accent text-on-accent hover:brightness-105",
   quiet: "bg-surface text-text border border-border hover:border-border-input",
-  ghost: "text-text-muted hover:text-text",
+  ghost: "text-muted hover:text-text",
   danger: "bg-danger text-on-accent hover:brightness-105",
 };
 

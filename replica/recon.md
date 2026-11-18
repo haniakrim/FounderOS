@@ -2,169 +2,67 @@
 ontology: true
 type: reference
 domain: replica
-summary: Recon map of the hosted FounderOS platform at founderos.sh, built from public pages only (no login)
-tags: [replica, founderos, recon, saas, auth]
+summary: Complete recon map of https://founderos.sh — public screens (S01–S04) plus all signed-in screens (S05–S19) recorded via the operator's Chrome session
+tags: [replica, founderos, recon, saas, auth, workforce]
 status: active
 discovered: 2026-11-18
-verified: false
+verified: true
 workspace: match-co-founder-os
-related: []
+related: [architecture.md, features.csv]
 ---
 
-# Recon map: FounderOS hosted platform (web)
+# Recon map: FounderOS hosted platform (`https://founderos.sh`)
 
-Scope: the hosted FounderOS Business web app (auth + company workspace shell). The
-MIT open-source self-host product (Next.js 14 + SQLite, in this workspace's repo) is a
-close cousin and is used as secondary evidence; the hosted app itself is a separate,
-newer React SPA (Vite/Rolldown + TanStack Router/Query + Radix, backend `api.miosa.ai`).
-
-For: the user building their own version of the product.
-
-Date: 2026-11-18
-
-Rules note: recon used public pages and third-party public pages only. No login, no
-JS bundles read, no network bodies captured. Screenshots in `replica/screens/` are
-reference only and must never ship.
+Scope: the hosted FounderOS Business web app (`founderos.sh`), supplemented by its open-source self-host sibling (`Bennettxai/FounderOS`). All gated screens (`S05`–`S19`) were inspected read-only at human speed in the operator's signed-in Chrome session (`2026-11-19`) with zero private JS bundle inspection or private API traffic copying. Screenshots in `replica/screens/` are reference only and never ship.
 
 ## Sources
 
 | # | source | URL | notes |
 | --- | --- | --- | --- |
-| 1 | Live app shell | https://founderos.sh/ | HTML head + boot splash; chunk names reveal feature modules (machines, provisioning, operator, timeline, company-now, status-badge) |
-| 2 | Sign-in screen | https://founderos.sh/login | Rendered + screenshot (S02). Full auth matrix observed |
-| 3 | Signup screen | https://founderos.sh/signup | Rendered + screenshot (S03). Magic-link onboarding |
-| 4 | Waitlist page | https://founderos.sh/waitlist | Loads to session-gate state only; Business-plan waitlist per third-party |
-| 5 | Gated route test | https://founderos.sh/glados/roadmap | Redirects to `/login?next=/glados/roadmap`; roadmap exists behind auth |
-| 6 | CSP headers | same | `wss://api.miosa.ai`, `*.sandbox.miosa.ai` frames: websocket app + sandboxed compute frames |
-| 7 | GitHub README | https://github.com/Bennettxai/FounderOS | Public docs of the self-host sibling: module + integration list |
-| 8 | Nautis comparison page | https://getnautis.com/compare/nautis-vs-founderos-sh | Third-party, competitor-written (biased); feature + Business-compute claims |
-| 9 | Skool community | https://www.skool.com/foundeross/about | Positioning ("Run your company", AI context, SOPs), Premium $97/mo |
-| 10 | This workspace repo docs | CLAUDE.md (local) | Confirms product family, demo mode, integrations env |
+| 1 | Live app shell & Company now | `https://founderos.sh/` | Signed-in home (`S01`, `S05`), All tools drawer (`S05b`), onboarding 4-step checklist |
+| 2 | Sign-in screen | `https://founderos.sh/login` | Public auth card (`S02`): Google, passkey, email+password, magic link |
+| 3 | Signup screen | `https://founderos.sh/signup` | Email-first magic-link onboarding (`S03`) |
+| 4 | Signed-in Workforce screens | `https://founderos.sh/team-map`, `/people`, `/agents`, `/runs`, `/spend`, `/timeline` | Reference screenshots `S06`–`S11` recorded |
+| 5 | Signed-in Build & Company screens | `https://founderos.sh/approvals`, `/billing`, `/settings/ai-keys`, `/knowledge-base`, `/workflows`, `/projects`, `/settings`, `/settings/audit-log` | Reference screenshots `S12`–`S19` recorded; live pricing `$50 / $150 / $500` observed on `/billing` |
+| 6 | GitHub README & issues | `https://github.com/Bennettxai/FounderOS` | Self-host sibling modules (inbox, client funnel, tasks, finance, social) |
+| 7 | Nautis comparison | `https://getnautis.com/compare/nautis-vs-founderos-sh` | Third-party feature & cost comparison |
+| 8 | Skool community | `https://www.skool.com/foundeross/about` | Community & positioning |
 
 ## Core loop
 
-A founder signs in to their company workspace where departments (comms inbox, client
-funnel, tasks, finance, social) run alongside AI agents on cloud computers/sandboxes;
-the operator steers runs and knowledge becomes AI context. (Inferred; post-login UI not
-observed. Highest confidence from the app's own footer: "cloud computers, sandboxes
-and agents for your company".)
+An operator signs in to their company workspace (`Company now`), invites teammates with role & monthly spending caps (`People`), configures playbooks in the `Knowledge base`, runs or schedules `Agents` & `Workflows` across company operations (inbox, pipeline, tasks, finance), reviews runs over limits in `Approvals`, and tracks every dollar and change in `Spend`, `Timeline`, and `Audit log`.
 
-## Screens
+## Complete Screen Inventory (`S01`–`S19`)
 
-| ID | screen | route / how to reach | purpose | key components | states seen |
+| ID | screen | route | purpose | key components | states seen |
 | --- | --- | --- | --- | --- | --- |
-| S01 | Boot splash | `/` before hydration | Brand + loading | logo mark, "FounderOS" wordmark, indeterminate bar, dark bg | loading |
-| S02 | Session gate | `/`, `/waitlist` (during session check) | Resolve auth before routing | status "Checking your session", toast region | spinning (both visits, 20s+) |
-| S03 | Sign in | `/login` (also `<gated>?next=`) | Auth: Google, passkey, email+password, magic link | centered card, Google button, passkey button, 2 inputs + password eye, primary pill CTA, forgot link, theme toggle, footer | empty (screenshot) |
-| S04 | Create company | `/signup` | Magic-link signup; email first, name company after link | email input, "Email me a link" button, sign-in link, footer | empty (screenshot) |
-| S05+ | Gated product screens | unknown (e.g. `/glados/roadmap`, waitlist post-auth) | dashboards, machines/computers, provisioning, operator, timeline | status-badge, company-now (chunk evidence) | NOT SEEN — login required |
+| `S01` | Boot splash | `/` pre-hydration | Brand mark + indeterminate bar | wordmark, bar | loading |
+| `S02` | Sign in | `/login` | Google, passkey, email+password, magic link | AuthCard, quiet buttons, reveal input, pill CTA | empty (`S02-login.png`) |
+| `S03` | Create company | `/signup` | Magic-link signup -> name company | AuthCard, email input, pill CTA | empty (`S03-signup.png`) |
+| `S04` | Session gate | `/` during auth check | Resolve session before routing | status text, toast region | spinning |
+| `S05` | Company now | `/` (signed in) | Greeting, live strip (`Right now`), 4-step setup checklist, `All tools` drawer | sidebar (12 links), `All tools` dialog (23 tools), status banner | provisioning delayed banner + empty (`S05-company-now.png`, `S05b-all-tools.png`) |
+| `S06` | Team map | `/team-map` | Live canvas of people, agents, machines | header actions, empty CTA | empty (`S06-team-map.png`) |
+| `S07` | People | `/people` | Members, invites, roles, monthly caps | filter comboboxes, sortable table, Invite modal trigger | 1 owner row (`S07-people.png`) |
+| `S08` | Agents | `/agents` | Roster of AI agents, outcomes summary, `Run an agent` | outcome counters, agent cards | 2 agents (`S08-agents.png`) |
+| `S09` | Runs | `/runs` | Every agent run (failed & waiting first) | header CTA, empty state | empty (`S09-runs.png`) |
+| `S10` | Spend | `/spend` | Weekly chart/table, monthly budget (80% amber / 100% stop), spend by person, CSV export | week pager, chart/table tabs, person table, CSV link | card-required banner + unknown spend (`S10-spend.png`) |
+| `S11` | Timeline | `/timeline` | Filterable chronological event stream | person/machine/agent filters, kind pills | empty (`S11-timeline.png`) |
+| `S12` | Approvals | `/approvals` | `Needs approval` / `Decided` tabs + `$5` per-run & `$20` daily agent limits | tabs, approval table, limit inputs | empty queue + `$5/$20` defaults (`S12-approvals.png`) |
+| `S13` | Billing | `/billing` | Plan selection (`Starter $50`, `Pro $150`, `Scale $500`), payment card, invoices | 3 plan cards, invoice table | no plan / card required (`S13-billing.png`) |
+| `S14` | AI keys | `/settings/ai-keys` | BYOK encrypted model keys (Anthropic, OpenAI, OpenRouter, DeepSeek, Mistral...) | billing toggle switch, 7 provider rows (`Not set`) | unconfigured (`S14-ai-keys.png`) |
+| `S15` | Knowledge base | `/knowledge-base` | Searchable company memory read by agents | empty state CTA, 30-day trash section | empty (`S15-knowledge-base.png`) |
+| `S16` | Workflows | `/workflows` | Saved repeatable agent tasks (manual or scheduled) | workflows table, `New workflow` CTA | empty (`S16-workflows.png`) |
+| `S17` | Projects | `/projects` | Group work, databases, files, and apps | sortable projects table | empty (`S17-projects.png`) |
+| `S18` | Settings | `/settings` | Company name, timezone, external-action switches, idle/run limits, delete company | switches, inputs, danger delete section | populated defaults (`S18-settings.png`) |
+| `S19` | Audit log | `/settings/audit-log` | Immutable `When | Who | What happened` log | 3-column table | 8 real provisioning/auth events (`S19-audit-log.png`) |
 
-States not recorded (need the user's own account on founderos.sh): logged-in dashboard,
-agents/machines screens, roadmap, error/empty states, mobile.
+## Observed Friction on Original (`founderos.sh`, `2026-11-19`)
 
-## Flows
+1. **Provisioning hang on home screen:** `"Setting up your workspace is taking longer than usual"` + `"Could not load this — The machine list could not be loaded"` inside `All tools`.
+2. **Hard paywall before first run:** `"No plan yet · add a card to start machines and agents"` — minimum plan is **Starter `$50/mo`** (`Pro $150/mo`, `Scale $500/mo`), with zero free tier to test an agent.
+3. **20s+ session-gate delay** observed on unauthenticated `/` and `/waitlist`.
 
-```
-F01 Sign in
-    S01/S02 -> S03 -> (gated app screen)
-    happy path clicks: 2 (fill email, fill password, press Sign in = 2-3)
-    edge: magic-link email round-trip; passkey; Google popup; forgot password; wrong password
-F02 Create company
-    S02 -> S04 -> email link (external) -> name company -> app
-    happy path clicks: 1 + one click in the email link
-    edge: email already used; expired link
-F03 Open a gated route while signed out
-    any route -> /login?next=<route> -> return to route after auth
-    happy path clicks: 0 (automatic)
-    edge: session check hangs (observed on / and /waitlist for 20s+)
-```
+## Out of scope (`skip` in `features.csv`)
 
-## Components
-
-| component | variants | states | used on |
-| --- | --- | --- | --- |
-| Button | pill primary (light fill), full-width quiet (dark), icon-only | default, focus ring on inputs | S02, S03 |
-| Input | rounded, dark, focus ring; password with reveal (eye) toggle; helper link right-aligned (Forgot password?) | empty, focused | S02 |
-| Card | centered auth card, ~440px, dark surface | S02 |
-| Banner/header | logo left, Theme toggle right | S02, S03 |
-| Footer | "FounderOS Business · cloud computers, sandboxes and agents for your company" | S02, S03 |
-| Link | inline, underlined | S02, S03 |
-| Toast region | "Notifications" aria region | all |
-| Splash | logo + indeterminate bar in `#root` before app mounts | S01 |
-| Theme | dark default; light/system; stored at `localStorage["founderos.theme"]` | all |
-| Badge / status-badge | chunk module present (post-login; variant list not seen) | gated |
-| Icons | lucide-style stroke (x, check, eye) | S02 |
-
-## Inferred data model
-
-```
-Company   id, name, created_at
-          evidence: /signup copy "We email you a link, then you name your company"
-          confidence: high (hosted multi-tenant)
-Operator  id, company_id, email; auth: google oauth, password hash, passkey credentials, magic-link token
-          evidence: S03 auth matrix (Google, passkey, email+password, magic link)
-          confidence: high
-Session   id, operator_id, expires_at
-          evidence: "Checking your session", `?next=` redirect on gated routes
-          confidence: high
-Machine   id, company_id, status (provisioning | running | stopped)
-          evidence: app chunk `machines`, `provisioning`; "up to 100 computers" (third-party)
-          confidence: medium (hosted term) / guess (fields)
-Sandbox   id, machine_id, served in iframe at *.sandbox.miosa.ai
-          evidence: CSP frame-src; "250 sandboxes" (third-party)
-          confidence: medium / guess
-Agent     id, company_id, name, skills[], status; lanes, run history
-          evidence: README (roster, task lanes, run history) + Nautis (skills)
-          confidence: medium (sibling product) / guess (hosted fields)
-Run       id, agent_id, status, started_at, timeline of actions
-          evidence: chunks `timeline`, `operator`; README "run history"
-          confidence: medium / guess
-Inbox     channel + message (IMAP/SMTP, Slack, WhatsApp per README)
-          evidence: README, Nautis "one inbox for every channel"
-          confidence: medium
-Deal/Client (client funnel), Social account, Campaign, Brand deal, Finance entry (Stripe/PayPal)
-          evidence: README/nautis; hosted parity assumed
-          confidence: guess for hosted
-Roadmap item (shipped | planned)
-          evidence: /glados/roadmap behind login; third-party claim "15/22 shipped" (unverified)
-          confidence: guess
-```
-
-Relationships: Company 1-n Operator; Company 1-n Machine 1-n Sandbox;
-Company 1-n Agent 1-n Run; Company 1-n (Inbox | Deal | SocialAccount | Campaign |
-BrandDeal | FinanceEntry).
-
-## Feature matrix
-
-See `features.csv`. Must: 18, should: 10, could: 5, skip: 5 (38 rows; `original` column holds yes / gated / skip — gated = rendered evidence exists but the screen itself was not seen without login).
-
-## Out of scope (cannot or should not be cloned)
-
-- The Miosa backend and its websocket protocol (`wss://api.miosa.ai`) — owned infra.
-- Sandbox/cloud-computer execution (remote browsers in `*.sandbox.miosa.ai` iframes) —
-  real infrastructure (hosting, isolation), not code.
-- Google OAuth app credentials/theirs; your clone uses its own client IDs.
-- The Skool community/network (331 members) and the done-for-you service ($5,800 claim).
-- LLM gateway spend (third-party estimate $100–200/mo for a running instance).
-- Third-party connector data and credentials (Stripe, PayPal, IMAP, Notion, Slack…).
-- Business-plan managed hosting (behind waitlist; unfilled promise on their side too).
-
-## Size
-
-Screens seen: 4 (public) + ~15 gated screens evidenced without render.
-Flows: 3 public (F01 auth, F02 signup, F03 gated redirect).
-Entities: 10+ inferred, half guesses pending a logged-in session.
-
-Hard parts: (1) cloud computers/sandbox isolation — hosting-level problem;
-(2) the realtime websocket app protocol on `api.miosa.ai`; (3) provisioning
-pipeline; (4) multi-tenant auth with four auth methods.
-
-Size: **L** for a hosted twin (compute infra dominates). **M** if the clone is the
-single-operator self-host shape (Next.js + SQLite, no compute infra) — that shape
-already exists here as the MIT repo; a UI-parity rebuild is the realistic slice.
-
-## Next step
-
-`/replica-architect` (turn this map into a schema + stack plan). Before that, deciding
-with a logged-in session would pin the gated screens: open the app with the user's own
-account present, capture the dashboard/machines/agents screens, then re-run architect.
+- Remote Linux VM / remote browser desktop infrastructure (`Sandboxes`, `Computers`, `Desktops`, `Machine provisioning`) — cloud VM hosting layer, replaced by fast in-process step-capped agent runs.
+- Proprietary `api.miosa.ai` backend & Skool community/done-for-you consulting.

@@ -1,0 +1,20 @@
+node_modules/
+.next/
+.next-*/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Local SQLite database and WAL files — never commit runtime data
+data/
+*.db
+*.db-*
+
+# Secrets — never commit real credentials; only .env.example is tracked
+.env
+.env.local
+.env.*.local
+
+# Playwright test artifacts
+playwright-report/
+test-results/

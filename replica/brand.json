@@ -1,0 +1,22 @@
+{
+  "brand": "Kovanel",
+  "domain": "kovanel.com",
+  "avoid": [
+    "FounderOS",
+    "Founder OS",
+    "GladOS",
+    "Miosa",
+    "CrewOS"
+  ],
+  "domains": [
+    "founderos.sh",
+    "miosa.ai",
+    "sandbox.miosa.ai"
+  ],
+  "colors": [
+    "#a3c2f2",
+    "#8fb8f8",
+    "#f2b554",
+    "#a05e0d"
+  ]
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Building2 } from "lucide-react";
 import { AppHeader } from "@/components/ui/AppHeader";
@@ -11,10 +11,33 @@ import { TextLink } from "@/components/ui/TextLink";
 
 export default function NameCompanyPage() {
   const router = useRouter();
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    router.replace("/dashboard");
+    if (pending) return;
+    setPending(true);
+    setError(null);
+
+    const name = String(new FormData(event.currentTarget).get("companyName") ?? "").trim();
+    try {
+      const res = await fetch("/api/auth/magic-link/name-company", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name }),
+      });
+      const data = (await res.json()) as { error?: string; redirectTo?: string };
+      if (!res.ok) {
+        setError(data.error ?? "Could not save company name.");
+        setPending(false);
+        return;
+      }
+      router.replace(data.redirectTo || "/dashboard");
+    } catch {
+      setError("Network error while creating workspace.");
+      setPending(false);
+    }
   }
 
   return (
@@ -25,10 +48,11 @@ export default function NameCompanyPage() {
           icon={Building2}
           titleId="name-company-title"
           title="Name your company"
-          subtitle="This is the workspace your agents and inboxes live under."
+          subtitle="Your agents, inbox channels, deals, and ledger records belong to this workspace."
+          error={error ? { id: "name-company-error", text: error } : undefined}
           footer={
             <TextLink href="/login" variant="standalone">
-              Sign in with a password instead
+              Switch account
             </TextLink>
           }
         >
@@ -40,10 +64,10 @@ export default function NameCompanyPage() {
               label="Company name"
               required
               autoComplete="organization"
-              placeholder="For example, North Star Studio"
+              placeholder="For example, Harborline Studio"
             />
-            <Button type="submit" variant="primary" size="lg">
-              Open the workspace
+            <Button type="submit" variant="primary" size="lg" loading={pending}>
+              Open workspace
             </Button>
           </form>
         </AuthCard>

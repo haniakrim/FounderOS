@@ -1,0 +1,316 @@
+{
+  "_about": "Themes reviews.py sorts feedback into for the FounderOS / solo-company workspace + AI agents category. Patterns are Python regular expressions, matched case-insensitively against the review text. kind is complaint (something users hate) or request (something users want that is missing).",
+  "request_patterns": [
+    "\\bi wish\\b",
+    "\\bplease add\\b",
+    "\\bwould be (nice|great|good|helpful)\\b",
+    "\\bwould love\\b",
+    "\\bneeds? (a|an|the|to|more)\\b",
+    "\\bno way to\\b",
+    "\\bthere'?s no (way|option|mechanism)\\b",
+    "\\b(can'?t|cannot|unable to) (even )?(add|change|edit|set|choose|export|import|customi[sz]e|connect|undo|delete|turn off|cancel)\\b",
+    "\\b(missing|lacks|lacking)\\b",
+    "\\bdoesn'?t (have|support|let|allow|respect)\\b",
+    "\\bif only\\b",
+    "\\bfeature request\\b",
+    "\\bwhy (can'?t|isn'?t|doesn'?t)\\b",
+    "\\bshould (export|allow|support|require)\\b"
+  ],
+  "themes": [
+    {
+      "id": "pricing",
+      "label": "Price, per-seat traps and hidden AI running costs",
+      "kind": "complaint",
+      "patterns": [
+        "\\bexpensive\\b",
+        "\\boverpriced\\b",
+        "\\bpric(e|es|ey|ing)\\b",
+        "\\bpaywall",
+        "\\bsubscription\\b",
+        "\\bper[ -](month|seat|user)\\b",
+        "\\bseat[- ]based\\b",
+        "\\bfree (plan|tier|version)\\b",
+        "\\bupgrade(s)? to\\b",
+        "\\bpop-up upgrades\\b",
+        "\\bpremium\\b",
+        "\\bnot worth\\b",
+        "\\bcost(s|ly)?\\b",
+        "\\b\\$100 to \\$200 a month\\b"
+      ]
+    },
+    {
+      "id": "billing",
+      "label": "Billing, hard-to-cancel plans and contract lock-in",
+      "kind": "complaint",
+      "patterns": [
+        "\\bcharged\\b",
+        "\\brefund",
+        "\\bcancel(l?ing|l?ed|lation)?\\b",
+        "\\bauto.?renew",
+        "\\bhidden (fee|charge)",
+        "\\bbilling\\b",
+        "\\bscam\\b",
+        "\\bcredit card\\b",
+        "\\block(ed)? (you )?(in|on)\\b"
+      ]
+    },
+    {
+      "id": "bugs",
+      "label": "Bugs, crashes and broken production builds",
+      "kind": "complaint",
+      "patterns": [
+        "\\bcrash(es|ed|ing)?\\b",
+        "\\bbugs?\\b",
+        "\\bbuggy\\b",
+        "\\bglitch",
+        "\\bfreez(e|es|ing)\\b",
+        "\\bbroken\\b",
+        "\\b(doesn'?t|does not|stopped) work",
+        "\\bnot working\\b",
+        "\\berrors?\\b",
+        "\\bbuild failed\\b",
+        "\\bflaky\\b"
+      ]
+    },
+    {
+      "id": "performance",
+      "label": "Slow, laggy and heavy workspaces",
+      "kind": "complaint",
+      "patterns": [
+        "\\bslow\\b",
+        "\\blag(gy|s)?\\b",
+        "\\bloading\\b",
+        "\\btakes (forever|lots of time)\\b",
+        "\\bbattery\\b",
+        "\\bsluggish\\b",
+        "\\bheavy\\b"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Sync failures, duplicates and lost data",
+      "kind": "complaint",
+      "patterns": [
+        "\\bsync(ing|s|ed)?\\b",
+        "\\bnever in sync\\b",
+        "\\blost (my|all|hundreds)\\b",
+        "\\bdisappear",
+        "\\bdata loss\\b",
+        "\\bwiped\\b",
+        "\\bbackup\\b",
+        "\\bduplicat",
+        "\\bcorrupts?\\b"
+      ]
+    },
+    {
+      "id": "ux",
+      "label": "Confusing, bloated or clunky UI",
+      "kind": "complaint",
+      "patterns": [
+        "\\bconfus",
+        "\\bhard to (use|find|navigate|understand)\\b",
+        "\\bcomplicated\\b",
+        "\\bcluttered\\b",
+        "\\bunintuitive\\b",
+        "\\bnot intuitive\\b",
+        "\\bclunky\\b",
+        "\\btoo many (steps|clicks|taps)\\b",
+        "\\blearning curve\\b",
+        "\\bcan'?t find\\b",
+        "\\bad ui\\b",
+        "\\bux is so\\b",
+        "\\beverything app\\b",
+        "\\bdumpster fire\\b"
+      ]
+    },
+    {
+      "id": "agent_control",
+      "label": "Uncontrolled AI agents, forced AI clutter and token cost surprises",
+      "kind": "complaint",
+      "patterns": [
+        "\\blittered with ai\\b",
+        "\\bai into (literally )?every\\b",
+        "\\btoken surprise\\b",
+        "\\bsurprise llm bills?\\b",
+        "\\bruna?way\\b",
+        "\\binfinite (agent )?(delegation|loop)\\b",
+        "\\b100x more expensive\\b",
+        "\\bauto-approves without\\b",
+        "\\bcontext poison",
+        "\\bunsandboxed\\b",
+        "\\bunrestricted access to any tool\\b",
+        "\\bno idempotency guard\\b",
+        "\\bretired models\\b"
+      ]
+    },
+    {
+      "id": "security_auth",
+      "label": "Exposed routes, single shared password and auth lockouts",
+      "kind": "complaint",
+      "patterns": [
+        "\\blog ?in\\b",
+        "\\bsign ?in\\b",
+        "\\bpassword\\b",
+        "\\blocked out\\b",
+        "\\bverification\\b",
+        "\\b2fa\\b",
+        "\\bdelete (my )?account\\b",
+        "\\bunauthenticated\\b",
+        "\\bexpose(s)? live keys\\b",
+        "\\bno accounts\\b",
+        "\\bvulnerabilit(y|ies)\\b"
+      ]
+    },
+    {
+      "id": "support",
+      "label": "Support that does not answer and unhelpful bots",
+      "kind": "complaint",
+      "patterns": [
+        "\\bcustomer (service|support)\\b",
+        "\\bsupport (team|is|was|contact)\\b",
+        "\\bno (response|reply)\\b",
+        "\\bnever (replied|responded|heard back)\\b",
+        "\\bticket\\b",
+        "\\bchat[- ]?bot\\b"
+      ]
+    },
+    {
+      "id": "updates",
+      "label": "A redesign or update made it worse",
+      "kind": "complaint",
+      "patterns": [
+        "\\b(new|latest|recent) (update|version|design|changes|edit)\\b",
+        "\\bredesign",
+        "\\bused to be\\b",
+        "\\bbring back\\b",
+        "\\bsince the update\\b",
+        "\\bno update to\\b"
+      ]
+    },
+    {
+      "id": "notifications",
+      "label": "Notifications, pop-ups and upgrade spam",
+      "kind": "complaint",
+      "patterns": [
+        "\\bnotification",
+        "\\bspam",
+        "\\btoo many emails\\b",
+        "\\bpush\\b",
+        "\\breminders?\\b",
+        "\\bpop[- ]?ups?\\b",
+        "\\brequest access to something\\b"
+      ]
+    },
+    {
+      "id": "agent_approval",
+      "label": "Human-in-the-loop approval gates, dry-run and spend caps",
+      "kind": "request",
+      "patterns": [
+        "\\bhuman[- ]in[- ]the[- ]loop\\b",
+        "\\bapproval (flow|process|gate|links?|step|model|center)\\b",
+        "\\bsensitive action approval\\b",
+        "\\bpromote on approval\\b",
+        "\\bapprove/?deny\\b",
+        "\\bdry[- ]run\\b",
+        "\\bspend (gate|firewall|cap)\\b",
+        "\\bpolicy (gate|guard)\\b",
+        "\\bsend caps?\\b",
+        "\\bthrottling\\b",
+        "\\bmax_iter\\b",
+        "\\breal-time governance\\b"
+      ]
+    },
+    {
+      "id": "lockin_export",
+      "label": "Clean JSON/CSV export, local ownership and zero vendor lock-in",
+      "kind": "request",
+      "patterns": [
+        "\\bdata exports?\\b",
+        "\\bcsv export\\b",
+        "\\bjson export\\b",
+        "\\bexport(ing)? (all|view|data|people|saved view)\\b",
+        "\\bexport\\b",
+        "\\bimport\\b",
+        "\\bcsv\\b",
+        "\\block[- ]?in\\b",
+        "\\bself[- ]host(ed|ing)?\\b"
+      ]
+    },
+    {
+      "id": "integrations",
+      "label": "Reliable email/CRM integrations, APIs and webhooks",
+      "kind": "request",
+      "patterns": [
+        "\\bintegrat",
+        "\\bzapier\\b",
+        "\\bgoogle (calendar|sheets|drive)\\b",
+        "\\boutlook\\b",
+        "\\bgmail\\b",
+        "\\bslack\\b",
+        "\\bwhatsapp\\b",
+        "\\bapi\\b",
+        "\\bmcp\\b",
+        "\\bwebhook"
+      ]
+    },
+    {
+      "id": "quick_capture",
+      "label": "Fast keyboard/command-bar capture instead of slow menus",
+      "kind": "request",
+      "patterns": [
+        "\\bcommand (bar|palette)\\b",
+        "\\bspotlight search\\b",
+        "\\btext input\\b",
+        "\\bkeyboard\\b",
+        "\\bquick (add|capture|entry)\\b",
+        "\\bsingle txt file\\b"
+      ]
+    },
+    {
+      "id": "platforms",
+      "label": "Cross-device, mobile, iPad and offline reliability",
+      "kind": "request",
+      "patterns": [
+        "\\boffline\\b",
+        "\\bandroid\\b",
+        "\\bipad\\b",
+        "\\btablet\\b",
+        "\\bdesktop app\\b",
+        "\\bmac app\\b",
+        "\\bwindows\\b",
+        "\\bmobile (app|version)\\b",
+        "\\bweb version\\b"
+      ]
+    },
+    {
+      "id": "customisation",
+      "label": "Customisation, templates and workspace control",
+      "kind": "request",
+      "patterns": [
+        "\\bcustomi[sz]",
+        "\\bdark mode\\b",
+        "\\btheme\\b",
+        "\\bbranding\\b",
+        "\\bwhite.?label\\b",
+        "\\btemplates?\\b",
+        "\\bsettings?\\b",
+        "\\boption to\\b"
+      ]
+    },
+    {
+      "id": "collaboration",
+      "label": "Multi-user roles, permissions and team sharing",
+      "kind": "request",
+      "patterns": [
+        "\\bmulti[- ]?user\\b",
+        "\\bfine-grained permissions\\b",
+        "\\brole permissions\\b",
+        "\\broles? and permissions\\b",
+        "\\bshared permissions\\b",
+        "\\bteam (members?|collaboration|sharing|workspace)\\b",
+        "\\bcollaborat",
+        "\\bmultiple (users|accounts|people)\\b"
+      ]
+    }
+  ]
+}

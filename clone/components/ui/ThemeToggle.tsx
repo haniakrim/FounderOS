@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { Monitor, Moon, Sun } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 
 export type ThemeMode = "system" | "dark" | "light";
 
-const STORAGE_KEY = "founderos.clone.theme";
 const CYCLE: ThemeMode[] = ["system", "dark", "light"];
 
 const MODE_LABEL: Record<ThemeMode, string> = {
@@ -27,27 +27,23 @@ export function ThemeToggle() {
   const [mode, setMode] = useState<ThemeMode>("dark");
 
   useEffect(() => {
-    function read() {
-      try {
-        const stored = localStorage[STORAGE_KEY];
-        if (stored === "dark" || stored === "light" || stored === "system") {
-          setMode(stored);
-        }
-      } catch {
-        setMode("dark");
+    try {
+      const stored = localStorage[BRAND.themeStorageKey];
+      if (stored === "dark" || stored === "light" || stored === "system") {
+        setMode(stored);
       }
+    } catch {
+      setMode("dark");
     }
-    read();
-    return undefined;
   }, []);
 
   const next = CYCLE[(CYCLE.indexOf(mode) + 1) % CYCLE.length];
 
   function cycle() {
     try {
-      localStorage[STORAGE_KEY] = next;
+      localStorage[BRAND.themeStorageKey] = next;
     } catch {
-      // storage blocked: the visual switch still works until reload
+      // storage blocked: visual switch still works until reload
     }
     apply(next);
     setMode(next);
@@ -60,7 +56,7 @@ export function ThemeToggle() {
       type="button"
       aria-label={`Theme is ${MODE_LABEL[mode].toLowerCase()}. Switch to ${MODE_LABEL[next].toLowerCase()}.`}
       onClick={cycle}
-      className="flex h-10 w-10 items-center justify-center rounded-pill text-text-muted hover:bg-surface hover:text-text focus-ring transition duration-fast ease-standard"
+      className="flex h-10 w-10 items-center justify-center rounded-pill text-muted hover:bg-surface hover:text-text focus-ring transition duration-fast ease-standard"
     >
       <Icon size={20} aria-hidden="true" />
     </button>

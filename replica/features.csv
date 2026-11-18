@@ -1,38 +1,47 @@
-Boot splash with brand mark,boot,must,yes,yes,CrewOS text mark + accent bar at boot; real logo pending /replica-brand
-Session gate while auth resolves,shell,must,yes,partial,2.2s gate stub routes to /login; real session check waits for /replica-backend
-Sign in with Google OAuth,auth,must,yes,no,S03; links to /api/auth/google/start
-Sign in with passkey,auth,should,yes,no,screenshot S03 button
-Sign in with email + password,auth,must,yes,partial,"form + reveal built; fake session layer, no storage yet"
-Forgot password flow,auth,must,yes,no,S03 link to /forgot-password; screen not recorded helper link stub only
-Magic-link sign-in (email only),auth,must,yes,partial,swap link exists; verify is fake
-Theme toggle dark/light/system,shell,must,yes,yes,"system/dark/light, persists to founderos.clone.theme, dark default"
-Email-first company signup,onboarding,must,yes,partial,signup card + fake link step
-Post-auth redirect back to target route,auth,must,yes,partial,routes to /name-company; ?next= not wired yet
-Company dashboard (company-now),workspace,must,gated,partial,agent roster + run timeline; departments screen later
-Operator view / presence,workspace,could,gated,unknown,chunk operator
-Activity timeline,workspace,should,gated,partial,"run-event timeline only, kinds + state labels"
-Cloud computers (machines) screen,compute,must,gated,unknown,"chunk machines; ""up to 100 computers"" (third-party, biased)"
-Sandbox compute frames,compute,should,gated,unknown,"*.sandbox.miosa.ai iframes in CSP; ""250 sandboxes"""
-Machine provisioning pipeline,compute,should,gated,unknown,chunk provisioning; infra-heavy
-Agent roster with skills,agents,must,yes,yes,3 seeded agents with skill chips + status
-Agent task lanes,agents,must,yes,no,"README """"task lanes"""""
-Agent run history,agents,must,yes,partial,latest run + its events; full history list pending
-Write-your-own agents (custom code),agents,should,yes,no,"Nautis """"agents you write yourself"""""
-Unified inbox per channel,comms,must,yes,no,"README; IMAP/SMTP, Slack, WhatsApp"
-Client funnel,crm,must,yes,no,README
-Task board,workspace,must,yes,no,"Nautis """"task board"""""
-Knowledge core (AI context from company knowledge),ai,must,yes,no,"README G-Brain + Obsidian; Nautis ""knowledge core"""
-Finance view,finance,should,yes,no,"Nautis """"Finance view with Stripe and PayPal connectors"""""
-Social accounts + campaigns,growth,should,yes,no,README social accounts + campaigns
-Brand deals,growth,should,yes,no,README + Nautis
-Content Lab,growth,could,yes,no,Nautis mention
-AdPilot,growth,could,yes,no,Nautis mention
-In-app roadmap page,meta,could,gated,unknown,"/glados/roadmap behind login; third-party claim of 15/22 shipped, unverified"
-White-label rename + restyle,branding,could,yes,no,"Nautis """"rename restyle and run it as your own"""""
-Integrations surface,integrations,should,gated,unknown,"README list (Notion, Stripe, PayPal, Wise, Beehiiv, ManyChat, Meta Ads, Fathom, Plaud, Wispr); hosted parity assumed"
-AI model gateway with capacity,billing,should,gated,unknown,Business plan managed compute; waitlist
-Business managed hosting,infra,skip,skip,skip,their infrastructure — own hosting instead
-Miosa backend + websocket protocol,infra,skip,skip,skip,owned system; build your own API
-Skool community + done-for-you service,company,skip,skip,skip,"services and network, not product"
-Third-party connector credentials/data,integrations,skip,skip,skip,user data is theirs
-LLM spend (est. $100–200/mo),ops,skip,skip,skip,"operating cost, not a feature"
+feature,area,priority,original,clone,notes
+Boot splash with brand mark,boot,must,yes,yes,Kovanel compass mark + mineral-jade indeterminate bar on boot
+Session gate while auth resolves,shell,must,yes,yes,Fast /api/auth/session check routes immediately to /dashboard or /login
+Sign in with Google OAuth,auth,must,yes,yes,Official OpenID Connect flow (/api/auth/google/start + /callback) with CSRF oauth_states
+Sign in with passkey,auth,should,yes,partial,operator_identities schema + UI notice live; WebAuthn hardware ceremony queued on roadmap
+Sign in with email + password,auth,must,yes,yes,scrypt + timingSafeEqual password auth with HttpOnly SHA-256 session cookies
+Forgot password flow,auth,must,yes,yes,Single-use 15-min reset tokens (/forgot-password + /reset-password) revoking prior sessions
+Magic-link sign-in (email only),auth,must,yes,yes,SHA-256 hashed 15-min single-use magic links via Resend + local loopback verification
+Theme toggle dark/light/system,shell,must,yes,yes,Dark default + light/system persisted in kovanel.theme with 0 WCAG AA failures
+Email-first company signup,onboarding,must,yes,yes,/signup -> magic link -> /name-company -> /dashboard with starter lanes and agents
+Post-auth redirect back to target route,auth,must,yes,yes,Middleware + ?next= parameter returns operator to exact requested route after login
+Company dashboard (company-now),workspace,must,yes,yes,KPI strip + approval banner + agent roster + live run event timeline (/dashboard)
+Operator view / presence & roster,workspace,should,yes,yes,/people screen with roles (owner/admin/member) + invites + per-person monthly caps
+Activity timeline & security audit log,workspace,should,yes,yes,/timeline filterable activity stream + immutable audit_events table
+Approvals queue & run dollar limits,agents,must,yes,yes,/approvals screen with waiting/decided queues + editable per-run ($5) & daily ($20) caps
+Saved repeatable workflows,agents,should,yes,yes,/workflows screen for manual/daily/weekly repeatable agent jobs
+Agent roster with skills,agents,must,yes,yes,Seeded & custom agents with skill chips + status badges + dry-run / live triggers
+Agent task lanes,agents,must,yes,yes,task_lanes table + lane creation & assignment on /agents and /tasks
+Agent run history,agents,must,yes,yes,Full run history table + step counts + CSV export on /agents
+Write-your-own agents (custom code/playbooks),agents,should,yes,yes,Custom agent builder on /agents with instructions + safety gate + step cap
+Unified inbox per channel,comms,must,yes,yes,/inbox merged deduplicated stream + IMAP/Slack/WhatsApp/Forward channels + unread filter
+Client funnel,crm,must,yes,yes,/deals 5-stage pipeline board with stage transitions + pipeline totals + CSV export
+Task board,workspace,must,yes,yes,/tasks 4-column board linked to task lanes + CSV export
+Knowledge core (AI context from company knowledge),ai,must,yes,yes,/knowledge searchable SOP & playbook repository with tags
+Finance & spend ledger,finance,should,yes,yes,/finance inflows/fees/net ledger + Stripe signed webhooks + CSV export
+Social accounts + campaigns,growth,should,yes,yes,/social publishing handles + campaign tracker
+Brand deals,growth,should,yes,yes,/social sponsor & partner deal pipeline
+Content Lab,growth,could,yes,yes,/social Content Lab post/script staging
+AdPilot,growth,could,yes,yes,/social campaign & ad-hook angle staging
+In-app roadmap page,meta,could,yes,yes,/roadmap shipped vs planned items
+White-label rename + restyle,branding,could,yes,yes,Live company display rename in /settings + tokenized CSS variables
+Integrations surface,integrations,should,yes,yes,/integrations honest Connected vs Not configured cards for IMAP/Slack/Stripe/PayPal/Notion/Resend
+Cloud computers (machines) screen,compute,skip,yes,skip,Cloud VM hosting infrastructure out of scope for self-host parity slice (architecture.md)
+Sandbox compute frames,compute,skip,yes,skip,Remote iframe browser sandboxes out of scope; runs execute in-process
+Machine provisioning pipeline,compute,skip,yes,skip,Cloud VM provisioning out of scope
+AI model gateway with capacity,billing,skip,yes,skip,Managed LLM resale out of scope; operators bring own keys at cost
+Business managed hosting,infra,skip,yes,skip,Proprietary cloud infrastructure; deploy your own Node + SQLite server
+Miosa backend + websocket protocol,infra,skip,yes,skip,Proprietary backend; clean-room REST + Server Actions in clone/
+Skool community + done-for-you service,company,skip,yes,skip,Community & consulting service rather than software feature
+Third-party connector credentials/data,integrations,skip,yes,skip,Operator supplies own API keys in .env.local
+LLM spend (est. $100–200/mo),ops,skip,yes,skip,Operating cost rather than software feature
+F1 Human approval gate + dry-run mode + hard step/dollar cap,agents,must,no,yes,Entrepreneur fix: default review/dry_run gate halting outbound actions until approved
+F2 One-click full JSON archive & relational CSV exports,data,must,no,yes,Entrepreneur fix: /api/export JSON bundle + 6 relational CSV tables with zero lock-in
+F3 Global Command+K quick-capture modal from any screen,ux,should,no,yes,"Entrepreneur fix: log deals, tasks, or knowledge notes in 2 keystrokes anywhere"
+F4 Fail-closed per-operator session auth + audit log,security,must,no,yes,"Entrepreneur fix: multi-operator roles, SHA-256 session cookies, 404 tenant isolation"
+F5 Honest 3-state connector status + idempotent sync,integrations,must,no,yes,Entrepreneur fix: never fakes connected state; unique external_id dedupe
+F6 Flat workspace pricing ($0 Solo / $29 Operator) + 1-click cancel,billing,must,no,yes,Entrepreneur fix: beats $50/mo card wall and 5-seat CRM traps; 1-click cancel in /finance

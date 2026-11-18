@@ -1,0 +1,32 @@
+{
+  "mode": "layout",
+  "original": {
+    "width": 1280,
+    "height": 720
+  },
+  "clone": {
+    "width": 1280,
+    "height": 720
+  },
+  "compared_at": {
+    "width": 480,
+    "height": 270
+  },
+  "height_delta_pct": 0.0,
+  "score": 31.0,
+  "verdict": "different",
+  "regions": [
+    {
+      "x": 320,
+      "y": 106,
+      "w": 640,
+      "h": 614,
+      "cells": 23,
+      "where": "middle centre"
+    }
+  ],
+  "files": {
+    "original": "replica/screens/S03-signup.png",
+    "clone": "replica/clone-screens/S03-signup.png"
+  }
+}

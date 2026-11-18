@@ -1,0 +1,56 @@
+{
+  "mode": "layout",
+  "original": {
+    "width": 1789,
+    "height": 946
+  },
+  "clone": {
+    "width": 1800,
+    "height": 946
+  },
+  "compared_at": {
+    "width": 480,
+    "height": 252
+  },
+  "height_delta_pct": -0.8,
+  "score": 24.3,
+  "verdict": "different",
+  "regions": [
+    {
+      "x": 0,
+      "y": 0,
+      "w": 1639,
+      "h": 946,
+      "cells": 44,
+      "where": "middle centre"
+    },
+    {
+      "x": 1490,
+      "y": 0,
+      "w": 298,
+      "h": 149,
+      "cells": 2,
+      "where": "top right"
+    },
+    {
+      "x": 1490,
+      "y": 745,
+      "w": 298,
+      "h": 149,
+      "cells": 2,
+      "where": "bottom right"
+    },
+    {
+      "x": 0,
+      "y": 596,
+      "w": 149,
+      "h": 149,
+      "cells": 1,
+      "where": "bottom left"
+    }
+  ],
+  "files": {
+    "original": "replica/screens/S18-settings.png",
+    "clone": "replica/clone-screens/S18-settings.png"
+  }
+}

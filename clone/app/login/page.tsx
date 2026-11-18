@@ -1,109 +1,241 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
-import { KeyRound, LogIn } from "lucide-react";
+import { Suspense, useState, type FormEvent } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { KeyRound, LogIn, Mail } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 import { AppHeader } from "@/components/ui/AppHeader";
 import { AuthCard } from "@/components/ui/AuthCard";
 import { Button } from "@/components/ui/Button";
 import { Divider } from "@/components/ui/Divider";
 import { Input } from "@/components/ui/Input";
 import { TextLink } from "@/components/ui/TextLink";
-import { signIn } from "@/lib/data";
 
-// Fake session call plus a minimum spinner window so the submit state reads.
-const SUBMIT_MIN_MS = 600;
-const PHASE_TWO_HINT = "Google and passkey sign-in arrive in phase 2.";
+const ERROR_MESSAGES: Record<string, string> = {
+  google_not_configured:
+    "Google sign-in is not configured on this server yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in .env.local, or sign in with email below.",
+  invalid_link: "That sign-in link was incomplete. Request a fresh link below.",
+  expired_link: "That sign-in link expired or was already used. Request a new one.",
+  oauth_state_invalid: "The sign-in state expired. Please start Google sign-in again.",
+};
 
-export default function LoginPage() {
+function LoginFormContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const nextParam = searchParams.get("next") ?? "";
+  const urlErrorKey = searchParams.get("error") ?? "";
+
+  const [mode, setMode] = useState<"password" | "magic">("password");
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(
+    urlErrorKey ? ERROR_MESSAGES[urlErrorKey] ?? "Sign-in could not be completed." : null
+  );
+  const [magicSentLink, setMagicSentLink] = useState<string | null>(null);
+  const [magicNotice, setMagicNotice] = useState<string | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
     setPending(true);
     setError(null);
-    const email = String(new FormData(event.currentTarget).get("email") ?? "");
+    setMagicNotice(null);
+    setMagicSentLink(null);
+
+    const formData = new FormData(event.currentTarget);
+    const email = String(formData.get("email") ?? "").trim();
+    const password = String(formData.get("password") ?? "");
+
     try {
-      await Promise.all([signIn(email), wait(SUBMIT_MIN_MS)]);
-      router.replace("/name-company");
+      if (mode === "magic") {
+        const res = await fetch("/api/auth/magic-link/request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email,
+            purpose: "login",
+            next: nextParam || undefined,
+          }),
+        });
+        const data = (await res.json()) as {
+          error?: string;
+          devVerifyPath?: string;
+        };
+        if (!res.ok) {
+          setError(data.error ?? "Could not send a sign-in link.");
+          setPending(false);
+          return;
+        }
+        setMagicNotice("Check your inbox for a 15-minute single-use sign-in link.");
+        if (data.devVerifyPath) {
+          setMagicSentLink(data.devVerifyPath);
+        }
+        setPending(false);
+        return;
+      }
+
+      const res = await fetch("/api/auth/password/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          password,
+          next: nextParam || undefined,
+        }),
+      });
+      const data = (await res.json()) as {
+        error?: string;
+        redirectTo?: string;
+      };
+      if (!res.ok) {
+        setError(data.error ?? "Check your email and password and try again.");
+        setPending(false);
+        return;
+      }
+      router.replace(data.redirectTo || "/dashboard");
     } catch {
-      setError("That sign-in did not go through. Check your details and try again.");
+      setError("Network error while signing in. Please try again.");
       setPending(false);
     }
   }
 
+  function handlePasskeyClick() {
+    setError(
+      "WebAuthn passkeys can be linked from Workspace Settings after your first email sign-in."
+    );
+  }
+
+  const googleHref = nextParam
+    ? `/api/auth/google/start?next=${encodeURIComponent(nextParam)}`
+    : "/api/auth/google/start";
+
   return (
-    <div className="flex min-h-screen flex-col bg-bg">
-      <AppHeader />
-      <main id="main" className="flex flex-1 items-center justify-center px-4 py-8">
-        <AuthCard
-          icon={LogIn}
-          titleId="login-title"
-          title="Sign in to CrewOS"
-          subtitle="Reach your company workspace with your email and password."
-          error={
-            error
-              ? {
-                  id: "login-error",
-                  text: error,
-                }
-              : undefined
-          }
-          footer={
-            <>
-              New here?{" "}
-              <TextLink href="/signup" variant="standalone">
-                Send yourself a sign-up link
-              </TextLink>
-            </>
-          }
+    <AuthCard
+      icon={LogIn}
+      titleId="login-title"
+      title={`Sign in to ${BRAND.name}`}
+      subtitle="Open your company workspace with your password or a single-use email link."
+      error={error ? { id: "login-error", text: error } : undefined}
+      footer={
+        <div className="flex flex-col gap-2">
+          <div>
+            New to {BRAND.name}?{" "}
+            <TextLink href="/signup" variant="standalone">
+              Create your workspace
+            </TextLink>
+          </div>
+          <div className="text-xs text-muted">
+            <TextLink href="/welcome" variant="inline">
+              Product tour
+            </TextLink>{" "}
+            ·{" "}
+            <TextLink href="/pricing" variant="inline">
+              Pricing
+            </TextLink>{" "}
+            ·{" "}
+            <TextLink href="/privacy" variant="inline">
+              Privacy
+            </TextLink>
+          </div>
+        </div>
+      }
+    >
+      <div className="flex flex-col gap-2">
+        <a
+          href={googleHref}
+          className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-pill border border-border bg-surface px-4 text-sm font-semibold text-text hover:border-border-input focus-ring transition duration-fast ease-standard"
         >
-          <form id="login-form" onSubmit={handleSubmit} className="flex flex-col gap-4">
-            <fieldset disabled={pending} className="m-0 flex flex-col gap-4 border-0 p-0">
-              <div className="flex flex-col gap-2">
-                <Button variant="quiet" size="md" className="w-full" disabled={pending}>
-                  Continue with Google
-                </Button>
-                <Button variant="quiet" size="md" className="w-full" disabled={pending}>
-                  <KeyRound size={18} aria-hidden="true" />
-                  Sign in with a passkey
-                </Button>
-                <p className="text-center text-xs text-muted">{PHASE_TWO_HINT}</p>
-              </div>
-              <Divider label="or" />
-              <Input
-                id="login-email"
-                name="email"
-                type="email"
-                label="Email"
-                required
-                autoComplete="email"
-                placeholder="you@yourcompany.com"
-              />
-              <Input
-                id="login-password"
-                name="password"
-                type="password"
-                label="Password"
-                required
-                autoComplete="current-password"
-                placeholder="8 characters or more"
-                helperLink={{ href: "/login", label: "Forgot?" }}
-              />
-            </fieldset>
-            <Button type="submit" variant="primary" size="lg" loading={pending}>
-              Sign in
-            </Button>
-          </form>
-        </AuthCard>
-      </main>
-    </div>
+          Continue with Google
+        </a>
+        <Button
+          type="button"
+          variant="quiet"
+          size="md"
+          className="w-full"
+          disabled={pending}
+          onClick={handlePasskeyClick}
+        >
+          <KeyRound size={18} aria-hidden="true" />
+          Sign in with a passkey
+        </Button>
+      </div>
+
+      <Divider label="or" />
+
+      <form id="login-form" onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <fieldset disabled={pending} className="m-0 flex flex-col gap-4 border-0 p-0">
+          <Input
+            id="login-email"
+            name="email"
+            type="email"
+            label="Email"
+            required
+            autoComplete="email"
+            placeholder="you@yourcompany.com"
+          />
+          {mode === "password" && (
+            <Input
+              id="login-password"
+              name="password"
+              type="password"
+              label="Password"
+              required
+              autoComplete="current-password"
+              placeholder="8 characters or more"
+              helperLink={{ href: "/forgot-password", label: "Forgot password?" }}
+            />
+          )}
+        </fieldset>
+
+        {magicNotice && (
+          <div role="status" className="rounded-md border border-border bg-bg p-3 text-sm text-text">
+            <p>{magicNotice}</p>
+            {magicSentLink && (
+              <p className="mt-2">
+                <TextLink href={magicSentLink} variant="standalone">
+                  Open local verification link
+                </TextLink>
+              </p>
+            )}
+          </div>
+        )}
+
+        <Button type="submit" variant="primary" size="lg" loading={pending}>
+          {mode === "password" ? "Sign in" : "Email me a sign-in link"}
+        </Button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setMode((prev) => (prev === "password" ? "magic" : "password"));
+            setError(null);
+            setMagicNotice(null);
+          }}
+          className="inline-flex items-center justify-center gap-1.5 self-center rounded-sm text-sm text-accent underline underline-offset-4 focus-ring"
+        >
+          <Mail size={15} aria-hidden="true" />
+          <span>
+            {mode === "password"
+              ? "Prefer a single-use email link?"
+              : "Sign in with a password instead"}
+          </span>
+        </button>
+      </form>
+    </AuthCard>
   );
 }
 
-function wait(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+export default function LoginPage() {
+  return (
+    <div className="flex min-h-screen flex-col bg-bg">
+      <AppHeader brandHref="/welcome" />
+      <main id="main" className="flex flex-1 items-center justify-center px-4 py-8">
+        <Suspense fallback={<div className="text-sm text-muted">Loading sign-in...</div>}>
+          <LoginFormContent />
+        </Suspense>
+      </main>
+      <footer className="py-6 text-center text-xs text-muted">
+        {BRAND.name} · {BRAND.tagline}
+      </footer>
+    </div>
+  );
 }

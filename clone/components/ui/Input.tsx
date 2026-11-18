@@ -7,7 +7,7 @@ import { TextLink } from "./TextLink";
 type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "id" | "className"> & {
   id: string;
   label: string;
-  type: "text" | "email" | "password";
+  type: "text" | "email" | "password" | "number";
   required?: boolean;
   helperLink?: { href: string; label: string };
   className?: string;
@@ -61,7 +61,7 @@ export function Input({
             type="button"
             aria-label={revealed ? "Hide password" : "Show password"}
             onClick={() => setRevealed((shown) => !shown)}
-            className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-text-muted hover:text-text focus-ring rounded-md"
+            className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-muted hover:text-text focus-ring rounded-md"
           >
             {revealed ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
           </button>

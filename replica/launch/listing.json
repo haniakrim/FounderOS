@@ -1,0 +1,22 @@
+{
+  "avoid": [
+    "FounderOS",
+    "Founder OS",
+    "GladOS",
+    "Miosa",
+    "CrewOS"
+  ],
+  "app_store": {
+    "name": "Kovanel: Company Workspace",
+    "subtitle": "Calm ops & approved agents",
+    "promotional_text": "Run client deals, inbox triage, tasks, and step-capped agents in one workspace. Export every table as JSON or CSV anytime.",
+    "description": "Kovanel brings your client pipeline, unified inbox, task lanes, finance ledger, and approval-gated agents into one calm workspace built for 1-to-15 person companies.\n\nWhy teams switch to Kovanel:\n- Draft-first agents: every outbound action pauses at a human approval gate and stops at your step cap.\n- Zero lock-in: export your full workspace as JSON or clean relational CSVs in one click.\n- Fast keyboard capture: press Command+K on any screen to log a deal, task, or playbook rule.\n- Flat workspace pricing: invite teammates without 5-seat CRM bundles or per-seat multipliers.\n- Honest connector status: see immediately which mailboxes and payment feeds are connected.\n\nSolo is $0 for one operator. Operator is $29 a month flat for up to five teammates, and Studio is $79 a month flat for up to fifteen. Cancel any paid plan in one click from Finance & Billing.",
+    "keywords": "crm,inbox,pipeline,tasks,projects,ledger,studio,agency,workflow,automation,notes,playbook",
+    "whats_new": "Added relational CSV exports across deals, tasks, inbox, finance, knowledge, and agent run history."
+  },
+  "google_play": {
+    "title": "Kovanel: Company Workspace",
+    "short_description": "Client pipeline, unified inbox, task lanes, and approval-gated agents.",
+    "full_description": "Kovanel brings your client pipeline, unified inbox, task lanes, finance ledger, and approval-gated agents into one calm workspace built for 1-to-15 person companies.\n\nWhat you get:\n- Human approval gates and hard step caps on every agent run\n- Unified inbox across IMAP, Slack, and forwarded channels\n- Client funnel, task lanes, Knowledge Core, and revenue ledger\n- One-click JSON and relational CSV exports with zero vendor lock-in\n- Flat workspace pricing with one-click self-serve cancellation\n\nSolo is $0 for one operator. Operator is $29 a month flat for up to five teammates."
+  }
+}

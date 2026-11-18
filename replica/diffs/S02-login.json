@@ -1,0 +1,48 @@
+{
+  "mode": "layout",
+  "original": {
+    "width": 1280,
+    "height": 720
+  },
+  "clone": {
+    "width": 1280,
+    "height": 720
+  },
+  "compared_at": {
+    "width": 480,
+    "height": 270
+  },
+  "height_delta_pct": 0.0,
+  "score": 48.4,
+  "verdict": "different",
+  "regions": [
+    {
+      "x": 426,
+      "y": 106,
+      "w": 320,
+      "h": 320,
+      "cells": 8,
+      "where": "top centre"
+    },
+    {
+      "x": 426,
+      "y": 426,
+      "w": 426,
+      "h": 294,
+      "cells": 7,
+      "where": "bottom centre"
+    },
+    {
+      "x": 746,
+      "y": 213,
+      "w": 106,
+      "h": 106,
+      "cells": 1,
+      "where": "top centre"
+    }
+  ],
+  "files": {
+    "original": "replica/screens/S02-login.png",
+    "clone": "replica/clone-screens/S02-login.png"
+  }
+}
