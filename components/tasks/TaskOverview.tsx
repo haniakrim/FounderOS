@@ -55,9 +55,9 @@ export function TaskOverview({ tasks, now }: { tasks: AgentTask[]; now: number }
 
         <div className="flex flex-wrap items-center gap-2">
           {/* segmented control — the active pill slides between positions */}
-          <div className="relative flex rounded-md-t bg-os-surface2 p-0.5">
+          <div className="relative flex rounded-full bg-os-surface2 p-0.5">
             <span
-              className="absolute inset-y-0.5 rounded-sm-t bg-os-surface shadow-sm transition-transform duration-200 ease-out"
+              className="glass-chip gl-on absolute inset-y-0.5 rounded-full transition-transform duration-200 ease-out"
               style={{
                 width: `calc((100% - 4px) / ${GRAINS.length})`,
                 transform: `translateX(${grainIndex * 100}%)`,
@@ -86,7 +86,7 @@ export function TaskOverview({ tasks, now }: { tasks: AgentTask[]; now: number }
               <ChevronDown className="h-3 w-3" strokeWidth={1.6} />
             </button>
             {menu && (
-              <div className="absolute right-0 z-20 mt-1 w-[132px] overflow-hidden rounded-md-t border border-os-border bg-os-surface shadow-lg">
+              <div className="glass-solid absolute right-0 z-20 mt-1 w-[132px] overflow-hidden rounded-md-t border border-os-border bg-os-surface shadow-lg">
                 {(['bar', 'line'] as const).map((m) => (
                   <button
                     key={m}
@@ -146,7 +146,7 @@ export function TaskOverview({ tasks, now }: { tasks: AgentTask[]; now: number }
                       animationDelay: `${i * 30 + 60}ms`,
                     }}
                   />
-                  <div className="pointer-events-none absolute -top-8 z-10 whitespace-nowrap rounded-sm-t border border-os-border bg-os-surface px-2 py-1 font-mono text-[10px] text-os-muted opacity-0 transition-opacity group-hover:opacity-100">
+                  <div className="glass-solid pointer-events-none absolute -top-8 z-10 whitespace-nowrap rounded-sm-t border border-os-border bg-os-surface px-2 py-1 font-mono text-[10px] text-os-muted invisible translate-y-1.5 transition-transform group-hover:visible group-hover:translate-y-0">
                     {b.pending} pending · {b.completed} done
                   </div>
                 </div>

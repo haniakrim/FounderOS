@@ -9,9 +9,9 @@ import { VolumeMeter } from '@/founderos/components/VolumeMeter';
  * in that light"). DealBoard is the reference; every page composes these so
  * the opening beat, the sweeping meters and the numerals read the same OS-wide:
  *
- *   <Slab>                       the floating 28px surface (.os-slab)
+ *   <Slab>                       the page column (the 28px slab itself is LegacySlab's)
  *     <SlabTitle … />            eyebrow · 46px title · mono meta · actions
- *     <SlabCard title i>          inset card, rises on the stagger, lifts on hover
+ *     <SlabCard title i>          a glass face, materialises on the stagger, lifts on hover
  *       <BigStat …/>              50px count-up + dot chips + caption
  *       <MeterStack meters/>      the Deal Volume bars
  *     <InsightCard …/>            the ONE gradient card a page may carry
@@ -31,12 +31,20 @@ export const PILL =
 /** The accent pill Brand Deals uses for "Open in Notion". */
 export const PILL_ACCENT =
   'inline-flex items-center gap-2 rounded-full border border-[var(--accent-line)] bg-[var(--accent-soft)] px-4 py-2 text-[13px] text-os-accent transition-transform hover:-translate-y-[1px]';
-/** Filter chips under a list head: the active one is solid accent. */
+/** Filter chips under a list head: the active one is a lit glass chip (a glow behind, a tinted rim; never a fill). */
 export const chipClass = (active: boolean) =>
-  `pressable rounded-full px-4 py-1.5 text-[12.5px] ${active ? 'bg-os-accent font-semibold text-os-ink' : 'border border-os-border text-os-muted hover:text-os-text'}`;
+  `pressable rounded-full px-4 py-1.5 text-[12.5px] ${active ? 'glass-chip gl-on font-semibold text-os-text' : 'border border-os-border text-os-muted hover:text-os-text'}`;
 
+/**
+ * The page column. Under Bennett Legacy the page already sits on LegacySlab's .l-slab
+ * (app/layout.tsx), so this adds no second surface (v1's slab class never had a rule in v3).
+ */
 export function Slab({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`os-slab ${className}`.trim()}>{children}</div>;
+  return (
+    <div data-fo="Slab" className={className || undefined}>
+      {children}
+    </div>
+  );
 }
 
 export function SlabTitle({ eyebrow, title, meta, right }: { eyebrow?: string; title: string; meta?: ReactNode; right?: ReactNode }) {
@@ -68,7 +76,8 @@ export function SlabCard({
   children?: ReactNode;
 }) {
   return (
-    <Rise i={i} className={`rise-card relative min-w-0 rounded-[12px] border border-os-border bg-os-surface ${className}`.trim()}>
+    // A glass face (glass pack: transparent, lit, frosted) that materialises on the 90ms stagger.
+    <Rise i={i} className={`glass-face gl-materialise l-rise-card relative min-w-0 rounded-[var(--gl-r-card)] ${className}`.trim()}>
       {title && (
         <div className="flex flex-wrap items-center justify-between gap-3 px-6 pt-5">
           <div className="flex min-w-0 items-baseline gap-2">
@@ -180,31 +189,37 @@ export function InsightCard({
   return (
     <Rise
       i={i}
-      className={`rise-card relative min-w-0 overflow-hidden rounded-[12px] border border-transparent ${className}`.trim()}
+      className={`l-rise-card relative min-w-0 overflow-hidden rounded-[var(--gl-r-card)] border border-transparent ${className}`.trim()}
       style={{
+        // the one loud card: the insight tokens every theme defines (--fc-ins-*: Monolith re-keys them to
+        // metallic grey, White to a pale wash with dark ink), so the card never renders transparent
+        color: 'var(--fc-ins-ink)',
         background: [
-          'radial-gradient(120% 90% at 85% 8%, color-mix(in oklab, var(--tile-glow-a) 55%, transparent), transparent 60%)',
-          'radial-gradient(130% 110% at 12% 92%, color-mix(in oklab, var(--tile-glow-b) 55%, transparent), transparent 62%)',
-          'radial-gradient(110% 110% at 55% 55%, color-mix(in oklab, var(--tile-glow-c) 45%, transparent), transparent 70%)',
-          'var(--insight-base)',
+          'radial-gradient(120% 90% at 85% 8%, color-mix(in oklab, var(--fc-ins-d) 55%, transparent), transparent 60%)',
+          'radial-gradient(130% 110% at 12% 92%, color-mix(in oklab, var(--fc-ins-b) 55%, transparent), transparent 62%)',
+          'radial-gradient(110% 110% at 55% 55%, color-mix(in oklab, var(--fc-ins-b) 45%, transparent), transparent 70%)',
+          'linear-gradient(160deg, var(--fc-ins-a), var(--fc-ins-c) 60%, var(--fc-ins-a))',
         ].join(', '),
         backgroundSize: '160% 160%',
-        // the rise beat and the slow glow drift share one animation list
-        animation: 'os-rise .6s var(--ease) calc(var(--rise-i) * 90ms) backwards, os-drift 14s ease-in-out 1s infinite alternate',
+        // the rise beat and the slow glow drift share one animation list (the Legacy kit's keyframes)
+        animation: 'l-rise .6s var(--l-ease) calc(var(--l-rise-i) * 90ms) backwards, l-drift 14s ease-in-out 1s infinite alternate',
       }}
     >
       <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: GRAIN, mixBlendMode: 'overlay', opacity: 0.85 }} />
-      <div className="pointer-events-none absolute -right-14 -top-16 h-56 w-56 rotate-[24deg] rounded-[36px] border border-white/25 bg-white/5" style={{ backdropFilter: 'blur(3px)' }} />
-      <div className="relative flex h-full flex-col px-6 py-5 text-white">
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[12px] backdrop-blur">
+      <div
+        className="pointer-events-none absolute -right-14 -top-16 h-56 w-56 rotate-[24deg] rounded-[36px] border"
+        style={{ borderColor: 'color-mix(in oklab, var(--fc-ins-ink) 25%, transparent)', background: 'color-mix(in oklab, var(--fc-ins-ink) 5%, transparent)', backdropFilter: 'blur(3px)' }}
+      />
+      <div className="relative flex h-full flex-col px-6 py-5">
+        <span className="inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-[12px]" style={{ background: 'color-mix(in oklab, var(--fc-ins-ink) 15%, transparent)' }}>
           {icon ?? <Lightbulb size={13} strokeWidth={1.7} />} {badge}
         </span>
         <div className="mt-4 text-[64px] font-semibold leading-none tracking-[-0.03em] tabular-nums">{display ?? <CountUp value={value ?? 0} kind={kind} />}</div>
         <div className="mt-2 text-[16px] font-semibold leading-snug">{headline}</div>
-        {body && <div className="mt-1.5 text-[12.5px] leading-relaxed text-white/75">{body}</div>}
+        {body && <div className="mt-1.5 text-[12.5px] leading-relaxed" style={{ color: 'color-mix(in oklab, var(--fc-ins-ink) 75%, transparent)' }}>{body}</div>}
         <div className="mt-auto flex gap-1.5 pt-4">
           {Array.from({ length: 8 }, (_, t) => (
-            <span key={t} data-tick className="h-[3px] flex-1 rounded-full" style={{ background: t < lit ? '#fff' : 'rgba(255,255,255,.25)' }} />
+            <span key={t} data-tick className="h-[3px] flex-1 rounded-full" style={{ background: t < lit ? 'var(--fc-ins-ink)' : 'color-mix(in oklab, var(--fc-ins-ink) 25%, transparent)' }} />
           ))}
         </div>
       </div>

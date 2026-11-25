@@ -7,6 +7,7 @@ import Link from 'next/link';
 import type { BrainCluster } from '@/lib/brain-viz';
 import { BrainViz } from '@/components/BrainViz';
 import { BrainQuery } from '@/components/BrainQuery';
+import { Layer } from '@/components/g/Overlays';
 
 type DoctorCheck = { name: string; status: string; message: string };
 type Doctor = {
@@ -67,15 +68,19 @@ export function BrainCore({
           aria-label="Open Optimal Engine doctor and search"
           className="group absolute left-1/2 top-1/2 grid h-[27%] w-[27%] -translate-x-1/2 -translate-y-1/2 place-items-end justify-center rounded-full pb-[6%] outline-none ring-os-accent/50 focus-visible:ring-2"
         >
-          <span className="pointer-events-none flex translate-y-3 items-center gap-1.5 rounded-[6px] border border-os-border-strong bg-os-surface2 px-2 py-0.5 text-[11.5px] text-os-muted opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
+          <span className="glass-solid pointer-events-none invisible flex translate-y-3 items-center gap-1.5 rounded-full px-2 py-0.5 text-[11.5px] text-os-muted transition-transform duration-150 group-hover:visible group-hover:translate-y-1.5 group-focus-visible:visible group-focus-visible:translate-y-1.5">
             <Search className="h-2.5 w-2.5" strokeWidth={1.7} /> Doctor · search
           </span>
         </button>
       </div>
 
       {open && (
+        <Layer>
+        {/* Portalled to <body>: the Brain page's frosted panel would trap these fixed layers. */}
+        {/* The scrim is a sibling, not the panel's parent: a glass face never sits inside a blurred or fading element. */}
+        <div aria-hidden className="overlay-in fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" />
         <div
-          className="overlay-in fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm sm:p-8"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 sm:p-8"
           onClick={() => setOpen(false)}
         >
           <div
@@ -108,7 +113,7 @@ export function BrainCore({
                     {doctor.connected ? `${warnings.length} of ${doctor.checks.length} checks` : 'offline'}
                   </span>
                 </div>
-                <div className="rounded-md-t border border-os-border bg-os-surface px-4 py-3">
+                <div className="glass-well border border-os-border bg-os-surface px-4 py-3">
                   {doctor.connected && warnings.length === 0 && doctor.checks.length > 0 && (
                     <div className="flex items-center gap-2.5 text-[12.5px] text-os-muted">
                       <span className="dot ok" /> All {doctor.checks.length} checks green · health {doctor.healthScore ?? '—'}/100
@@ -142,7 +147,7 @@ export function BrainCore({
                 </div>
                 <BrainQuery fallbackActive={fallbackActive} />
                 {fallbackActive && (
-                  <div className="mt-3.5 flex items-center gap-3.5 rounded-md-t border border-os-border bg-os-surface px-4 py-3.5">
+                  <div className="glass-well mt-3.5 flex items-center gap-3.5 border border-os-border bg-os-surface px-4 py-3.5">
                     <Zap className="h-3.5 w-3.5 shrink-0 text-os-warn" strokeWidth={1.7} />
                     <div className="flex-1 text-[13px] text-os-muted">
                       Supabase free tier is paused — hybrid queries fall back to local grep until revived.
@@ -159,6 +164,7 @@ export function BrainCore({
             </div>
           </div>
         </div>
+        </Layer>
       )}
     </>
   );

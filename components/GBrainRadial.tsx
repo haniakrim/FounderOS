@@ -439,7 +439,7 @@ export function GBrainRadial({
         <svg
           ref={svgRef}
           viewBox={`-${VB / 2} -${VB / 2} ${VB} ${VB}`}
-          className={`absolute inset-0 h-full w-full ${ringAnim}`}
+          className={`gbr-leaf absolute inset-0 h-full w-full ${ringAnim}`}
           style={{ overflow: 'visible' }}
         >
           <defs>
@@ -686,8 +686,7 @@ export function GBrainRadial({
       {/* legend */}
       {!g && ringVisible && (
         <div
-          className={`absolute bottom-7 left-7 z-20 w-[196px] rounded-[16px] border p-4 max-sm:hidden ${ringAnim}`}
-          style={{ background: 'color-mix(in srgb, var(--bg) 82%, transparent)', borderColor: 'rgb(var(--mist-rgb) / 0.1)', backdropFilter: 'blur(10px)' }}
+          className={`glass-face absolute bottom-7 left-7 z-20 w-[196px] rounded-[24px] p-4 max-sm:hidden ${ringAnim}`}
         >
           <div className="mb-2.5 text-[9.5px] tracking-[0.3em]" style={{ color: 'var(--text-2)' }}>
             LEGEND
@@ -747,21 +746,17 @@ export function GBrainRadial({
             // z-40 is load-bearing — the canvas is a LATER sibling of the header
             // slot this portals into, so without it the ring painted on top and
             // backdrop-filter had nothing behind it to frost.
-            className="absolute right-0 top-0 z-40 w-[560px] max-w-full rounded-[12px] border px-3.5 py-2 transition-all duration-500"
+            // a glass face (strong frost over the ring); it shows and hides by visibility and a 6px rise, never a
+            // fade (glass brief §4), and an answer lights it: a tinted rim and a glow behind, never a fill. On a face
+            // this large the glow is a sibling behind the face, moved out to its edges (glass canon amendment).
+            className="gl-glow-host absolute right-0 top-0 z-40 w-[560px] max-w-full rounded-[24px] transition-[transform,visibility] duration-500"
             style={{
-              // translucent on purpose: an opaque fill hides the backdrop blur
-              // entirely — the frost only reads through a see-through surface
-              background: 'var(--gbr-input-bg)',
-              borderColor: showAnswer ? 'color-mix(in srgb, var(--accent) 45%, transparent)' : 'var(--gbr-hairline)',
-              boxShadow: showAnswer
-                ? '0 22px 56px -10px color-mix(in srgb, var(--elevated) 92%, transparent), 0 0 34px -10px color-mix(in srgb, var(--accent) 35%, transparent)'
-                : '0 22px 56px -10px color-mix(in srgb, var(--elevated) 92%, transparent)',
-              opacity: showAnswer ? 1 : 0,
+              visibility: showAnswer ? 'visible' : 'hidden',
               transform: showAnswer ? 'translateY(0)' : 'translateY(-6px)',
-              backdropFilter: 'blur(40px) saturate(1.4)',
-              WebkitBackdropFilter: 'blur(40px) saturate(1.4)',
             }}
           >
+            {showAnswer && <span className="gl-glow" aria-hidden />}
+            <div className={`glass-face glass-face--strong ${showAnswer ? 'gl-on-rim' : ''} rounded-[24px] px-3.5 py-2`}>
             <div className="flex items-baseline gap-2">
               <span className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full" style={{ background: MINT }} />
               <span className="shrink-0 font-mono text-[10px]" style={{ color: 'var(--text-2)' }}>
@@ -789,6 +784,7 @@ export function GBrainRadial({
                 )}
               </div>
             )}
+            </div>
           </div>,
           noticeSlot,
         )}
@@ -865,17 +861,22 @@ export function GBrainRadial({
         .gbr-node:hover .gbr-glowc, .gbr-fnode:hover .gbr-glowc { opacity: 1; }
         .gbr-widget { transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.2s ease, border-color 0.2s ease; }
         .gbr-widget:hover { transform: translateY(-2px); box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 8%, transparent), 0 12px 28px var(--gbr-widget-shadow); }
-        /* view transitions */
+        /* view transitions: the views hold glass (the legend card, the year chips, the expanded cards), so
+           they move without fading (glass brief §3.2, §4); only the ring itself, an SVG leaf, fades. */
         .gbr-vin { animation: gbr-view-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-        .gbr-vout { animation: gbr-view-out 0.2s ease-in forwards; }
-        @keyframes gbr-view-in { from { opacity: 0; transform: scale(0.985); } }
-        @keyframes gbr-view-out { to { opacity: 0; transform: scale(0.99); } }
-        .gbr-pv { animation: gbr-panel-in 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-        .gbr-pv-out { animation: gbr-panel-out 0.22s ease-in forwards; }
-        @keyframes gbr-panel-in { from { opacity: 0; transform: translateY(14px) scale(0.985); } }
-        @keyframes gbr-panel-out { to { opacity: 0; transform: translateY(10px) scale(0.99); } }
+        .gbr-vout { animation: gbr-view-out 0.2s linear forwards; }
+        @keyframes gbr-view-in { from { transform: scale(0.985); } }
+        @keyframes gbr-view-out { to { transform: scale(0.98); } }
+        .gbr-leaf.gbr-vin { animation-name: gbr-leaf-in; }
+        .gbr-leaf.gbr-vout { animation-name: gbr-leaf-out; }
+        @keyframes gbr-leaf-in { from { opacity: 0; transform: scale(0.985); } }
+        @keyframes gbr-leaf-out { to { opacity: 0; transform: scale(0.99); } }
+        .gbr-pv { animation: gbr-panel-in var(--gl-dur-materialise) var(--gl-spring) both; }
+        .gbr-pv-out { animation: gbr-panel-out 0.22s linear forwards; }
+        @keyframes gbr-panel-in { from { transform: translateY(18px) scale(0.965); } }
+        @keyframes gbr-panel-out { to { transform: scale(0.98); } }
         @media (prefers-reduced-motion: reduce) {
-          .gbr-spoke, .gbr-tick, .gbr-vin, .gbr-vout, .gbr-pv, .gbr-pv-out { animation: none; }
+          .gbr-spoke, .gbr-tick, .gbr-vin, .gbr-vout, .gbr-leaf.gbr-vin, .gbr-leaf.gbr-vout, .gbr-pv, .gbr-pv-out { animation: none; }
           .gbr-node, .gbr-fnode, .gbr-widget { transition: none; }
         }
       `}</style>
@@ -1073,8 +1074,7 @@ function ExpandedView({
 
       {/* detail panel */}
       <div
-        className="flex h-full w-[330px] shrink-0 flex-col overflow-y-auto rounded-[20px] border p-5"
-        style={{ background: 'color-mix(in srgb, var(--elevated) 88%, transparent)', borderColor: 'rgb(var(--mist-rgb) / 0.1)', backdropFilter: 'blur(12px)' }}
+        className="glass-face flex h-full w-[330px] shrink-0 flex-col overflow-y-auto rounded-[24px] p-5"
       >
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full" style={{ background: color }} />

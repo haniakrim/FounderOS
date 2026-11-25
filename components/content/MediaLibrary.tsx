@@ -31,6 +31,8 @@ import {
 import { VerbButton } from '@/components/content/ActionRow';
 import { HoverVideo } from '@/components/content/MediaPreview';
 import { MediaDetailOverlay } from '@/components/content/MediaDetail';
+import { useMeltClose } from '@/lib/use-melt';
+import { Layer } from '@/components/g/Overlays';
 
 /** Filename inside public/content-media/uploads/ — mirrors lib/content-uploads.ts's
  * uploadUrl without importing that (server-only, node:fs) module into the client bundle. */
@@ -127,7 +129,7 @@ function IdentitySection({ account }: { account: HiggsfieldAccount | null }) {
 function IdentityCard({ asset, badge, compat }: { asset: IdentityAsset; badge: string; compat: string }) {
   return (
     <div className="glass-panel flex w-40 flex-col gap-2 p-3">
-      <div className="relative aspect-square overflow-hidden rounded-[12px] bg-black/30">
+      <div className="glass-well relative aspect-square overflow-hidden">
         <Image src={asset.portrait} alt={asset.name} fill sizes="160px" className="object-cover" />
       </div>
       <span className="truncate text-[12.5px] text-os-text">{asset.name}</span>
@@ -158,18 +160,21 @@ function TrainAvatarModal({ onClose }: { onClose: () => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Close melts the face (lib/use-melt); the library unmounts it once it has melted.
+  const melt = useMeltClose(onClose);
+  const close = melt.close;
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') close();
     }
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKey);
     };
-  }, [onClose]);
+  }, [close]);
 
   async function submit() {
     const trimmed = name.trim();
@@ -196,7 +201,7 @@ function TrainAvatarModal({ onClose }: { onClose: () => void }) {
         }),
       });
       if (res.ok) {
-        onClose();
+        close();
         router.refresh();
       } else {
         const body = await res.json().catch(() => ({}));
@@ -207,46 +212,47 @@ function TrainAvatarModal({ onClose }: { onClose: () => void }) {
     }
   }
 
+  // Portalled to <body>: under a frosted ancestor the fixed layer would be trapped.
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-6"
-      style={{ background: 'rgba(3, 7, 6, 0.7)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)' }}
-      onClick={onClose}
-      role="presentation"
-    >
-      <div
-        className="glass-panel w-full max-w-md p-6"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Train new avatar"
-      >
-        <h3 className="text-[14px] text-os-text">Train a new avatar</h3>
-        <p className="mt-2 text-[12.5px] leading-relaxed text-os-muted">
-          Soul training runs on 5 to 20 photos of one person and takes about 10 minutes. Once trained, the identity
-          works with Soul 2.0 and Soul Cinema like any character above. This queues the training run for the
-          operator — there is no instant version.
-        </p>
-        <label className="mt-4 block">
-          <span className="glass-label">Name</span>
-          <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. identity 2"
-            className="mt-1.5 w-full rounded-md-t border border-os-border-strong bg-transparent px-3 py-2 text-[13px] text-os-text outline-none focus:border-os-border"
-          />
-        </label>
-        {error && <p className="mt-2 text-[12px] text-os-err">{error}</p>}
-        <div className="mt-5 flex items-center justify-end gap-2">
-          <button type="button" onClick={onClose} className="c-btn">
-            Cancel
-          </button>
-          <button type="button" onClick={submit} disabled={busy} className="c-btn c-btn-primary">
-            Queue training
-          </button>
+    <Layer>
+      <div className="fixed inset-0 z-[100] flex items-center justify-center p-6" role="presentation" {...melt.layer}>
+        {/* The scrim is the face's sibling (glass brief §3.2): it frosts and dims the page; the face frosts on its own and melts on close. */}
+        <div className="gl-scrim" aria-hidden onClick={close} />
+        <div
+          ref={melt.faceRef}
+          onAnimationEnd={melt.onAnimationEnd}
+          className={`glass-panel glass-face--strong gl-materialise relative w-full max-w-md p-6${melt.melting ? ' is-melting' : ''}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Train new avatar"
+        >
+          <h3 className="text-[14px] text-os-text">Train a new avatar</h3>
+          <p className="mt-2 text-[12.5px] leading-relaxed text-os-muted">
+            Soul training runs on 5 to 20 photos of one person and takes about 10 minutes. Once trained, the identity
+            works with Soul 2.0 and Soul Cinema like any character above. This queues the training run for the
+            operator — there is no instant version.
+          </p>
+          <label className="mt-4 block">
+            <span className="glass-label">Name</span>
+            <input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="e.g. identity 2"
+              className="mt-1.5 w-full rounded-md-t border border-os-border-strong bg-transparent px-3 py-2 text-[13px] text-os-text outline-none focus:border-os-border"
+            />
+          </label>
+          {error && <p className="mt-2 text-[12px] text-os-err">{error}</p>}
+          <div className="mt-5 flex items-center justify-end gap-2">
+            <button type="button" onClick={close} className="c-btn">
+              Cancel
+            </button>
+            <button type="button" onClick={submit} disabled={busy} className="c-btn c-btn-primary">
+              Queue training
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+    </Layer>
   );
 }
 
@@ -427,8 +433,8 @@ function FilterBar({
             key={k}
             type="button"
             onClick={() => onChange({ ...filter, kind: k })}
-            className={`rounded-[5px] px-2.5 py-1 text-[11px] capitalize transition-colors ${
-              filter.kind === k ? 'bg-os-surface3 text-os-text' : 'text-os-dim hover:text-os-text'
+            className={`rounded-full px-2.5 py-1 text-[11px] capitalize transition-colors ${
+              filter.kind === k ? 'glass-chip gl-on text-os-text' : 'text-os-dim hover:text-os-text'
             }`}
           >
             {k}

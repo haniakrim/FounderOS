@@ -125,7 +125,7 @@ export function ConductorChat({
   return (
     <div
       className={`flex h-full min-h-0 flex-col p-4 ${
-        bare ? '' : 'rounded-2xl border border-os-border-strong bg-os-surface'
+        bare ? '' : 'glass-well'
       }`}
     >
       <div className="flex shrink-0 items-center gap-2.5">
@@ -166,7 +166,7 @@ export function ConductorChat({
           {turns.map((t) =>
             t.role === 'user' ? (
               <div key={t.id} className="text-right">
-                <span className="inline-block max-w-[85%] break-words rounded-md bg-os-surface2 px-2.5 py-1 text-[11.5px] text-os-text">
+                <span className="glass-well gl-on-rim inline-block max-w-[85%] break-words px-2.5 py-1 text-[11.5px] text-os-text">
                   {t.content}
                 </span>
               </div>

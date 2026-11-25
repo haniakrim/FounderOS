@@ -77,7 +77,7 @@ function SystemCard({ href, title, caption }: { href: string; title: string; cap
   return (
     <Link
       href={href}
-      className="hoverable group block w-44 rounded-xl border border-os-border bg-os-surface p-5 text-center"
+      className="hoverable group block w-44 rounded-lg-t border border-os-border bg-os-surface p-5 text-center"
     >
       <div className="flex justify-center">
         <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-os-border-bright bg-os-bg">
@@ -169,8 +169,8 @@ export default function OrgChartPage({ searchParams }: { searchParams?: { ventur
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <Link
           href="/org"
-          className={`rounded-lg border px-3 py-2.5 text-xs font-medium transition-colors ${
-            !venture ? 'border-os-text bg-os-text text-os-bg' : 'border-os-border bg-os-surface text-os-muted hover:text-os-text'
+          className={`glass-chip rounded-full px-3 py-2.5 text-xs font-medium transition-colors ${
+            !venture ? 'glass-chip gl-on text-os-text' : 'text-os-muted hover:text-os-text'
           }`}
         >
           All ventures
@@ -181,12 +181,12 @@ export default function OrgChartPage({ searchParams }: { searchParams?: { ventur
             <Link
               key={v.id}
               href={`/org?venture=${v.id}`}
-              className={`flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-xs font-medium transition-colors ${
-                active ? 'text-os-ink' : 'border-os-border bg-os-surface text-os-muted hover:text-os-text'
+              className={`glass-chip flex items-center gap-2.5 rounded-full px-3 py-2.5 text-xs font-medium transition-colors ${
+                active ? 'glass-chip gl-on text-os-text' : 'text-os-muted hover:text-os-text'
               }`}
-              style={active ? { background: ventureColor(v.color), borderColor: ventureColor(v.color) } : undefined}
+              style={active ? ({ '--gl-on': ventureColor(v.color) } as React.CSSProperties) : undefined}
             >
-              <span className="h-1.5 w-1.5 rounded-full" style={{ background: active ? 'var(--accent-ink)' : ventureColor(v.color) }} />
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: ventureColor(v.color) }} />
               {v.label}
             </Link>
           );
@@ -196,8 +196,8 @@ export default function OrgChartPage({ searchParams }: { searchParams?: { ventur
 
       {venture && (
         <div
-          className="mb-4 rounded-lg border bg-os-surface px-5 py-3"
-          style={{ borderColor: `color-mix(in srgb, ${ventureColor(venture.color)} 40%, transparent)`, boxShadow: `inset 3px 0 0 ${ventureColor(venture.color)}` }}
+          className="glass-face gl-on-rim mb-4 rounded-lg-t px-5 py-3"
+          style={{ '--gl-on': ventureColor(venture.color) } as React.CSSProperties}
         >
           <div className="text-[11.5px]" style={{ color: ventureColor(venture.color) }}>
             {venture.label} — executive focus
@@ -217,7 +217,7 @@ export default function OrgChartPage({ searchParams }: { searchParams?: { ventur
       )}
 
       {/* Life-area legend: every crew below is tinted by the part of life it serves */}
-      <div className="mb-8 flex flex-wrap items-center gap-5 rounded-lg border border-os-border bg-os-surface px-4 py-3">
+      <div className="mb-8 flex flex-wrap items-center gap-5 rounded-lg-t border border-os-border bg-os-surface px-4 py-3">
         <span className="text-[11.5px] text-os-dim">Life areas</span>
         {LIFE_AREAS.map((area) => (
           <span key={area.id} className="flex items-center gap-2.5 text-[11.5px] text-os-muted">
@@ -279,7 +279,7 @@ export default function OrgChartPage({ searchParams }: { searchParams?: { ventur
             return (
               <section
                 key={department.id}
-                className="org-connector flex w-72 shrink-0 flex-col items-center gap-3.5 wide:rounded-2xl wide:border wide:border-os-border wide:bg-os-surface wide:px-4 wide:py-5"
+                className="org-connector flex w-72 shrink-0 flex-col items-center gap-3.5 wide:px-4 wide:py-5"
               >
                 <div className="text-[13px] font-medium">{department.name}</div>
                 {area && (
@@ -305,7 +305,7 @@ export default function OrgChartPage({ searchParams }: { searchParams?: { ventur
                     <div
                       key={agent.id}
                       title={agent.description}
-                      className={`w-full rounded-xl border border-os-border-bright bg-os-surface px-4 py-3 ${
+                      className={`w-full rounded-lg-t border border-os-border-bright bg-os-surface px-4 py-3 ${
                         dimFor(agent.id) ? 'opacity-20' : ''
                       }`}
                       style={

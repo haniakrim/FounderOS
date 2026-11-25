@@ -531,7 +531,7 @@ export function SkillHierarchy({
 
       {/* GladOS: the file panel on the kit */}
       {G && sel && selDomain && selPath && (
-        <div className="wg-skh-panel" role="region" aria-label={`${sel.name} location`}>
+        <div className="wg-skh-panel glass-face glass-face--strong" role="region" aria-label={`${sel.name} location`}>
           <div className="wg-skh-panel-top">
             <span className="wg-cap">{sel.group}</span>
             <GButton variant="icon" size="compact" aria-label="Close" onClick={() => setSel(null)}>
@@ -556,8 +556,7 @@ export function SkillHierarchy({
       {/* vertical file-hierarchy panel */}
       {!G && sel && selDomain && selPath && (
         <div
-          className="skh-panel absolute bottom-4 right-4 top-4 w-[290px] overflow-y-auto rounded-[16px] border p-4"
-          style={{ background: 'color-mix(in srgb, var(--elevated) 92%, transparent)', borderColor: 'rgb(var(--mist-rgb) / 0.12)', backdropFilter: 'blur(10px)' }}
+          className="skh-panel glass-face glass-face--strong absolute bottom-4 right-4 top-4 w-[290px] overflow-y-auto rounded-[24px] p-4"
         >
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full" style={{ background: domainColor(selDomain.ci) }} />
@@ -569,7 +568,7 @@ export function SkillHierarchy({
           <div className="mt-1.5 text-[16px] font-medium leading-snug text-os-text">{sel.name}</div>
 
           {/* the vertical hierarchy — where this skill lives */}
-          <div className="mt-3 rounded-[11px] border border-os-border bg-os-surface2 p-3 font-mono text-[10.5px] leading-[1.9]">
+          <div className="glass-well mt-3 border border-os-border bg-os-surface2 p-3 font-mono text-[10.5px] leading-[1.9]">
             <div className="text-os-dim">skills/</div>
             <div className="pl-3 text-os-muted">
               <span style={{ color: domainColor(selDomain.ci) }}>├</span> {selPath[0]}
@@ -599,7 +598,7 @@ export function SkillHierarchy({
 
       <style dangerouslySetInnerHTML={{ __html: `
         .skh { animation: skh-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-        @keyframes skh-in { from { opacity: 0; transform: translateY(8px); } }
+        @keyframes skh-in { from { transform: translateY(8px); } } /* holds the glass panel: rises, never fades */
         .skh-fade { transition: opacity 0.35s ease; }
         .skh-node { transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.4); transform-box: fill-box; transform-origin: center; }
         g:hover > .skh-node { transform: scale(1.25); }
@@ -609,7 +608,7 @@ export function SkillHierarchy({
         g:hover > .skh-hover-label { opacity: 1; }
         g:hover > .skh-node .skh-glow { opacity: 0.3; }
         .skh-panel { animation: skh-panel-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-        @keyframes skh-panel-in { from { opacity: 0; transform: translateX(12px); } }
+        @keyframes skh-panel-in { from { transform: translateX(12px); } }
         @media (prefers-reduced-motion: reduce) {
           .skh, .skh-panel { animation: none; }
           .skh-node, .skh-fade, .skh-glow, .skh-move, .skh-hover-label { transition: none; }

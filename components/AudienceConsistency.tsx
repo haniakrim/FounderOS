@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Maximize2, X } from 'lucide-react';
 import {
   bucketPostingByDay,
@@ -11,6 +11,8 @@ import {
   type PostingActivityDay,
 } from '@/lib/posting-activity';
 import { channelColor } from '@/lib/series';
+import { useMeltEnd, useMeltPhase } from '@/lib/use-melt';
+import { Layer } from '@/components/g/Overlays';
 import { channelsNetChange, rangeWindow } from '@/lib/social-range';
 
 type Range = 7 | 30 | 60 | 'all';
@@ -286,6 +288,11 @@ export function AudienceConsistency({
 }) {
   const [range, setRange] = useState<Range>(30);
   const [expanded, setExpanded] = useState(false);
+  // Collapse melts the expanded face (lib/use-melt): `expanded` goes false at once, the face lingers for the melt.
+  const collapse = () => setExpanded(false);
+  const faceRef = useRef<HTMLDivElement>(null);
+  const melt = useMeltPhase(expanded);
+  const onMeltEnd = useMeltEnd(faceRef, melt.melting, melt.end);
 
   const { axis, audienceVals, carried, from, days, platforms, net, stale, lastSynced } = useMemo(() => {
     // One window for the line, the bars and "+N net" (lib/social-range.ts):
@@ -386,52 +393,55 @@ export function AudienceConsistency({
         )}
       </div>
 
-      {expanded && (
-        <div
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm sm:p-6"
-          onClick={() => setExpanded(false)}
-        >
-          <div
-            className="c-pop flex max-h-[94vh] w-[min(1240px,96vw)] flex-col overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-os-border px-5 py-3.5">
-              <div>
-                <div className="text-[15px] font-medium">Combined audience &amp; posting consistency</div>
-                <div className="mt-0.5 text-[12.5px] text-os-muted">Social</div>
+      {/* Portalled to <body>: this card frosts, and a frosted ancestor traps a fixed layer. */}
+      {melt.mounted && (
+        <Layer>
+          <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 sm:p-6" data-melting={melt.melting ? '' : undefined}>
+            {/* The scrim is the face's sibling (glass brief §3.2): it frosts and dims the page; the face frosts on its own and melts on close. */}
+            <div className="gl-scrim" aria-hidden onClick={collapse} />
+            <div
+              ref={faceRef}
+              onAnimationEnd={onMeltEnd}
+              className={`c-pop glass-face--strong gl-materialise relative flex max-h-[94vh] w-[min(1240px,96vw)] flex-col overflow-hidden${melt.melting ? ' is-melting' : ''}`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-os-border px-5 py-3.5">
+                <div>
+                  <div className="text-[15px] font-medium">Combined audience &amp; posting consistency</div>
+                  <div className="mt-0.5 text-[12.5px] text-os-muted">Social</div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <RangeChips value={range} onChange={setRange} />
+                  <button
+                    onClick={collapse}
+                    aria-label="Close"
+                    className="flex h-7 w-7 items-center justify-center rounded-sm-t border border-os-border text-os-dim transition-colors hover:bg-os-surface2 hover:text-os-text"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
-              <div className="flex items-center gap-4">
-                <RangeChips value={range} onChange={setRange} />
-                <button
-                  onClick={() => setExpanded(false)}
-                  aria-label="Close"
-                  className="flex h-7 w-7 items-center justify-center rounded-sm-t border border-os-border text-os-dim transition-colors hover:bg-os-surface2 hover:text-os-text"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
 
-            <div className="flex-1 overflow-y-auto px-5 py-4">
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-[13px] font-medium text-os-muted">Combined audience</span>
-                {netLabel}
+              <div className="flex-1 overflow-y-auto px-5 py-4">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="text-[13px] font-medium text-os-muted">Combined audience</span>
+                  {netLabel}
+                </div>
+                <ChartPair
+                  axis={axis}
+                  audienceVals={audienceVals}
+                  carried={carried}
+                  from={from}
+                  days={days}
+                  platforms={platforms}
+                  audClass="h-[clamp(240px,40vh,420px)]"
+                  postClass="h-[clamp(160px,26vh,300px)]"
+                />
+                {staleNote}
+                <PlatformLegend platforms={platforms} days={days} />
               </div>
-              <ChartPair
-                axis={axis}
-                audienceVals={audienceVals}
-                carried={carried}
-                from={from}
-                days={days}
-                platforms={platforms}
-                audClass="h-[clamp(240px,40vh,420px)]"
-                postClass="h-[clamp(160px,26vh,300px)]"
-              />
-              {staleNote}
-              <PlatformLegend platforms={platforms} days={days} />
             </div>
           </div>
-        </div>
+        </Layer>
       )}
     </div>
   );

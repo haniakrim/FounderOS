@@ -68,7 +68,7 @@ export function FocusPanel({
   const color = CATEGORY_COLOR[KIND_CATEGORY[entity.kind] ?? 'system'];
 
   const stat = (label: string, value: string, hint: string) => (
-    <div className="rounded-[9px] border border-os-border bg-os-surface2 px-2.5 py-2" title={hint}>
+    <div className="glass-well px-2.5 py-2" title={hint}>
       <div className="font-mono text-[14px] font-light text-os-text">{value}</div>
       <div className="mt-0.5 text-[10px] text-os-dim">{label}</div>
     </div>
@@ -182,8 +182,8 @@ export function FocusPanel({
       </div>
 
       <style dangerouslySetInnerHTML={{ __html: `
-        .kv-panel { animation: kv-panel-in 0.28s cubic-bezier(0.2,0.7,0.2,1) both; }
-        @keyframes kv-panel-in { from { opacity: 0; transform: translateX(14px); } }
+        .kv-panel { animation: kv-panel-in var(--gl-dur-drawer) var(--gl-spring-drawer) both; }
+        @keyframes kv-panel-in { from { transform: translateX(14px); } } /* a panel slides in; it never fades (glass brief §4) */
         @media (prefers-reduced-motion: reduce) { .kv-panel { animation: none; } }
       ` }} />
     </div>

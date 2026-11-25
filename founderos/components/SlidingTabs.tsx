@@ -26,7 +26,7 @@ export function SlidingTabs<T extends string>({
       <span
         aria-hidden
         className={`pointer-events-none absolute transition-transform duration-lens ease-lens ${
-          pill ? 'bottom-[3px] left-[3px] top-[3px] rounded-[5px] bg-os-surface2' : '-bottom-px left-0 h-[2px] bg-os-text'
+          pill ? 'gl-on bottom-[3px] left-[3px] top-[3px] rounded-full' : '-bottom-px left-0 h-[2px] bg-os-text'
         }`}
         style={{ width: tabWidth, transform: `translateX(${i * tabWidth}px)` }}
       />
@@ -47,7 +47,7 @@ export function SlidingTabs<T extends string>({
             {t.count != null && (
               <span
                 className={`px-1.5 text-[9.5px] leading-[15px] tracking-normal ${
-                  active ? 'bg-os-text text-os-ink' : 'bg-os-surface text-os-dim'
+                  active ? 'gl-on text-os-text' : 'bg-os-surface text-os-dim'
                 }`}
               >
                 {t.count}
