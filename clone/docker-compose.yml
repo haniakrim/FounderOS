@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    image: matchco-workspace
+    container_name: matchco-workspace
+    ports:
+      - "4210:3000"
+    env_file:
+      - .env
+    environment:
+      AUTO_SEED: "false"
+      DATABASE_PATH: /data/workspace.db
+      # live keys go here at cutover (never committed):
+      # RESEND_API_KEY / EMAIL_FROM / STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET
+      # GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / PASSKEY_RP_ID / PASSKEY_ORIGINS
+    volumes:
+      - workspace-data:/data
+    restart: unless-stopped
+
+volumes:
+  workspace-data:

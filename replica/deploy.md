@@ -1,6 +1,17 @@
 # Deploy checklist: **Kovanel** (`kovanel.com`)
 
-Date: `2026-11-19`  App root: `clone/`  Go from user: **not yet** *(awaiting operator go-ahead per `/replica-deploy` & `AGENTS.md`)*
+Date: `2026-11-19` · re-verified `2026-11-26`  App root: `clone/`  Go from user: **not yet** *(awaiting operator go-ahead per `/replica-deploy` & `AGENTS.md`)*
+
+## 2026-11-26 re-verification (full local pass)
+
+- `npm --prefix ./clone run typecheck` -> exit `0`
+- `npm --prefix ./clone test` -> `6 passed / 6` (Vitest)
+- `npm --prefix ./clone run build` -> exit `0`; now with `output: "standalone"` added to `clone/next.config.mjs` for single-file deploys
+- Production smoke (`node .next/standalone/server.js`, port `4110`): `/login` `200`; gated `/dashboard` `307` -> `/login?next=%2Fdashboard`; security headers live: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy camera=(), microphone=(), geolocation=()`, `Strict-Transport-Security: max-age=63072000; includeSubDomains`
+- Auth audit: all 15 gated pages call `requireWorkspaceSession` (DB-verified session, `getSessionByToken`); of 34 API routes, the only session-free ones are public auth entrypoints (login `12`/min, magic-link `8`/min rate-limited) and the Stripe webhook, which is signature-verified
+- `clone/.gitignore` covers `data/`, `*.db`, `.env*`; secrets only via `.env.example`
+- Rebrand sweep on `clone/`: clean, exit `0`
+- Remaining open item is the same as before: live-host provisioning (persistent volume, `AUTO_SEED=false`, backups) — needs the operator go-ahead
 
 ## Preflight (all verified locally on `2026-11-19`)
 
@@ -18,6 +29,10 @@ Date: `2026-11-19`  App root: `clone/`  Go from user: **not yet** *(awaiting ope
 
 ## Production Cutover Steps (Operator Account Actions — Not Executed Until Your Go-Ahead)
 
+Docker artifacts `2026-11-26`: image `matchco-workspace` builds from the repo root (`docker build -f clone/Dockerfile .`, exit 0) and runs verified (`docker run -p 4210:3000`: `/pricing` 200 with the DFY section, `/login` 200; `AUTO_SEED=false`, volume at `/data/workspace.db`). At cutover: push/copy the image or run `docker compose up -d` on the host from `clone/`, then set the live keys from this table in the compose `environment` block (never committed).
+
+Pre-cutover verification `2026-11-26`: `npm run build` exit 0 at `clone/`; standalone prod smoke on 4112 — `/pricing` 200 (DFY section present), `/login` 200; clone vitest 16/16; root vitest 368 files / 0 failures. The build artifact runs as `clone/.next/standalone/server.js`. Steps below need only the operator's registrar purchase, host access and live keys.
+
 - [ ] **Separate production volume & SQLite backups:** Provision a persistent volume on Fly.io or Render (`DATABASE_PATH=/data/workspace.db`, `AUTO_SEED=false`), enable daily volume snapshots + Litestream WAL replication, and run migrations automatically on server boot (`lib/db.ts`).
 - [ ] **Environment variables set on host** (matching `clone/.env.example`):
   - `APP_URL=https://kovanel.com`
@@ -28,6 +43,8 @@ Date: `2026-11-19`  App root: `clone/`  Go from user: **not yet** *(awaiting ope
   - `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET`
   - `STRIPE_SECRET_KEY` (`sk_live_...`) + `STRIPE_WEBHOOK_SECRET` (`whsec_...`)
   - `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_ANNUAL`, `STRIPE_PRICE_STUDIO_MONTHLY`, `STRIPE_PRICE_STUDIO_ANNUAL`
+  - `PASSKEY_RP_ID=kovanel.com` + `PASSKEY_ORIGINS=https://kovanel.com,https://www.kovanel.com` (passkey ceremonies fail against the localhost default without this)
+  - `OPERATOR_INBOX_EMAIL` (optional: lead alerts for the /pricing build-requests form)
 - [ ] **Stripe live mode:** Recreate `Kovanel Operator` (`$29/mo`, `$290/yr`) and `Kovanel Studio` (`$79/mo`, `$790/yr`), register webhook `https://kovanel.com/api/webhooks/stripe`, run one live test purchase, and refund it.
 - [ ] **Google OAuth:** Add `https://kovanel.com` to Authorized JavaScript Origins and `https://kovanel.com/api/auth/google/callback` to Authorized Redirect URIs (`openid email profile` only).
 - [ ] **Email sending domain:** Verify `mail.kovanel.com` in Resend.

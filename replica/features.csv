@@ -2,7 +2,7 @@ feature,area,priority,original,clone,notes
 Boot splash with brand mark,boot,must,yes,yes,Kovanel compass mark + mineral-jade indeterminate bar on boot
 Session gate while auth resolves,shell,must,yes,yes,Fast /api/auth/session check routes immediately to /dashboard or /login
 Sign in with Google OAuth,auth,must,yes,yes,Official OpenID Connect flow (/api/auth/google/start + /callback) with CSRF oauth_states
-Sign in with passkey,auth,should,yes,partial,operator_identities schema + UI notice live; WebAuthn hardware ceremony queued on roadmap
+Sign in with passkey,auth,should,yes,yes,"@simplewebauthn v14.1.0/14.0.0; email-first login + settings add/remove (6 routes, lib/passkey.ts, single-use 5-min challenges); delete blocked while last way in"
 Sign in with email + password,auth,must,yes,yes,scrypt + timingSafeEqual password auth with HttpOnly SHA-256 session cookies
 Forgot password flow,auth,must,yes,yes,Single-use 15-min reset tokens (/forgot-password + /reset-password) revoking prior sessions
 Magic-link sign-in (email only),auth,must,yes,yes,SHA-256 hashed 15-min single-use magic links via Resend + local loopback verification
@@ -45,3 +45,9 @@ F3 Global Command+K quick-capture modal from any screen,ux,should,no,yes,"Entrep
 F4 Fail-closed per-operator session auth + audit log,security,must,no,yes,"Entrepreneur fix: multi-operator roles, SHA-256 session cookies, 404 tenant isolation"
 F5 Honest 3-state connector status + idempotent sync,integrations,must,no,yes,Entrepreneur fix: never fakes connected state; unique external_id dedupe
 F6 Flat workspace pricing ($0 Solo / $29 Operator) + 1-click cancel,billing,must,no,yes,Entrepreneur fix: beats $50/mo card wall and 5-seat CRM traps; 1-click cancel in /finance
+"DFY1 Done for You offer card (US$5,800; first Business month + $500 tokens; dedicated CSM; platform fee from month two)",marketing,must,yes,yes,"founderos.sh/#pricing verbatim; sold by call, not cart"
+"DFY2 Book-a-call intake form (name/email/company/team size/note -> Request a call)",marketing,must,yes,yes,"#talk; happy path = 3 interactions; form + /api/build-requests built in clone; S20 layout diff recorded (diffs/S20-pricing.json, score 34.8 different: original captures a scroll-embedded section mid-landing-page vs the clone's dedicated /pricing page, structure comparison not meaningful across those two framings)"
+DFY3 Free platform / free community cards ("three ways in"),marketing,should,yes,yes,"ways-in strip (free signup + build-out call) live on clone /pricing; no owned community, none staged"
+"DFY4 Compute gated to Business (up to 100 computers, 250 sandboxes, 50 concurrent)",compute,could,yes,no,"Landing claims 57ms median boot (#1 of 28, ComputeSDK burst benchmark run 2026-10-23)"
+DFY5 Verbatim Trustpilot reviews block,marketing,could,yes,no,Reviewer- and Trustpilot-owned; clone carries only its own reviewer content
+DFY6 FAQ block incl. done-for-you and AI-cost answers,marketing,should,yes,yes,"FAQ on clone /pricing, <details>-based, fresh Q&A grounded in the product"

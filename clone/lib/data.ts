@@ -56,7 +56,8 @@ export interface Run {
   createdAt: number;
 }
 
-export type RunEventKind = "message" | "tool_call" | "decision" | "error" | "finish";
+export type RunEventKind =
+  "message" | "tool_call" | "decision" | "error" | "finish";
 
 export interface RunEvent {
   id: string;
@@ -198,8 +199,8 @@ export interface SubscriptionRecord {
 }
 
 export class AccessError extends Error {
-  status: 401 | 403 | 404;
-  constructor(status: 401 | 403 | 404, message: string) {
+  status: 401 | 403 | 404 | 409;
+  constructor(status: 401 | 403 | 404 | 409, message: string) {
     super(message);
     this.status = status;
   }
@@ -208,7 +209,7 @@ export class AccessError extends Error {
 function requireAuth(
   principal: AuthPrincipal | null,
   action: Parameters<typeof authorize>[1],
-  resourceCompanyId?: string | null
+  resourceCompanyId?: string | null,
 ): string {
   const decision = authorize(principal, action, resourceCompanyId);
   if (!decision.ok) {
@@ -231,8 +232,8 @@ function isEnvConnectorConfigured(key: string): boolean {
     case "imap":
       return Boolean(
         process.env.IMAP_HOST?.trim() &&
-          process.env.IMAP_USER?.trim() &&
-          process.env.IMAP_PASS?.trim()
+        process.env.IMAP_USER?.trim() &&
+        process.env.IMAP_PASS?.trim(),
       );
     case "slack":
       return Boolean(process.env.SLACK_BOT_TOKEN?.trim());
@@ -240,12 +241,15 @@ function isEnvConnectorConfigured(key: string): boolean {
       return Boolean(process.env.STRIPE_SECRET_KEY?.trim());
     case "paypal":
       return Boolean(
-        process.env.PAYPAL_CLIENT_ID?.trim() && process.env.PAYPAL_CLIENT_SECRET?.trim()
+        process.env.PAYPAL_CLIENT_ID?.trim() &&
+        process.env.PAYPAL_CLIENT_SECRET?.trim(),
       );
     case "notion":
       return Boolean(process.env.NOTION_API_KEY?.trim());
     case "resend":
-      return Boolean(process.env.RESEND_API_KEY?.trim() && process.env.EMAIL_FROM?.trim());
+      return Boolean(
+        process.env.RESEND_API_KEY?.trim() && process.env.EMAIL_FROM?.trim(),
+      );
     default:
       return false;
   }
@@ -268,7 +272,7 @@ export function listCompanyAgents(principal: AuthPrincipal | null): Agent[] {
               ) as hasActiveRun
          from agents a
         where a.company_id = ?
-        order by a.created_at asc, a.name asc`
+        order by a.created_at asc, a.name asc`,
     )
     .all(companyId) as Array<{
     id: string;
@@ -305,7 +309,7 @@ export function createCompanyAgent(
     instructions?: string;
     approvalMode?: ApprovalMode;
     stepBudget?: number;
-  }
+  },
 ): Agent {
   const companyId = requireAuth(principal, "manage_agents");
   const db = getDb();
@@ -314,7 +318,7 @@ export function createCompanyAgent(
   const stepBudget = input.stepBudget ?? 10;
   db.prepare(
     `insert into agents (id, company_id, name, kind, skills, instructions, approval_mode, step_budget, status)
-     values (?, ?, ?, ?, ?, ?, ?, ?, 'idle')`
+     values (?, ?, ?, ?, ?, ?, ?, ?, 'idle')`,
   ).run(
     id,
     companyId,
@@ -323,7 +327,7 @@ export function createCompanyAgent(
     JSON.stringify(input.skills),
     input.instructions?.trim() ?? "",
     approvalMode,
-    stepBudget
+    stepBudget,
   );
   return {
     id,
@@ -341,7 +345,7 @@ export function createCompanyAgent(
 export function startCompanyAgentRun(
   principal: AuthPrincipal | null,
   agentId: string,
-  options: { laneId?: string; dryRun?: boolean } = {}
+  options: { laneId?: string; dryRun?: boolean } = {},
 ): { run: Run; alreadyActive: boolean } {
   const companyId = requireAuth(principal, "write");
   const db = getDb();
@@ -349,10 +353,15 @@ export function startCompanyAgentRun(
   const agentOwner = db
     .prepare(
       `select id, company_id as companyId, name, approval_mode as approvalMode
-         from agents where id = ?`
+         from agents where id = ?`,
     )
     .get(agentId) as
-    | { id: string; companyId: string; name: string; approvalMode: ApprovalMode }
+    | {
+        id: string;
+        companyId: string;
+        name: string;
+        approvalMode: ApprovalMode;
+      }
     | undefined;
 
   if (!agentOwner) {
@@ -363,7 +372,7 @@ export function startCompanyAgentRun(
   const existingActive = db
     .prepare(
       `select id from agent_runs
-        where agent_id = ? and status in ('queued','awaiting_approval','running')`
+        where agent_id = ? and status in ('queued','awaiting_approval','running')`,
     )
     .get(agentId) as { id: string } | undefined;
 
@@ -373,15 +382,19 @@ export function startCompanyAgentRun(
   }
 
   const runId = `run_${crypto.randomUUID()}`;
-  const dryRun = options.dryRun || agentOwner.approvalMode === "dry_run" ? 1 : 0;
-  const requiresApproval = !dryRun && agentOwner.approvalMode === "review" ? 1 : 0;
-  const initialStatus: RunStatus = requiresApproval ? "awaiting_approval" : "queued";
+  const dryRun =
+    options.dryRun || agentOwner.approvalMode === "dry_run" ? 1 : 0;
+  const requiresApproval =
+    !dryRun && agentOwner.approvalMode === "review" ? 1 : 0;
+  const initialStatus: RunStatus = requiresApproval
+    ? "awaiting_approval"
+    : "queued";
   const now = Math.floor(Date.now() / 1000);
 
   db.prepare(
     `insert into agent_runs
       (id, company_id, agent_id, lane_id, status, dry_run, requires_approval, created_at)
-     values (?, ?, ?, ?, ?, ?, ?, ?)`
+     values (?, ?, ?, ?, ?, ?, ?, ?)`,
   ).run(
     runId,
     companyId,
@@ -390,20 +403,20 @@ export function startCompanyAgentRun(
     initialStatus,
     dryRun,
     requiresApproval,
-    now
+    now,
   );
 
   if (requiresApproval) {
     db.prepare(
       `insert into run_events (id, run_id, seq, kind, payload, created_at)
-       values (?, ?, 1, 'decision', ?, ?)`
+       values (?, ?, 1, 'decision', ?, ?)`,
     ).run(
       `ev_${crypto.randomUUID()}`,
       runId,
       JSON.stringify({
         text: "Paused at approval gate: review and approve before external actions execute.",
       }),
-      now
+      now,
     );
   } else {
     processAgentRun(runId, companyId);
@@ -413,7 +426,10 @@ export function startCompanyAgentRun(
   return { run, alreadyActive: false };
 }
 
-export function approveCompanyAgentRun(principal: AuthPrincipal | null, runId: string): Run {
+export function approveCompanyAgentRun(
+  principal: AuthPrincipal | null,
+  runId: string,
+): Run {
   const db = getDb();
   const row = db
     .prepare("select id, company_id as companyId from agent_runs where id = ?")
@@ -425,14 +441,17 @@ export function approveCompanyAgentRun(principal: AuthPrincipal | null, runId: s
   db.prepare(
     `update agent_runs
         set approved_at = ?, status = 'queued'
-      where id = ? and company_id = ? and status = 'awaiting_approval'`
+      where id = ? and company_id = ? and status = 'awaiting_approval'`,
   ).run(now, runId, companyId);
 
   processAgentRun(runId, companyId);
   return getCompanyRunWithEvents(principal, runId).run;
 }
 
-export function cancelCompanyAgentRun(principal: AuthPrincipal | null, runId: string): Run {
+export function cancelCompanyAgentRun(
+  principal: AuthPrincipal | null,
+  runId: string,
+): Run {
   const db = getDb();
   const row = db
     .prepare("select id, company_id as companyId from agent_runs where id = ?")
@@ -444,7 +463,7 @@ export function cancelCompanyAgentRun(principal: AuthPrincipal | null, runId: st
   db.prepare(
     `update agent_runs
         set status = 'cancelled', finished_at = ?
-      where id = ? and company_id = ? and status in ('queued','awaiting_approval')`
+      where id = ? and company_id = ? and status in ('queued','awaiting_approval')`,
   ).run(now, runId, companyId);
   return getCompanyRunWithEvents(principal, runId).run;
 }
@@ -468,7 +487,10 @@ function mapRunRow(row: Record<string, unknown>): Run {
   };
 }
 
-export function listCompanyRuns(principal: AuthPrincipal | null, limit = 25): Run[] {
+export function listCompanyRuns(
+  principal: AuthPrincipal | null,
+  limit = 25,
+): Run[] {
   const companyId = requireAuth(principal, "read");
   const db = getDb();
   const rows = db
@@ -483,7 +505,7 @@ export function listCompanyRuns(principal: AuthPrincipal | null, limit = 25): Ru
          join agents a on a.id = r.agent_id
         where r.company_id = ?
         order by r.created_at desc, r.rowid desc
-        limit ?`
+        limit ?`,
     )
     .all(companyId, limit) as Array<Record<string, unknown>>;
   return rows.map(mapRunRow);
@@ -491,7 +513,7 @@ export function listCompanyRuns(principal: AuthPrincipal | null, limit = 25): Ru
 
 export function getCompanyRunWithEvents(
   principal: AuthPrincipal | null,
-  runId: string
+  runId: string,
 ): { run: Run; events: RunEvent[] } {
   const db = getDb();
   const row = db
@@ -504,7 +526,7 @@ export function getCompanyRunWithEvents(
               r.error, r.created_at as createdAt
          from agent_runs r
          join agents a on a.id = r.agent_id
-        where r.id = ?`
+        where r.id = ?`,
     )
     .get(runId) as Record<string, unknown> | undefined;
 
@@ -518,7 +540,7 @@ export function getCompanyRunWithEvents(
       `select id, run_id as runId, seq, kind, payload, created_at as createdAt
          from run_events
         where run_id = ?
-        order by seq asc`
+        order by seq asc`,
     )
     .all(runId) as Array<{
     id: string;
@@ -558,28 +580,30 @@ export function listCompanyLanes(principal: AuthPrincipal | null): TaskLane[] {
       `select id, company_id as companyId, name, sort
          from task_lanes
         where company_id = ?
-        order by sort asc, name asc`
+        order by sort asc, name asc`,
     )
     .all(companyId) as TaskLane[];
 }
 
 export function createCompanyLane(
   principal: AuthPrincipal | null,
-  input: { name: string; sort?: number }
+  input: { name: string; sort?: number },
 ): TaskLane {
   const companyId = requireAuth(principal, "write");
   const db = getDb();
   const id = `lane_${crypto.randomUUID()}`;
   const sort = input.sort ?? 0;
   db.prepare(
-    "insert into task_lanes (id, company_id, name, sort) values (?, ?, ?, ?)"
+    "insert into task_lanes (id, company_id, name, sort) values (?, ?, ?, ?)",
   ).run(id, companyId, input.name.trim(), sort);
   return { id, companyId, name: input.name.trim(), sort };
 }
 
 // --- Unified Inbox ----------------------------------------------------------
 
-export function listCompanyInboxChannels(principal: AuthPrincipal | null): InboxChannel[] {
+export function listCompanyInboxChannels(
+  principal: AuthPrincipal | null,
+): InboxChannel[] {
   const companyId = requireAuth(principal, "read");
   const db = getDb();
   const rows = db
@@ -587,7 +611,7 @@ export function listCompanyInboxChannels(principal: AuthPrincipal | null): Inbox
       `select id, company_id as companyId, kind, label, address, status, last_sync_at as lastSyncAt
          from inbox_channels
         where company_id = ?
-        order by created_at asc`
+        order by created_at asc`,
     )
     .all(companyId) as InboxChannel[];
 
@@ -599,16 +623,25 @@ export function listCompanyInboxChannels(principal: AuthPrincipal | null): Inbox
 
 export function createCompanyInboxChannel(
   principal: AuthPrincipal | null,
-  input: { kind: InboxChannel["kind"]; label: string; address?: string }
+  input: { kind: InboxChannel["kind"]; label: string; address?: string },
 ): InboxChannel {
   const companyId = requireAuth(principal, "manage_integrations");
   const db = getDb();
   const id = `ch_${crypto.randomUUID()}`;
-  const status = isEnvConnectorConfigured(input.kind) ? "connected" : "not_configured";
+  const status = isEnvConnectorConfigured(input.kind)
+    ? "connected"
+    : "not_configured";
   db.prepare(
     `insert into inbox_channels (id, company_id, kind, label, address, status)
-     values (?, ?, ?, ?, ?, ?)`
-  ).run(id, companyId, input.kind, input.label.trim(), input.address?.trim() || null, status);
+     values (?, ?, ?, ?, ?, ?)`,
+  ).run(
+    id,
+    companyId,
+    input.kind,
+    input.label.trim(),
+    input.address?.trim() || null,
+    status,
+  );
   return {
     id,
     companyId,
@@ -622,7 +655,7 @@ export function createCompanyInboxChannel(
 
 export function listCompanyInboxMessages(
   principal: AuthPrincipal | null,
-  options: { unreadOnly?: boolean; channelId?: string } = {}
+  options: { unreadOnly?: boolean; channelId?: string } = {},
 ): InboxMessage[] {
   const companyId = requireAuth(principal, "read");
   const db = getDb();
@@ -645,7 +678,7 @@ export function listCompanyInboxMessages(
          from inbox_messages m
          join inbox_channels c on c.id = m.channel_id
         where ${clauses.join(" and ")}
-        order by m.received_at desc`
+        order by m.received_at desc`,
     )
     .all(...params) as Array<Record<string, unknown>>;
 
@@ -668,28 +701,31 @@ export function listCompanyInboxMessages(
 export function markCompanyMessageRead(
   principal: AuthPrincipal | null,
   messageId: string,
-  read: boolean
+  read: boolean,
 ): InboxMessage {
   const db = getDb();
   const existing = db
-    .prepare("select id, company_id as companyId from inbox_messages where id = ?")
+    .prepare(
+      "select id, company_id as companyId from inbox_messages where id = ?",
+    )
     .get(messageId) as { id: string; companyId: string } | undefined;
   if (!existing) throw new AccessError(404, "Resource not found.");
   const companyId = requireAuth(principal, "write", existing.companyId);
 
-  db.prepare("update inbox_messages set read = ? where id = ? and company_id = ?").run(
-    read ? 1 : 0,
-    messageId,
-    companyId
+  db.prepare(
+    "update inbox_messages set read = ? where id = ? and company_id = ?",
+  ).run(read ? 1 : 0, messageId, companyId);
+  const updated = listCompanyInboxMessages(principal).find(
+    (m) => m.id === messageId,
   );
-  const updated = listCompanyInboxMessages(principal).find((m) => m.id === messageId);
   if (!updated) throw new AccessError(404, "Resource not found.");
   return updated;
 }
 
-export function syncCompanyInbox(
-  principal: AuthPrincipal | null
-): { checkedChannels: number; connectedChannels: number } {
+export function syncCompanyInbox(principal: AuthPrincipal | null): {
+  checkedChannels: number;
+  connectedChannels: number;
+} {
   const companyId = requireAuth(principal, "write");
   const db = getDb();
   const channels = listCompanyInboxChannels(principal);
@@ -698,11 +734,9 @@ export function syncCompanyInbox(
   for (const ch of channels) {
     if (ch.status === "connected") {
       connected += 1;
-      db.prepare("update inbox_channels set last_sync_at = ? where id = ? and company_id = ?").run(
-        now,
-        ch.id,
-        companyId
-      );
+      db.prepare(
+        "update inbox_channels set last_sync_at = ? where id = ? and company_id = ?",
+      ).run(now, ch.id, companyId);
     }
   }
   return { checkedChannels: channels.length, connectedChannels: connected };
@@ -720,7 +754,7 @@ export function listCompanyDeals(principal: AuthPrincipal | null): Deal[] {
               currency, notes, updated_at as updatedAt
          from deals
         where company_id = ?
-        order by updated_at desc, created_at desc`
+        order by updated_at desc, created_at desc`,
     )
     .all(companyId) as Deal[];
 }
@@ -734,7 +768,7 @@ export function createCompanyDeal(
     valueCents?: number;
     currency?: string;
     notes?: string;
-  }
+  },
 ): Deal {
   const companyId = requireAuth(principal, "write");
   const db = getDb();
@@ -748,8 +782,19 @@ export function createCompanyDeal(
 
   db.prepare(
     `insert into deals (id, company_id, name, stage, contact_email, value_cents, currency, notes, created_at, updated_at)
-     values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-  ).run(id, companyId, input.name.trim(), stage, contactEmail, valueCents, currency, notes, now, now);
+     values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  ).run(
+    id,
+    companyId,
+    input.name.trim(),
+    stage,
+    contactEmail,
+    valueCents,
+    currency,
+    notes,
+    now,
+    now,
+  );
 
   return {
     id,
@@ -772,14 +817,14 @@ export function updateCompanyDeal(
     name?: string;
     valueCents?: number;
     notes?: string;
-  }
+  },
 ): Deal {
   const db = getDb();
   const existing = db
     .prepare(
       `select id, company_id as companyId, name, stage, contact_email as contactEmail,
               value_cents as valueCents, currency, notes
-         from deals where id = ?`
+         from deals where id = ?`,
     )
     .get(dealId) as Omit<Deal, "updatedAt"> | undefined;
   if (!existing) throw new AccessError(404, "Resource not found.");
@@ -790,13 +835,22 @@ export function updateCompanyDeal(
     name: patch.name?.trim() ?? existing.name,
     stage: patch.stage ?? existing.stage,
     valueCents: patch.valueCents ?? existing.valueCents,
-    notes: patch.notes !== undefined ? patch.notes.trim() || null : existing.notes,
+    notes:
+      patch.notes !== undefined ? patch.notes.trim() || null : existing.notes,
   };
   db.prepare(
     `update deals
         set name = ?, stage = ?, value_cents = ?, notes = ?, updated_at = ?
-      where id = ? and company_id = ?`
-  ).run(next.name, next.stage, next.valueCents, next.notes, now, dealId, companyId);
+      where id = ? and company_id = ?`,
+  ).run(
+    next.name,
+    next.stage,
+    next.valueCents,
+    next.notes,
+    now,
+    dealId,
+    companyId,
+  );
 
   return { ...existing, ...next, updatedAt: now };
 }
@@ -813,7 +867,7 @@ export function listCompanyTasks(principal: AuthPrincipal | null): TaskItem[] {
          from tasks t
          left join task_lanes l on l.id = t.lane_id
         where t.company_id = ?
-        order by t.sort asc, t.created_at desc`
+        order by t.sort asc, t.created_at desc`,
     )
     .all(companyId) as TaskItem[];
 }
@@ -825,7 +879,7 @@ export function createCompanyTask(
     laneId?: string | null;
     status?: TaskItem["status"];
     dueAt?: number | null;
-  }
+  },
 ): TaskItem {
   const companyId = requireAuth(principal, "write");
   const db = getDb();
@@ -842,7 +896,7 @@ export function createCompanyTask(
   }
   db.prepare(
     `insert into tasks (id, company_id, lane_id, title, status, due_at, sort)
-     values (?, ?, ?, ?, ?, ?, 0)`
+     values (?, ?, ?, ?, ?, ?, 0)`,
   ).run(id, companyId, laneId, input.title.trim(), status, input.dueAt ?? null);
 
   return {
@@ -864,13 +918,13 @@ export function updateCompanyTask(
     laneId?: string | null;
     status?: TaskItem["status"];
     dueAt?: number | null;
-  }
+  },
 ): TaskItem {
   const db = getDb();
   const existing = db
     .prepare(
       `select id, company_id as companyId, lane_id as laneId, title, status, due_at as dueAt, sort
-         from tasks where id = ?`
+         from tasks where id = ?`,
     )
     .get(taskId) as TaskItem | undefined;
   if (!existing) throw new AccessError(404, "Resource not found.");
@@ -885,7 +939,7 @@ export function updateCompanyTask(
   db.prepare(
     `update tasks
         set title = ?, lane_id = ?, status = ?, due_at = ?, updated_at = unixepoch()
-      where id = ? and company_id = ?`
+      where id = ? and company_id = ?`,
   ).run(next.title, next.laneId, next.status, next.dueAt, taskId, companyId);
 
   return { ...existing, ...next };
@@ -893,26 +947,28 @@ export function updateCompanyTask(
 
 // --- Growth & Social --------------------------------------------------------
 
-export function listCompanySocialAccounts(principal: AuthPrincipal | null): SocialAccount[] {
+export function listCompanySocialAccounts(
+  principal: AuthPrincipal | null,
+): SocialAccount[] {
   const companyId = requireAuth(principal, "read");
   return getDb()
     .prepare(
       `select id, company_id as companyId, platform, handle, status
-         from social_accounts where company_id = ? order by platform asc`
+         from social_accounts where company_id = ? order by platform asc`,
     )
     .all(companyId) as SocialAccount[];
 }
 
 export function createCompanySocialAccount(
   principal: AuthPrincipal | null,
-  input: { platform: string; handle: string }
+  input: { platform: string; handle: string },
 ): SocialAccount {
   const companyId = requireAuth(principal, "write");
   const id = `soc_${crypto.randomUUID()}`;
   getDb()
     .prepare(
       `insert into social_accounts (id, company_id, platform, handle, status)
-       values (?, ?, ?, ?, 'not_configured')`
+       values (?, ?, ?, ?, 'not_configured')`,
     )
     .run(id, companyId, input.platform.trim(), input.handle.trim());
   return {
@@ -924,19 +980,21 @@ export function createCompanySocialAccount(
   };
 }
 
-export function listCompanyCampaigns(principal: AuthPrincipal | null): Campaign[] {
+export function listCompanyCampaigns(
+  principal: AuthPrincipal | null,
+): Campaign[] {
   const companyId = requireAuth(principal, "read");
   return getDb()
     .prepare(
       `select id, company_id as companyId, name, channel, status, created_at as createdAt
-         from campaigns where company_id = ? order by created_at desc`
+         from campaigns where company_id = ? order by created_at desc`,
     )
     .all(companyId) as Campaign[];
 }
 
 export function createCompanyCampaign(
   principal: AuthPrincipal | null,
-  input: { name: string; channel: string; status?: Campaign["status"] }
+  input: { name: string; channel: string; status?: Campaign["status"] },
 ): Campaign {
   const companyId = requireAuth(principal, "write");
   const id = `cmp_${crypto.randomUUID()}`;
@@ -945,7 +1003,7 @@ export function createCompanyCampaign(
   getDb()
     .prepare(
       `insert into campaigns (id, company_id, name, channel, status, created_at)
-       values (?, ?, ?, ?, ?, ?)`
+       values (?, ?, ?, ?, ?, ?)`,
     )
     .run(id, companyId, input.name.trim(), input.channel.trim(), status, now);
   return {
@@ -958,19 +1016,26 @@ export function createCompanyCampaign(
   };
 }
 
-export function listCompanyBrandDeals(principal: AuthPrincipal | null): BrandDeal[] {
+export function listCompanyBrandDeals(
+  principal: AuthPrincipal | null,
+): BrandDeal[] {
   const companyId = requireAuth(principal, "read");
   return getDb()
     .prepare(
       `select id, company_id as companyId, brand, stage, value_cents as valueCents, currency
-         from brand_deals where company_id = ? order by rowid desc`
+         from brand_deals where company_id = ? order by rowid desc`,
     )
     .all(companyId) as BrandDeal[];
 }
 
 export function createCompanyBrandDeal(
   principal: AuthPrincipal | null,
-  input: { brand: string; stage?: BrandDeal["stage"]; valueCents?: number; currency?: string }
+  input: {
+    brand: string;
+    stage?: BrandDeal["stage"];
+    valueCents?: number;
+    currency?: string;
+  },
 ): BrandDeal {
   const companyId = requireAuth(principal, "write");
   const id = `bd_${crypto.randomUUID()}`;
@@ -980,18 +1045,27 @@ export function createCompanyBrandDeal(
   getDb()
     .prepare(
       `insert into brand_deals (id, company_id, brand, stage, value_cents, currency)
-       values (?, ?, ?, ?, ?, ?)`
+       values (?, ?, ?, ?, ?, ?)`,
     )
     .run(id, companyId, input.brand.trim(), stage, valueCents, currency);
-  return { id, companyId, brand: input.brand.trim(), stage, valueCents, currency };
+  return {
+    id,
+    companyId,
+    brand: input.brand.trim(),
+    stage,
+    valueCents,
+    currency,
+  };
 }
 
-export function listCompanyContentItems(principal: AuthPrincipal | null): ContentItem[] {
+export function listCompanyContentItems(
+  principal: AuthPrincipal | null,
+): ContentItem[] {
   const companyId = requireAuth(principal, "read");
   return getDb()
     .prepare(
       `select id, company_id as companyId, kind, title, body, status, campaign_id as campaignId
-         from content_items where company_id = ? order by rowid desc`
+         from content_items where company_id = ? order by rowid desc`,
     )
     .all(companyId) as ContentItem[];
 }
@@ -1004,7 +1078,7 @@ export function createCompanyContentItem(
     body?: string;
     status?: ContentItem["status"];
     campaignId?: string | null;
-  }
+  },
 ): ContentItem {
   const companyId = requireAuth(principal, "write");
   const id = `cnt_${crypto.randomUUID()}`;
@@ -1014,9 +1088,17 @@ export function createCompanyContentItem(
   getDb()
     .prepare(
       `insert into content_items (id, company_id, kind, title, body, status, campaign_id)
-       values (?, ?, ?, ?, ?, ?, ?)`
+       values (?, ?, ?, ?, ?, ?, ?)`,
     )
-    .run(id, companyId, kind, input.title.trim(), body, status, input.campaignId ?? null);
+    .run(
+      id,
+      companyId,
+      kind,
+      input.title.trim(),
+      body,
+      status,
+      input.campaignId ?? null,
+    );
   return {
     id,
     companyId,
@@ -1032,7 +1114,7 @@ export function createCompanyContentItem(
 
 export function listCompanyFinanceEntries(
   principal: AuthPrincipal | null,
-  range: { from?: number; to?: number } = {}
+  range: { from?: number; to?: number } = {},
 ): FinanceEntry[] {
   const companyId = requireAuth(principal, "read");
   const clauses = ["company_id = ?"];
@@ -1051,7 +1133,7 @@ export function listCompanyFinanceEntries(
               kind, amount_cents as amountCents, currency, occurred_at as occurredAt, memo
          from finance_entries
         where ${clauses.join(" and ")}
-        order by occurred_at desc`
+        order by occurred_at desc`,
     )
     .all(...params) as FinanceEntry[];
 }
@@ -1063,7 +1145,7 @@ export function createCompanyFinanceEntry(
     amountCents: number;
     currency?: string;
     memo?: string;
-  }
+  },
 ): FinanceEntry {
   const companyId = requireAuth(principal, "write");
   const id = `fin_${crypto.randomUUID()}`;
@@ -1073,7 +1155,7 @@ export function createCompanyFinanceEntry(
   getDb()
     .prepare(
       `insert into finance_entries (id, company_id, source, external_id, kind, amount_cents, currency, occurred_at, memo)
-       values (?, ?, 'manual', ?, ?, ?, ?, ?, ?)`
+       values (?, ?, 'manual', ?, ?, ?, ?, ?, ?)`,
     )
     .run(id, companyId, id, input.kind, input.amountCents, currency, now, memo);
   return {
@@ -1089,13 +1171,15 @@ export function createCompanyFinanceEntry(
   };
 }
 
-export function getCompanySubscription(principal: AuthPrincipal | null): SubscriptionRecord {
+export function getCompanySubscription(
+  principal: AuthPrincipal | null,
+): SubscriptionRecord {
   const companyId = requireAuth(principal, "read");
   const row = getDb()
     .prepare(
       `select plan, status, cancel_at_period_end as cancelAtPeriodEnd,
               current_period_end as currentPeriodEnd
-         from subscriptions where company_id = ?`
+         from subscriptions where company_id = ?`,
     )
     .get(companyId) as
     | {
@@ -1120,7 +1204,7 @@ export function getCompanySubscription(principal: AuthPrincipal | null): Subscri
 
 export function listCompanyKnowledge(
   principal: AuthPrincipal | null,
-  query?: string
+  query?: string,
 ): KnowledgeItem[] {
   const companyId = requireAuth(principal, "read");
   const rows = getDb()
@@ -1128,7 +1212,7 @@ export function listCompanyKnowledge(
       `select id, company_id as companyId, source, title, body, tags, created_at as createdAt
          from knowledge_items
         where company_id = ?
-        order by created_at desc`
+        order by created_at desc`,
     )
     .all(companyId) as Array<{
     id: string;
@@ -1168,7 +1252,7 @@ export function createCompanyKnowledgeItem(
     title: string;
     body?: string;
     tags?: string[];
-  }
+  },
 ): KnowledgeItem {
   const companyId = requireAuth(principal, "write");
   const id = `kn_${crypto.randomUUID()}`;
@@ -1179,9 +1263,17 @@ export function createCompanyKnowledgeItem(
   getDb()
     .prepare(
       `insert into knowledge_items (id, company_id, source, title, body, tags, created_at)
-       values (?, ?, ?, ?, ?, ?, ?)`
+       values (?, ?, ?, ?, ?, ?, ?)`,
     )
-    .run(id, companyId, source, input.title.trim(), body, JSON.stringify(tags), now);
+    .run(
+      id,
+      companyId,
+      source,
+      input.title.trim(),
+      body,
+      JSON.stringify(tags),
+      now,
+    );
   return {
     id,
     companyId,
@@ -1195,12 +1287,14 @@ export function createCompanyKnowledgeItem(
 
 // --- Integrations & Zero-Lock-In Export -------------------------------------
 
-export function listCompanyIntegrations(principal: AuthPrincipal | null): IntegrationRecord[] {
+export function listCompanyIntegrations(
+  principal: AuthPrincipal | null,
+): IntegrationRecord[] {
   const companyId = requireAuth(principal, "read");
   const rows = getDb()
     .prepare(
       `select id, company_id as companyId, key, status
-         from integrations where company_id = ? order by key asc`
+         from integrations where company_id = ? order by key asc`,
     )
     .all(companyId) as Array<{
     id: string;
@@ -1219,10 +1313,14 @@ export function listCompanyIntegrations(principal: AuthPrincipal | null): Integr
   });
 }
 
-export function exportCompanyWorkspaceBundle(principal: AuthPrincipal | null): Record<string, unknown> {
+export function exportCompanyWorkspaceBundle(
+  principal: AuthPrincipal | null,
+): Record<string, unknown> {
   const companyId = requireAuth(principal, "read");
   const company = getDb()
-    .prepare("select id, name, slug, plan, created_at as createdAt from companies where id = ?")
+    .prepare(
+      "select id, name, slug, plan, created_at as createdAt from companies where id = ?",
+    )
     .get(companyId);
 
   return {
@@ -1244,4 +1342,116 @@ export function exportCompanyWorkspaceBundle(principal: AuthPrincipal | null): R
     knowledgeItems: listCompanyKnowledge(principal),
     integrations: listCompanyIntegrations(principal),
   };
+}
+
+// --- Done for You build requests (public intake; recon S20/S21/F07) ---------
+
+export type BuildRequestTeamSize =
+  "just_me" | "2_5" | "6_15" | "16_50" | "50_plus";
+export type BuildRequestStatusValue =
+  "new" | "replied" | "booked" | "won" | "archived";
+
+export interface BuildRequest {
+  id: string;
+  name: string;
+  email: string;
+  companyName: string;
+  teamSize: BuildRequestTeamSize;
+  note: string;
+  source: string;
+  status: BuildRequestStatusValue;
+  createdAt: number;
+  updatedAt: number;
+}
+
+const BUILD_REQUEST_ROW = `id, name, email, company_name as companyName,
+      team_size as teamSize, note, source, status,
+      created_at as createdAt, updated_at as updatedAt`;
+
+export function createBuildRequest(input: {
+  name: string;
+  email: string;
+  companyName: string;
+  teamSize: BuildRequestTeamSize;
+  note?: string;
+}): BuildRequest {
+  const db = getDb();
+  const id = `breq_${crypto.randomUUID()}`;
+  const now = Math.floor(Date.now() / 1000);
+  const note = input.note?.trim() ?? "";
+
+  try {
+    db.prepare(
+      `insert into build_requests (id, name, email, company_name, team_size, note, source, status, created_at, updated_at)
+       values (?, ?, ?, ?, ?, ?, 'dfy_form', 'new', ?, ?)`,
+    ).run(
+      id,
+      input.name.trim(),
+      input.email.toLowerCase(),
+      input.companyName.trim(),
+      input.teamSize,
+      note,
+      now,
+      now,
+    );
+  } catch (err) {
+    // idx_build_requests_open_email: partial unique index on lower(email)
+    // while status is a live lead (new/replied/booked).
+    if (
+      err instanceof Error &&
+      err.message.includes("idx_build_requests_open_email")
+    ) {
+      throw new AccessError(
+        409,
+        "You already have an open build request for this email. Reply to the confirmation email or wait for a reply.",
+      );
+    }
+    throw err;
+  }
+
+  return {
+    id,
+    name: input.name.trim(),
+    email: input.email.toLowerCase(),
+    companyName: input.companyName.trim(),
+    teamSize: input.teamSize,
+    note,
+    source: "dfy_form",
+    status: "new",
+    createdAt: now,
+    updatedAt: now,
+  };
+}
+
+export function listBuildRequests(
+  principal: AuthPrincipal | null,
+): BuildRequest[] {
+  requireAuth(principal, "manage_billing");
+  const db = getDb();
+  return db
+    .prepare(
+      `select ${BUILD_REQUEST_ROW}
+         from build_requests
+        order by created_at desc, updated_at desc`,
+    )
+    .all() as BuildRequest[];
+}
+
+export function updateBuildRequestStatus(
+  principal: AuthPrincipal | null,
+  id: string,
+  status: BuildRequestStatusValue,
+): BuildRequest {
+  const db = getDb();
+  const existing = db
+    .prepare(`select ${BUILD_REQUEST_ROW} from build_requests where id = ?`)
+    .get(id) as BuildRequest | undefined;
+  if (!existing) throw new AccessError(404, "Resource not found.");
+  requireAuth(principal, "manage_billing");
+
+  const now = Math.floor(Date.now() / 1000);
+  db.prepare(
+    `update build_requests set status = ?, updated_at = ? where id = ?`,
+  ).run(status, now, id);
+  return { ...existing, status, updatedAt: now };
 }

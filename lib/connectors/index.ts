@@ -20,6 +20,7 @@ import { metaAdsStatus } from '@/lib/connectors/meta-ads';
 import { foreplayStatus } from '@/lib/connectors/foreplay';
 import { ghlStatus } from '@/lib/connectors/ghl';
 import { apifyStatus } from '@/lib/connectors/apify';
+import { exaStatus } from '@/lib/connectors/exa';
 import { robinhoodConnectorStatus } from '@/lib/connectors/robinhood';
 import { phantomConnectorStatus } from '@/lib/connectors/phantom';
 import { plaudConnectorStatus } from '@/lib/connectors/plaud';
@@ -66,6 +67,7 @@ const CHECKS: [string, ConnectorStatus['kind'], () => Promise<ConnectorStatus>][
   ['meta-ads', 'ads', metaAdsStatus],
   ['foreplay', 'creative', foreplayStatus],
   ['apify', 'social', apifyStatus],
+  ['exa', 'knowledge', exaStatus],
   ['ghl', 'crm', ghlStatus],
   ['arcads', 'creative', arcadsStatus],
   ['wispr', 'local', wisprStatus],

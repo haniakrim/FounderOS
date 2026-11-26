@@ -10,14 +10,14 @@ import { useLogin } from '@/components/LoginForm';
  * 380px card on the Legacy ground, no shell. Same submit and endpoint as the
  * Classic and GladOS trees (useLogin, /api/auth/login); `<form>` keeps Enter.
  */
-function Frame({ brandName, title, children }: { brandName: string; title: string; children: ReactNode }) {
+function Frame({ brandName, tagline, title, children }: { brandName: string; tagline?: string; title: string; children: ReactNode }) {
   const [host, setHost] = useState('');
   useEffect(() => setHost(window.location.host), []);
   return (
     <main data-l="Login" className="l-login">
       <div className="l-login-head l-rise">
         <OsMark size={40} />
-        <div className="l-eyebrow">{'// OPERATOR CONSOLE'}</div>
+        <div className="l-eyebrow">{tagline ?? '// OPERATOR CONSOLE'}</div>
         <h1 className="l-login-title">{title}</h1>
       </div>
       <section data-l="SlabCard" className="l-card l-login-card l-rise" aria-label={`${brandName} sign in`}>
@@ -31,10 +31,10 @@ function Frame({ brandName, title, children }: { brandName: string; title: strin
   );
 }
 
-export function LoginFormL({ brandName }: { brandName: string }) {
+export function LoginFormL({ brandName, tagline }: { brandName: string; tagline?: string }) {
   const { password, setPassword, error, busy, submit } = useLogin();
   return (
-    <Frame brandName={brandName} title="Sign in">
+    <Frame brandName={brandName} tagline={tagline} title="Sign in">
       <form onSubmit={submit} className="l-login-form">
         <label htmlFor="login-password" className="l-login-label">
           Operator password

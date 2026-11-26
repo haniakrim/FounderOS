@@ -1,5 +1,5 @@
 {
-  "brand": "Kovanel",
+  "brand": "Match & Co.",
   "domain": "kovanel.com",
   "avoid": [
     "FounderOS",
@@ -18,5 +18,6 @@
     "#8fb8f8",
     "#f2b554",
     "#a05e0d"
-  ]
+  ],
+  "note": "Superseded in-app by the Match & Co. rebrand (2026-11-26); avoid/colors track the ORIGINAL founderos.sh app for the sweep."
 }

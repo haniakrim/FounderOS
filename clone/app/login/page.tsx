@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { KeyRound, LogIn, Mail } from "lucide-react";
 import { BRAND } from "@/lib/brand";
@@ -32,6 +32,11 @@ function LoginFormContent() {
   );
   const [magicSentLink, setMagicSentLink] = useState<string | null>(null);
   const [magicNotice, setMagicNotice] = useState<string | null>(null);
+  const [passkeyEmail, setPasskeyEmail] = useState("");
+  const [passkeyStep, setPasskeyStep] = useState(false);
+  const [passkeyPending, setPasskeyPending] = useState(false);
+
+
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -98,10 +103,50 @@ function LoginFormContent() {
     }
   }
 
-  function handlePasskeyClick() {
-    setError(
-      "WebAuthn passkeys can be linked from Workspace Settings after your first email sign-in."
-    );
+  async function continuePasskey() {
+    if (!passkeyEmail.trim()) {
+      setError("Enter the email for the passkey sign-in.");
+      return;
+    }
+    setPasskeyPending(true);
+    setError(null);
+    try {
+      const optsRes = await fetch("/api/auth/passkey/login-options", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: passkeyEmail.trim() }),
+      });
+      const optsData = (await optsRes.json()) as { error?: string };
+      if (!optsRes.ok) {
+        setError(optsData.error ?? "No passkey found for this email.");
+        setPasskeyPending(false);
+        return;
+      }
+      const { startAuthentication, browserSupportsWebAuthn } = await import(
+        "@simplewebauthn/browser"
+      );
+      if (!browserSupportsWebAuthn()) {
+        setError("This browser does not support passkeys.");
+        setPasskeyPending(false);
+        return;
+      }
+      const assertion = await startAuthentication({ optionsJSON: optsData as never });
+      const loginRes = await fetch("/api/auth/passkey/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: passkeyEmail.trim(), response: assertion }),
+      });
+      const loginData = (await loginRes.json()) as { error?: string; redirectTo?: string };
+      if (!loginRes.ok) {
+        setError(loginData.error ?? "Passkey sign-in failed. Try again.");
+        setPasskeyPending(false);
+        return;
+      }
+      router.replace(loginData.redirectTo || "/dashboard");
+    } catch {
+      setError("Passkey sign-in was cancelled or could not start.");
+      setPasskeyPending(false);
+    }
   }
 
   const googleHref = nextParam
@@ -152,11 +197,35 @@ function LoginFormContent() {
           size="md"
           className="w-full"
           disabled={pending}
-          onClick={handlePasskeyClick}
+          onClick={() => { setPasskeyStep((v) => !v); setError(null); }}
         >
           <KeyRound size={18} aria-hidden="true" />
           Sign in with a passkey
         </Button>
+        {passkeyStep && (
+          <div className="flex flex-col gap-2">
+            <Input
+              id="passkey-email"
+              name="passkeyEmail"
+              type="email"
+              label="Email"
+              autoComplete="email webauthn"
+              value={passkeyEmail}
+              onChange={(e) => setPasskeyEmail(e.target.value)}
+            />
+            <Button
+              type="button"
+              variant="primary"
+              size="md"
+              className="w-full"
+              disabled={passkeyPending}
+              loading={passkeyPending}
+              onClick={continuePasskey}
+            >
+              Continue with passkey
+            </Button>
+          </div>
+        )}
       </div>
 
       <Divider label="or" />
@@ -222,6 +291,37 @@ function LoginFormContent() {
       </form>
     </AuthCard>
   );
+}
+
+function SessionGate() {
+  const router = useRouter();
+  const [checking, setChecking] = useState(true);
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const res = await fetch("/api/auth/session", { cache: "no-store" });
+        if (alive && res.ok) {
+          router.replace("/dashboard");
+          return;
+        }
+      } catch {
+        // network down: fall through to the form
+      }
+      if (alive) setChecking(false);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [router]);
+  if (checking) {
+    return (
+      <p className="text-sm text-muted" role="status">
+        Checking your session…
+      </p>
+    );
+  }
+  return <LoginFormContent />;
 }
 
 export default function LoginPage() {

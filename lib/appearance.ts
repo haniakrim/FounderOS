@@ -85,7 +85,7 @@ export type AppliedAppearance = {
 
 /** Picker metadata (S00 §7). The swatch fill is each accent's hero-a token, owned by the token block. */
 export const ACCENTS: Record<Accent, { name: string; blurb: string }> = {
-  ice: { name: 'Ice', blurb: 'blue-white signal on the grey ground' },
+  ice: { name: 'Orchid', blurb: 'lavender, coral and apricot — the Match & Co identity' },
   lime: { name: 'Lime', blurb: 'lime badge and green heroes' },
   ember: { name: 'Ember', blurb: 'red, orange and amber' },
   mint: { name: 'Mint', blurb: 'mint and teal' },
@@ -105,7 +105,8 @@ export const COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
  */
 export function defaultAppearanceFor(brand: Brand['id']): Appearance {
   // T1 (FounderOS ui merge §8): the client build (FounderOS brand) opens on Bennett Legacy · Monolith · Dark.
-  return brand === 'founderos' ? { ui: 'legacy', accent: 'ice', mode: 'dark', skin: DEFAULT_LEGACY_SKIN } : { ui: 'glados', accent: 'ice', mode: 'dark' };
+    // 2026-11-26 Match & Co rebrand: the client build opens on the brand's soft-white identity — Match & Co. (glados ui) · Ice · Light.
+  return brand === 'founderos' ? { ui: 'glados', accent: 'ice', mode: 'light' } : { ui: 'glados', accent: 'ice', mode: 'dark' };
 }
 export const DEFAULT_APPEARANCE: Appearance = defaultAppearanceFor(BRAND.id);
 const DEFAULT_ACCENT: Accent = 'ice';

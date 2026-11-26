@@ -50,7 +50,7 @@ const FAQS = [
     a: "Never. Plans are flat per company workspace — there are no 5-seat minimums or surprise per-seat multipliers.",
   },
   {
-    q: "Can I export everything or run Kovanel on my own server?",
+    q: "Can I export everything or run Match & Co. on my own server?",
     a: "Yes. Every screen exports clean relational CSVs, Settings downloads a full JSON archive in one click, and the stack runs on a single Node + SQLite process.",
   },
   {

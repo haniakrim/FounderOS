@@ -188,3 +188,60 @@ EmptyState
   rules (the only third-party mark permitted), passkey uses lucide key-round.
 - Primitives land in `components/ui/` during the vertical slice (architecture milestone 1);
   this file is the spec they are built + smoke-tested against.
+
+## Additive slice: Done for You (2026-11-26)
+
+Copy is written fresh for Match & Co. (never the original's). The offer card,
+free cards and FAQ are static content on the marketing/pricing route; the
+intake form is the only new primitive. Runtime colours live in
+`app/globals.css` tokens — the Match & Co. palette there supersedes the
+`tokens.json` accent placeholder (Kovanel-era; noted, not rewritten).
+
+### OfferCard
+
+```
+OfferCard
+  purpose   "three ways in" plan cards on the pricing section (recon S20)
+  variants  free (title + 3 bullets + quiet CTA), paid (title + price tag, 5
+            bullets, primary CTA, "most popular" pill)
+  tokens    bg surface, 1px border, radius lg, padding 24; title base/600;
+            bullets sm muted with lucide check 16px; price type xl/700;
+            pill warning/12 fill + warning text; CTA per Button
+  a11y      real list semantics for bullets; price announced as one string;
+            pill is text, never icon-only
+  states    default, hover (border on hover, no lift on free), CTA focus-visible
+  used on   S20
+```
+
+### IntakeForm
+
+```
+IntakeForm
+  purpose   book-a-call intake for the Done for You offer (recon S21, F07)
+  variants  compact section form (#talk anchor)
+  fields    name, email, company, team-size (5 pills: Just me / 2–5 / 6–15 /
+            16–50 / 50+), note textarea (optional)
+  tokens    FormField contract above; pill = secondary buttons with
+            aria-pressed; submit = Button primary md; errors inline danger
+  a11y      team-size as radiogroup (aria-checked pills, arrow keys); label +
+            `*` on required; submit keeps label while pending; success swaps
+            the card body for plain-text confirmation (role="status")
+  states    empty, pending, inline field errors, 409 duplicate ("already have
+            an open build"), success; offline handled by the browser
+  used on   S21
+```
+
+### DisclaimerLine
+
+```
+DisclaimerLine
+  purpose   honesty line under the offer cards ("Nothing is charged on this page…")
+  tokens    text-muted, sm, no border, max-width ~70ch
+  a11y      plain text, not fine print contrast risk — text-muted passes 7:1
+  used on   S20
+```
+
+Design check for the slice: the S21 form rides the existing FormField
+contract; clone smoke tests cover the route, and the contrast report above
+(14 pairs, 0 failing AA, exit 0) covers the palette. Next step: `/replica-build`
+for milestone 5 of the architecture build order.

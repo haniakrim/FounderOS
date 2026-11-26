@@ -153,7 +153,7 @@ export async function GET(req: NextRequest) {
       status: 200,
       headers: {
         "Content-Type": "application/json; charset=utf-8",
-        "Content-Disposition": 'attachment; filename="kovanel-workspace-export.json"',
+        "Content-Disposition": 'attachment; filename="matchco-workspace-export.json"',
       },
     });
   } catch (err) {

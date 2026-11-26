@@ -73,6 +73,8 @@ const LETTERMARK: Record<string, string> = {
   superset: '#6366F1',
   // F11: brand colour unverified, so a neutral tile rather than a guessed hue
   vidalytics: '#737373',
+  // FounderOS Exa connector, brand colour unverified: neutral tile
+  exa: '#737373',
 };
 
 function siFor(slug: string): SiIcon | null {

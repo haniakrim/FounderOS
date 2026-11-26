@@ -24,11 +24,13 @@ export const dynamic = 'force-dynamic';
 export default function LoginPage() {
   // Two trees (glados-ui SPEC X5, S05 F05.101); both render without the shell (H37).
   const tree = treeFor(getAppearance(), '/login');
+  // The tagline slot: Match & Co's tagline on the client build only.
+  const tagline = BRAND.id === 'founderos' ? 'Your AI Workforce. On Demand.' : undefined;
   if (tree === 'glados') {
     if (!isConfigured()) return <NoPasswordG brandName={BRAND.name} mark={BRAND.mark} />;
     return (
       <Suspense fallback={null}>
-        <LoginFormG brandName={BRAND.name} mark={BRAND.mark} />
+        <LoginFormG brandName={BRAND.name} mark={BRAND.mark} tagline={tagline} />
       </Suspense>
     );
   }
@@ -37,7 +39,7 @@ export default function LoginPage() {
     if (!isConfigured()) return <NoPasswordL brandName={BRAND.name} />;
     return (
       <Suspense fallback={null}>
-        <LoginFormL brandName={BRAND.name} />
+        <LoginFormL brandName={BRAND.name} tagline={tagline} />
       </Suspense>
     );
   }

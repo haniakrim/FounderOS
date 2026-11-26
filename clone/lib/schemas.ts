@@ -59,7 +59,9 @@ export const PasswordResetInput = z.object({
 
 export const CreateAgentInput = z.object({
   name: z.string().trim().min(1, "Agent name is required.").max(80),
-  kind: z.enum(["assistant", "monitor", "outbound", "custom"]).default("assistant"),
+  kind: z
+    .enum(["assistant", "monitor", "outbound", "custom"])
+    .default("assistant"),
   skills: z.array(z.string().trim().min(1).max(40)).max(12).default([]),
   instructions: z.string().trim().max(2000).default(""),
   approvalMode: z.enum(["auto", "review", "dry_run"]).default("review"),
@@ -84,7 +86,9 @@ export const CreateInboxChannelInput = z.object({
 
 export const CreateDealInput = z.object({
   name: z.string().trim().min(1, "Deal name is required.").max(120),
-  stage: z.enum(["lead", "qualified", "proposal", "client", "lost"]).default("lead"),
+  stage: z
+    .enum(["lead", "qualified", "proposal", "client", "lost"])
+    .default("lead"),
   contactEmail: z.string().trim().email().max(254).optional().or(z.literal("")),
   valueCents: z.number().int().min(0).max(1_000_000_000).default(0),
   currency: z.string().trim().length(3).default("USD"),
@@ -141,7 +145,9 @@ export const CreateContentItemInput = z.object({
 });
 
 export const CreateFinanceEntryInput = z.object({
-  kind: z.enum(["charge", "payout", "refund", "fee", "manual"]).default("manual"),
+  kind: z
+    .enum(["charge", "payout", "refund", "fee", "manual"])
+    .default("manual"),
   amountCents: z.number().int().min(-1_000_000_000).max(1_000_000_000),
   currency: z.string().trim().length(3).default("USD"),
   memo: z.string().trim().max(240).optional(),
@@ -152,4 +158,43 @@ export const CreateKnowledgeItemInput = z.object({
   title: z.string().trim().min(1, "Title is required.").max(140),
   body: z.string().trim().max(10_000).default(""),
   tags: z.array(z.string().trim().min(1).max(32)).max(10).default([]),
+});
+
+export const TeamSizeValues = z.enum([
+  "just_me",
+  "2_5",
+  "6_15",
+  "16_50",
+  "50_plus",
+]);
+export const BuildRequestStatus = z.enum([
+  "new",
+  "replied",
+  "booked",
+  "won",
+  "archived",
+]);
+
+export const CreateBuildRequestInput = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Name must be at least 2 characters.")
+    .max(80, "Name must be 80 characters or fewer."),
+  email: EmailSchema,
+  companyName: z
+    .string()
+    .trim()
+    .min(2, "Company name must be at least 2 characters.")
+    .max(120, "Company name must be 120 characters or fewer."),
+  teamSize: TeamSizeValues,
+  note: z
+    .string()
+    .trim()
+    .max(2000, "Note must be 2000 characters or fewer.")
+    .default(""),
+});
+
+export const PatchBuildRequestInput = z.object({
+  status: BuildRequestStatus,
 });

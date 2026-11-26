@@ -1,0 +1,12 @@
+**/node_modules
+**/.next
+**/data
+**/*.db
+**/.env*
+!**/.env.example
+**/demo-data
+**/npm-debug.log*
+*.png
+replica/screens
+replica/clone-screens
+clone/tests

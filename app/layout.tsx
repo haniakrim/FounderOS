@@ -48,7 +48,7 @@ const fontJetBrainsMono = localFont({
 
 export const metadata: Metadata = {
   title: BRAND.title,
-  description: 'Personal operating system and AI agent command center',
+  description: 'Your AI Workforce. On Demand.',
 };
 
 function buildCommands(off: string[]): Command[] {

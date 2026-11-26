@@ -9,7 +9,7 @@ export type Brand = { id: 'glados' | 'founderos'; name: string; title: string; m
 
 const BRANDS: Record<Brand['id'], Brand> = {
   glados: { id: 'glados', name: 'GladOS', title: 'GLADOS', mark: '/brand/glados-mark.png' },
-  founderos: { id: 'founderos', name: 'FounderOS', title: 'FOUNDEROS', mark: '/brand/founderos-mark.png' },
+  founderos: { id: 'founderos', name: 'Match & Co.', title: 'Match & Co.', mark: '/brand/matchco-symbol.svg' },
 };
 
 export function brandFor(raw: string | undefined): Brand {

@@ -1,0 +1,48 @@
+{
+  "mode": "layout",
+  "original": {
+    "width": 1440,
+    "height": 900
+  },
+  "clone": {
+    "width": 1440,
+    "height": 900
+  },
+  "compared_at": {
+    "width": 480,
+    "height": 300
+  },
+  "height_delta_pct": 0.0,
+  "score": 34.8,
+  "verdict": "different",
+  "regions": [
+    {
+      "x": 0,
+      "y": 0,
+      "w": 960,
+      "h": 900,
+      "cells": 34,
+      "where": "middle left"
+    },
+    {
+      "x": 720,
+      "y": 0,
+      "w": 720,
+      "h": 900,
+      "cells": 25,
+      "where": "middle right"
+    },
+    {
+      "x": 480,
+      "y": 480,
+      "w": 240,
+      "h": 240,
+      "cells": 3,
+      "where": "middle centre"
+    }
+  ],
+  "files": {
+    "original": "replica/screens/S20-pricing.png",
+    "clone": "replica/clone-screens/S20-pricing.png"
+  }
+}

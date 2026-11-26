@@ -6,7 +6,12 @@ export interface SendEmailOptions {
   subject: string;
   text: string;
   html: string;
-  purpose: "magic_link" | "password_reset" | "billing_notice" | "digest";
+  purpose:
+    | "magic_link"
+    | "password_reset"
+    | "billing_notice"
+    | "digest"
+    | "build_request";
   actionPath?: string;
 }
 
@@ -16,7 +21,7 @@ export interface SendEmailResult {
 }
 
 export async function sendTransactionalEmail(
-  options: SendEmailOptions
+  options: SendEmailOptions,
 ): Promise<SendEmailResult> {
   const db = getDb();
   const id = `mail_${crypto.randomUUID()}`;
@@ -42,29 +47,55 @@ export async function sendTransactionalEmail(
       if (!response.ok) {
         db.prepare(
           `insert into email_outbox (id, purpose, recipient, subject, action_path, status)
-           values (?, ?, ?, ?, ?, 'failed')`
-        ).run(id, options.purpose, options.to, options.subject, options.actionPath ?? null);
-        throw new Error(`Email provider rejected request (${response.status}).`);
+           values (?, ?, ?, ?, ?, 'failed')`,
+        ).run(
+          id,
+          options.purpose,
+          options.to,
+          options.subject,
+          options.actionPath ?? null,
+        );
+        throw new Error(
+          `Email provider rejected request (${response.status}).`,
+        );
       }
       db.prepare(
         `insert into email_outbox (id, purpose, recipient, subject, action_path, status)
-         values (?, ?, ?, ?, ?, 'sent')`
-      ).run(id, options.purpose, options.to, options.subject, options.actionPath ?? null);
+         values (?, ?, ?, ?, ?, 'sent')`,
+      ).run(
+        id,
+        options.purpose,
+        options.to,
+        options.subject,
+        options.actionPath ?? null,
+      );
       return { id, delivered: "resend" };
     } catch (err) {
       db.prepare(
         `insert into email_outbox (id, purpose, recipient, subject, action_path, status)
          values (?, ?, ?, ?, ?, 'failed')
-         on conflict(id) do update set status = 'failed'`
-      ).run(id, options.purpose, options.to, options.subject, options.actionPath ?? null);
+         on conflict(id) do update set status = 'failed'`,
+      ).run(
+        id,
+        options.purpose,
+        options.to,
+        options.subject,
+        options.actionPath ?? null,
+      );
       throw err;
     }
   }
 
   db.prepare(
     `insert into email_outbox (id, purpose, recipient, subject, action_path, status)
-     values (?, ?, ?, ?, ?, 'dev_local')`
-  ).run(id, options.purpose, options.to, options.subject, options.actionPath ?? null);
+     values (?, ?, ?, ?, ?, 'dev_local')`,
+  ).run(
+    id,
+    options.purpose,
+    options.to,
+    options.subject,
+    options.actionPath ?? null,
+  );
 
   return { id, delivered: "dev_local" };
 }

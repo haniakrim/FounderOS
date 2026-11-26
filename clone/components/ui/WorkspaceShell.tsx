@@ -15,6 +15,7 @@ import {
   Settings,
   Share2,
   ShieldAlert,
+  UserRoundCheck,
   Users,
 } from "lucide-react";
 import { BRAND } from "@/lib/brand";
@@ -36,6 +37,7 @@ const NAV_ITEMS = [
   { href: "/tasks", label: "Task Board", icon: CheckSquare },
   { href: "/knowledge", label: "Knowledge Base", icon: BookOpen },
   { href: "/finance", label: "Spend & Billing", icon: CreditCard },
+  { href: "/leads", label: "Build Requests", icon: UserRoundCheck },
   { href: "/social", label: "Growth & Studio", icon: Share2 },
   { href: "/integrations", label: "Integrations", icon: Plug },
   { href: "/roadmap", label: "Roadmap", icon: Map },

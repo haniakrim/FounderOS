@@ -1,0 +1,9 @@
+{
+  "defaultMode": "caveman",
+  "reinforce": true,
+  "readLess": true,
+  "auto": true,
+  "blocks": true,
+  "wasteFixes": true,
+  "browse": true
+}

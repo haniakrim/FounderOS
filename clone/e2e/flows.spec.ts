@@ -25,7 +25,7 @@ async function expectZeroAxeViolations(page: Page) {
   expect(results.violations).toEqual([]);
 }
 
-test.describe("Kovanel end-to-end flows & accessibility", () => {
+test.describe("Match & Co. end-to-end flows & accessibility", () => {
   test.beforeEach(async ({ page }) => {
     attachGuards(page);
   });
@@ -74,7 +74,7 @@ test.describe("Kovanel end-to-end flows & accessibility", () => {
   test("F02 magic-link company signup -> name company -> dashboard + mobile 390px check", async ({
     page,
   }) => {
-    const uniqueEmail = `founder-${Date.now()}@kovanel.test`;
+    const uniqueEmail = `founder-${Date.now()}@matchco.test`;
 
     await page.goto("/signup");
     await page.screenshot({ path: path.join(SCREENS_OUT, "S03-signup.png") });

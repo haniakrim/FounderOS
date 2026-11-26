@@ -7,6 +7,7 @@ import { requireWorkspaceSession } from "@/lib/server-session";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { WorkspaceShell } from "@/components/ui/WorkspaceShell";
+import { PasskeyManager } from "@/components/ui/PasskeyManager";
 
 export default function SettingsPage() {
   const session = requireWorkspaceSession("/settings");
@@ -99,6 +100,21 @@ export default function SettingsPage() {
               Sign out everywhere
             </Button>
           </form>
+        </section>
+
+        <section
+          aria-labelledby="passkeys-heading"
+          className="rounded-lg border border-border bg-surface p-6 shadow-card"
+        >
+          <h2 id="passkeys-heading" className="text-lg font-semibold text-text">
+            Passkeys
+          </h2>
+          <p className="mt-1 text-sm text-muted">
+            Sign in with a device passkey instead of a password. Keep at least one way in at all times.
+          </p>
+          <div className="mt-4">
+            <PasskeyManager />
+          </div>
         </section>
 
         <section

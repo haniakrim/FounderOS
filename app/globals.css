@@ -2,9 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* CONSOLE 6 — design style 5 re-toned to UI Example 6 ("apply this design to all pages"). Deep teal-black canvas, glass-gradient
-   cards, MINT accent (#00ffab — matches the Optimal Engine
-   radial), Geist type. The blue→ice→violet→orchid data ramp stays for
+/* CONSOLE 6 — design style 5 re-toned to UI Example 6 ("apply this design to all pages") and re-keyed
+   to the Match & Co brand: a lavender-black canvas in the validated brand dark set, glass-gradient
+   cards, ORCHID accent (#a78bfa — the Match & Co brand lavender; #7056B1 as the accessible strong),
+   Geist type. The blue→ice→violet→orchid data ramp stays for
    charts and the sanctioned gradient tiles (/agents, /brand-deals) — the operator
    explicitly kept those. Raw vars exist for SVG viz and color-mix effects;
    the same values live in tailwind.config.ts as os.* classes. The retired
@@ -20,23 +21,23 @@
 :root,
 :root[data-theme='console'] {
   color-scheme: dark;
-  --bg: #050b0c;
-  --bg-2: #030907;
-  --surface: #0c1514;
-  --surface-2: #132019; /* buttons, inputs, chips, hover fills */
-  --surface-3: #1a2a25; /* hover step above surface-2 */
-  --border: #1d2b27;
-  --border-strong: #2b3d38; /* hover brighten, emphasis */
-  --hairline: #14201c; /* row dividers, frame seams */
-  --text: #e9f0ed;
-  --text-2: #93a19d;
-  --text-3: #66766f;
-  /* Accent is the signal mint — selection tint, active nav, primary signal. */
-  --accent: #00ffab;
-  --accent-2: #4dffc4;
-  --accent-ink: #04241a;
-  --accent-soft: rgba(0, 255, 171, 0.1);
-  --accent-line: rgba(0, 255, 171, 0.4);
+  --bg: #141020;
+  --bg-2: #100D1A;
+  --surface: #1B1526;
+  --surface-2: #221B30; /* buttons, inputs, chips, hover fills */
+  --surface-3: #2E2542; /* hover step above surface-2 */
+  --border: #2E2542;
+  --border-strong: #3E3452; /* hover brighten, emphasis */
+  --hairline: #221B30; /* row dividers, frame seams */
+  --text: #FAF7FF;
+  --text-2: #C7BCE0;
+  --text-3: #8E83A8;
+  /* Accent is the signal orchid — the Match & Co lavender: selection tint, active nav, primary signal. */
+  --accent: #A78BFA;
+  --accent-2: #7056B1;
+  --accent-ink: #141020;
+  --accent-soft: rgba(167, 139, 250, 0.12);
+  --accent-line: rgba(167, 139, 250, 0.4);
   --ok: #3fd968;
   --warn: #f2b33d;
   --err: #f04e52;
@@ -49,8 +50,8 @@
   --ramp-3: #6656e3; /* violet */
   --ramp-4: #bd5fe8; /* orchid */
   /* Elevated overlays (tooltips, menus, palette) — the only shadowed layer. */
-  --elevated: #101d1a;
-  --elevated-border: #24352f;
+  --elevated: #191423;
+  --elevated-border: #2E2542;
   --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.55);
   /* Brain viz rides the ramp. */
   --brain-1: #6656e3;
@@ -68,26 +69,26 @@
   --funnel-s5: #4a4a56;
   --funnel-s6: #3a3a44;
   --kg-tool: var(--brain-2);
-  --accent-rgb: 0 255 171; /* rgb() channels of --accent, for rgb(var(--accent-rgb) / a) */
+  --accent-rgb: 167 139 250; /* rgb() channels of --accent, for rgb(var(--accent-rgb) / a) */
   --warn-text: var(--warn); /* Badge warn tone text */
-  --venture-a: #89cff0; /* venture accent A (baby blue) */
-  --venture-b: #00ffaa;
+  --venture-a: #C7BCE0; /* venture accent A (the soft-white tint) */
+  --venture-b: #A78BFA;
   /* Glass chrome (.glass-panel / -violet / -chip / -label) */
-  --glass-line-rgb: 210 230 225;
-  --glass-a: rgba(30, 52, 48, 0.4);
-  --glass-b: rgba(9, 16, 14, 0.55);
-  --glass-c: rgba(4, 9, 8, 0.72);
-  --glass-v-line-rgb: 178 166 255;
-  --glass-v-top: rgba(102, 86, 227, 0.13);
-  --glass-v-a: rgba(27, 23, 56, 0.42);
-  --glass-v-b: rgba(10, 9, 22, 0.55);
-  --glass-v-c: rgba(4, 5, 12, 0.75);
-  --glass-label: #8b8fa8;
-  --glass-chip-bg: rgba(9, 10, 22, 0.74);
+  --glass-line-rgb: 199 188 224;
+  --glass-a: rgba(32, 25, 44, 0.4);
+  --glass-b: rgba(11, 9, 16, 0.55);
+  --glass-c: rgba(5, 4, 9, 0.72);
+  --glass-v-line-rgb: 167 139 250;
+  --glass-v-top: rgba(167, 139, 250, 0.13);
+  --glass-v-a: rgba(40, 30, 64, 0.42);
+  --glass-v-b: rgba(14, 10, 26, 0.55);
+  --glass-v-c: rgba(5, 4, 12, 0.75);
+  --glass-label: #8E83A8;
+  --glass-chip-bg: rgba(20, 16, 32, 0.74);
   /* The two sanctioned gradient tiles (/agents) + the /brand-deals insight tile */
-  --tile-glow-a-rgb: 102 86 227;
-  --tile-glow-b-rgb: 102 86 227;
-  --tile-glow-c-rgb: 102 86 227;
+  --tile-glow-a-rgb: 167 139 250;
+  --tile-glow-b-rgb: 167 139 250;
+  --tile-glow-c-rgb: 167 139 250;
   /* Social donut + legend: platform identities on Console, warm ramp under red */
   --social-instagram: #e1306c;
   --social-tiktok: #25f4ee;
@@ -97,15 +98,15 @@
   --social-email: #8b7cff;
   --social-all: #3df08c;
   /* Workflows canvas (components/workflow-canvas/canvas.css) — every former literal */
-  --wf-tile-a: #22332e;
-  --wf-tile-b: #121e1b;
-  --wf-node-a: #172622;
-  --wf-node-b: #0d1715;
-  --wf-node-c: #0a1211;
-  --wf-canvas-core: #071211;
-  --wf-canvas-edge: #030807;
-  --wf-modal-a: #16231f;
-  --wf-modal-b: #0c1614;
+  --wf-tile-a: #221B30;
+  --wf-tile-b: #191423;
+  --wf-node-a: #1B1526;
+  --wf-node-b: #141020;
+  --wf-node-c: #100D1A;
+  --wf-canvas-core: #0A0812;
+  --wf-canvas-edge: #03030A;
+  --wf-modal-a: #1B1526;
+  --wf-modal-b: #141020;
   --wf-port: #0b2a22;
   --wf-on-a: #06c98a;
   --wf-on-b: #067a56;
@@ -114,12 +115,12 @@
   --wf-rail-a: #0c3f31;
   --wf-rail-b: #08241d;
   --wf-mark-deep: #0a5b41;
-  --wf-primary-a: #2a3fa8;
-  --wf-primary-b: #1b2a7a;
-  --wf-primary-hover-a: #3350c9;
-  --wf-primary-hover-b: #21338f;
-  --wf-primary-ink: #e9efff;
-  --wf-primary-line-rgb: 110 150 242;
+  --wf-primary-a: #7056B1;
+  --wf-primary-b: #4E3A86;
+  --wf-primary-hover-a: #A78BFA;
+  --wf-primary-hover-b: #7056B1;
+  --wf-primary-ink: #F6F2FF;
+  --wf-primary-line-rgb: 167 139 250;
   --wf-human-a: #6e96f2;
   --wf-human-b: #6656e3;
   --wf-hue-violet: #cfa4ff;
@@ -132,7 +133,7 @@
   --wf-grad-b: #0a7a58;
   --wf-flare-core: #9dffdc;
   --wf-minimap-human: rgba(189, 95, 232, 0.8);
-  --wf-glass: rgba(12, 21, 20, 0.82);
+  --wf-glass: rgba(11, 9, 18, 0.82);
   /* canvas: gradient tail, ink on the gradient, ink on the canvas, shadows */
   --wf-grad-c: #0c3f31;
   --wf-grad-d: #0b2a22;
@@ -141,25 +142,25 @@
   --wf-ink-rgb: 233 240 237;
   --wf-shadow-rgb: 0 0 0;
   --wf-shadow-k: 1;
-  --wf-thumb-bg: rgba(23, 38, 34, 0.97);
-  --wf-thumb-line: rgba(43, 61, 56, 1);
+  --wf-thumb-bg: rgba(20, 16, 32, 0.97);
+  --wf-thumb-line: rgba(46, 37, 66, 1);
   --wf-thumb-human-bg: rgba(52, 36, 70, 0.95);
   --wf-thumb-human-line: rgba(189, 95, 232, 0.5);
-  --wf-run-a: #0f2a22;
-  --wf-run-b: #0a1a16;
-  --wf-run-hover-a: #143a2e;
-  --wf-run-hover-b: #0d231d;
+  --wf-run-a: #1B1526;
+  --wf-run-b: #141020;
+  --wf-run-hover-a: #221B30;
+  --wf-run-hover-b: #191423;
 
   /* --- Lane R (red theme) component tokens — console defaults below are the
      EXACT literals the components used before tokenization, so this block is
      a no-op for Console; the [data-theme='red'] block below re-keys them
      warm. Each var can hold a full gradient/shorthand, not just a color. --- */
-  --mist-rgb: 210 230 225; /* teal-tinted translucent borders/hairlines, used via rgb(var(--mist-rgb) / a) */
+  --mist-rgb: 199 188 224; /* lavender-tinted translucent borders/hairlines, used via rgb(var(--mist-rgb) / a) */
   --cold-hover-rgb: 140 190 255; /* the "cold hover" blue used as a local Tailwind arbitrary bg on knowledge-page rows */
   --live-badge-rgb: 95 211 162; /* Home6Console "Live" badge */
   --diff-add-rgb: 63 217 104; /* DriftRail "+" diff line */
-  --h6-card-bg: linear-gradient(155deg, rgba(38, 62, 60, 0.42) 0%, rgba(13, 23, 23, 0.85) 55%, rgba(8, 15, 15, 0.92) 100%);
-  --h6-glow-bg: radial-gradient(ellipse 70% 46% at 42% 0%, rgba(26, 58, 55, 0.5), rgba(5, 11, 12, 0) 70%);
+  --h6-card-bg: linear-gradient(155deg, rgba(40, 31, 56, 0.42) 0%, rgba(17, 12, 32, 0.85) 55%, rgba(10, 7, 20, 0.92) 100%);
+  --h6-glow-bg: radial-gradient(ellipse 70% 46% at 42% 0%, rgba(167, 139, 250, 0.14), rgba(20, 16, 32, 0) 70%);
   --h6-teal: #43b3a2;
   --h6-live-green: #5fd3a2;
   --h6-mint: #7dffd4;
@@ -169,10 +170,10 @@
   --send-activity: #8fb4f6;
   --brain-core-light: #eafff6;
   --brain-core-dark: #0a5a41;
-  --skh-glow-bg: radial-gradient(ellipse 62% 58% at 50% 46%, rgba(10, 58, 42, 0.5), rgba(4, 18, 13, 0.22) 55%, rgba(0, 0, 0, 0) 78%);
-  --gbr-glow-bg: radial-gradient(ellipse 62% 54% at 50% 42%, rgba(10, 58, 42, 0.6), rgba(4, 18, 13, 0.25) 55%, rgba(0, 0, 0, 0) 78%);
-  --gbr-input-bg: linear-gradient(165deg, rgba(16, 30, 26, 0.5) 0%, rgba(5, 12, 10, 0.6) 100%);
-  --gbr-circle-bg: radial-gradient(circle at 42% 36%, rgba(8, 42, 32, 0.9), rgba(3, 10, 8, 0.95) 70%);
+  --skh-glow-bg: radial-gradient(ellipse 62% 58% at 50% 46%, rgba(46, 37, 66, 0.5), rgba(13, 10, 26, 0.22) 55%, rgba(0, 0, 0, 0) 78%);
+  --gbr-glow-bg: radial-gradient(ellipse 62% 54% at 50% 42%, rgba(46, 37, 66, 0.6), rgba(13, 10, 26, 0.25) 55%, rgba(0, 0, 0, 0) 78%);
+  --gbr-input-bg: linear-gradient(165deg, rgba(24, 19, 36, 0.5) 0%, rgba(8, 6, 16, 0.6) 100%);
+  --gbr-circle-bg: radial-gradient(circle at 42% 36%, rgba(20, 16, 32, 0.9), rgba(3, 3, 10, 0.95) 70%);
   --gbr-mint-bright: #dffff2;
   --gbr-mint-mid: #8fffd9;
   --gbr-nodate: #8a90a8;
@@ -196,16 +197,16 @@
   /* GBrainRadial's misty-mint chrome (labels, dashed guides, corner brackets,
      year-selector dots) — five distinct light-mint tints, each reused at
      several alphas via rgb(var(--gbr-tint-x) / a). */
-  --gbr-tint-a: 160 180 175;
-  --gbr-tint-b: 190 230 215;
-  --gbr-tint-c: 220 255 240;
-  --gbr-tint-d: 160 255 220;
-  --gbr-tint-e: 220 245 235;
-  --wft-node-bg: linear-gradient(165deg, rgba(30, 52, 48, 0.35) 0%, rgba(9, 16, 14, 0.5) 55%, rgba(4, 9, 8, 0.68) 100%);
-  --wft-node-bg-hover: linear-gradient(165deg, rgba(30, 52, 48, 0.46) 0%, rgba(9, 16, 14, 0.6) 55%, rgba(4, 9, 8, 0.76) 100%);
-  --kc-glow-bg: radial-gradient(ellipse 66% 60% at 50% 46%, rgba(10, 56, 42, 0.42), rgba(4, 17, 13, 0.2) 56%, rgba(0, 0, 0, 0) 80%);
-  --kc-tint-rgb: 190 220 212;
-  --drift-empty-border-rgb: 178 166 255;
+  --gbr-tint-a: 175 168 190;
+  --gbr-tint-b: 205 195 220;
+  --gbr-tint-c: 230 222 240;
+  --gbr-tint-d: 210 195 240;
+  --gbr-tint-e: 225 215 235;
+  --wft-node-bg: linear-gradient(165deg, rgba(32, 25, 44, 0.35) 0%, rgba(11, 9, 16, 0.5) 55%, rgba(5, 4, 9, 0.68) 100%);
+  --wft-node-bg-hover: linear-gradient(165deg, rgba(32, 25, 44, 0.46) 0%, rgba(11, 9, 16, 0.6) 55%, rgba(5, 4, 9, 0.76) 100%);
+  --kc-glow-bg: radial-gradient(ellipse 66% 60% at 50% 46%, rgba(46, 37, 66, 0.42), rgba(13, 10, 26, 0.2) 56%, rgba(0, 0, 0, 0) 80%);
+  --kc-tint-rgb: 195 185 220;
+  --drift-empty-border-rgb: 199 188 224;
 }
 
 /* Radii are token-driven (Tailwind sm-t/md-t/lg-t read these). */
@@ -267,7 +268,7 @@
   --gl-focus: var(--l-accent);
   --solid-bg: var(--l-surface);
 }
-/* Daylight's sky accent is 2.2:1 on its white ground; the ring takes the deep sky (the accent as text). */
+/* Daylight's lavender fill is 2.2:1 on its white ground (the old sky was 2.2 too); the ring takes the deep lavender (the accent as text). */
 :root[data-ui='legacy'][data-theme='daylight'] {
   --gl-focus: var(--l-accent-deep);
 }
@@ -519,22 +520,22 @@ body {
    ground so nothing from the dark skins leaks through. */
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f4f5f7;
-  --bg-2: #eceef1;
-  --surface: #ffffff;
-  --surface-2: #eef0f3;
-  --surface-3: #e3e6ea;
-  --border: #d9dde3;
-  --border-strong: #c2c8d0;
-  --hairline: #e6e9ee;
-  --text: #15171a;
-  --text-2: #5d6470;
-  --text-3: #8a919c;
-  --accent: #0a8f63;
-  --accent-2: #16a878;
+  --bg: #F2EDF9;
+  --bg-2: #EBE4F4;
+  --surface: #FAF7FF;
+  --surface-2: #F4EFFA;
+  --surface-3: #EBE4F4;
+  --border: #D8CFE6;
+  --border-strong: #CBC2D9;
+  --hairline: #EAE3F4;
+  --text: #1B1526;
+  --text-2: #636368;
+  --text-3: #8E83A8;
+  --accent: #7056B1;
+  --accent-2: #4E3A86;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(10, 143, 99, 0.1);
-  --accent-line: rgba(10, 143, 99, 0.4);
+  --accent-soft: rgba(112, 86, 177, 0.1);
+  --accent-line: rgba(112, 86, 177, 0.4);
   --ok: #1f9d4a;
   --warn: #c98a1c;
   --err: #d93a3e;
@@ -544,8 +545,8 @@ body {
   --ramp-2: #8fa9e8;
   --ramp-3: #5b4bd1;
   --ramp-4: #a548d6;
-  --elevated: #ffffff;
-  --elevated-border: #d9dde3;
+  --elevated: #FAF7FF;
+  --elevated-border: #D8CFE6;
   --shadow-pop: 0 12px 32px rgba(20, 24, 32, 0.16);
   --brain-1: #5b4bd1;
   --brain-2: #4f7ee6;
@@ -559,24 +560,24 @@ body {
   --funnel-s3: #7ea0ee;
   --funnel-s5: #c9ccd4;
   --funnel-s6: #dadde3;
-  --accent-rgb: 10 143 99;
+  --accent-rgb: 112 86 177;
   --warn-text: #8a5a0e;
-  --venture-a: #2f7fd0;
-  --venture-b: #0a8f63;
+  --venture-a: #4E3A86;
+  --venture-b: #7056B1;
   --glass-line-rgb: 40 60 55;
   --glass-a: rgba(255, 255, 255, 0.72);
   --glass-b: rgba(246, 248, 250, 0.8);
   --glass-c: rgba(238, 240, 243, 0.9);
-  --glass-v-line-rgb: 91 75 209;
-  --glass-v-top: rgba(91, 75, 209, 0.1);
-  --glass-v-a: rgba(243, 241, 252, 0.8);
-  --glass-v-b: rgba(236, 235, 248, 0.86);
-  --glass-v-c: rgba(230, 229, 244, 0.92);
+  --glass-v-line-rgb: 112 86 177;
+  --glass-v-top: rgba(112, 86, 177, 0.1);
+  --glass-v-a: rgba(246, 242, 252, 0.8);
+  --glass-v-b: rgba(240, 235, 250, 0.86);
+  --glass-v-c: rgba(235, 229, 248, 0.92);
   --glass-label: #6a6f85;
   --glass-chip-bg: rgba(255, 255, 255, 0.85);
-  --tile-glow-a-rgb: 91 75 209;
-  --tile-glow-b-rgb: 91 75 209;
-  --tile-glow-c-rgb: 91 75 209;
+  --tile-glow-a-rgb: 112 86 177;
+  --tile-glow-b-rgb: 112 86 177;
+  --tile-glow-c-rgb: 112 86 177;
   --social-instagram: #d12a66;
   --social-tiktok: #0f9ea8;
   --social-twitter: #1a86d0;
@@ -593,7 +594,7 @@ body {
   --wf-canvas-edge: #e4e7ec;
   --wf-modal-a: #ffffff;
   --wf-modal-b: #f1f3f6;
-  --wf-port: #d6ece3;
+  --wf-port: #EAE2F6;
   --wf-on-a: #0a8f63;
   --wf-on-b: #086f4d;
   --wf-on-ink: #ffffff;
@@ -601,12 +602,12 @@ body {
   --wf-rail-a: #dff3ea;
   --wf-rail-b: #c9e9da;
   --wf-mark-deep: #0a8f63;
-  --wf-primary-a: #2a3fa8;
-  --wf-primary-b: #1b2a7a;
-  --wf-primary-hover-a: #3350c9;
-  --wf-primary-hover-b: #21338f;
+  --wf-primary-a: #4E3A86;
+  --wf-primary-b: #38295E;
+  --wf-primary-hover-a: #7056B1;
+  --wf-primary-hover-b: #4E3A86;
   --wf-primary-ink: #ffffff;
-  --wf-primary-line-rgb: 42 63 168;
+  --wf-primary-line-rgb: 112 86 177;
   --wf-human-a: #4f7ee6;
   --wf-human-b: #5b4bd1;
   --wf-hue-violet: #6f3fb5;
@@ -636,12 +637,12 @@ body {
   --wf-run-b: #d3ecdf;
   --wf-run-hover-a: #d3ecdf;
   --wf-run-hover-b: #c3e3d1;
-  --mist-rgb: 40 70 60;
+  --mist-rgb: 55 48 84;
   --cold-hover-rgb: 60 120 220;
   --live-badge-rgb: 20 140 95;
   --diff-add-rgb: 31 157 74;
   --h6-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 248, 250, 0.95) 55%, rgba(238, 240, 243, 0.98) 100%);
-  --h6-glow-bg: radial-gradient(ellipse 70% 46% at 42% 0%, rgba(10, 143, 99, 0.12), rgba(244, 245, 247, 0) 70%);
+  --h6-glow-bg: radial-gradient(ellipse 70% 46% at 42% 0%, rgba(112, 86, 177, 0.12), rgba(242, 237, 249, 0) 70%);
   --h6-teal: #0e8f80;
   --h6-live-green: #148a5f;
   --h6-mint: #0a8f63;
@@ -651,8 +652,8 @@ body {
   --send-activity: #3c6fd6;
   --brain-core-light: #ffffff;
   --brain-core-dark: #0a8f63;
-  --skh-glow-bg: radial-gradient(ellipse 62% 58% at 50% 46%, rgba(10, 143, 99, 0.14), rgba(10, 143, 99, 0.05) 55%, rgba(0, 0, 0, 0) 78%);
-  --gbr-glow-bg: radial-gradient(ellipse 62% 54% at 50% 42%, rgba(10, 143, 99, 0.16), rgba(10, 143, 99, 0.06) 55%, rgba(0, 0, 0, 0) 78%);
+  --skh-glow-bg: radial-gradient(ellipse 62% 58% at 50% 46%, rgba(112, 86, 177, 0.14), rgba(112, 86, 177, 0.05) 55%, rgba(0, 0, 0, 0) 78%);
+  --gbr-glow-bg: radial-gradient(ellipse 62% 54% at 50% 42%, rgba(112, 86, 177, 0.16), rgba(112, 86, 177, 0.06) 55%, rgba(0, 0, 0, 0) 78%);
   --gbr-input-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 243, 246, 0.95) 100%);
   --gbr-circle-bg: radial-gradient(circle at 42% 36%, rgba(236, 248, 243, 0.95), rgba(222, 236, 230, 0.98) 70%);
   --gbr-mint-bright: #0a5a41;
@@ -672,15 +673,15 @@ body {
   --seq-3: #3cb98f;
   --seq-4: #8fd9bd;
   --seq-5: #cdeee0;
-  --gbr-tint-a: 90 110 105;
-  --gbr-tint-b: 60 95 80;
-  --gbr-tint-c: 20 70 50;
-  --gbr-tint-d: 10 143 99;
-  --gbr-tint-e: 40 80 65;
+  --gbr-tint-a: 96 89 112;
+  --gbr-tint-b: 66 58 88;
+  --gbr-tint-c: 28 22 46;
+  --gbr-tint-d: 112 86 177;
+  --gbr-tint-e: 46 39 68;
   --wft-node-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.9) 0%, rgba(246, 248, 250, 0.92) 55%, rgba(238, 240, 243, 0.95) 100%);
   --wft-node-bg-hover: linear-gradient(165deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 248, 250, 0.98) 55%, rgba(238, 240, 243, 1) 100%);
-  --kc-glow-bg: radial-gradient(ellipse 66% 60% at 50% 46%, rgba(10, 143, 99, 0.12), rgba(10, 143, 99, 0.04) 56%, rgba(0, 0, 0, 0) 80%);
-  --kc-tint-rgb: 60 80 75;
+  --kc-glow-bg: radial-gradient(ellipse 66% 60% at 50% 46%, rgba(112, 86, 177, 0.12), rgba(112, 86, 177, 0.04) 56%, rgba(0, 0, 0, 0) 80%);
+  --kc-tint-rgb: 78 68 100;
   --drift-empty-border-rgb: 91 75 209;
 }
 :root[data-theme='light'] .bg-os-surface {
@@ -693,14 +694,14 @@ body {
     0 10px 24px -10px rgba(20, 24, 32, 0.22);
 }
 :root[data-theme='light'] .os-sidebar a:hover {
-  color: #0d1b2e;
-  background: linear-gradient(90deg, rgba(10, 143, 99, 0.1), rgba(10, 143, 99, 0.03) 55%, transparent);
+  color: #1B1526;
+  background: linear-gradient(90deg, rgba(112, 86, 177, 0.1), rgba(112, 86, 177, 0.03) 55%, transparent);
   box-shadow:
-    inset 0 0 0 1px rgba(10, 143, 99, 0.22),
+    inset 0 0 0 1px rgba(112, 86, 177, 0.22),
     0 8px 20px -10px rgba(20, 24, 32, 0.25);
 }
 :root[data-theme='light'] .os-sidebar a:hover svg {
-  color: #0a8f63;
+  color: #7056B1;
   filter: none;
 }
 
@@ -2984,19 +2985,16 @@ html:not([data-sidebar]):has(.os-sidebar[data-canvas='1']) .os-topbar {
   display: block;
   width: 56px;
   height: auto;
-  filter: drop-shadow(0 0 2px rgb(255 255 255 / 0.55)) drop-shadow(0 0 12px rgb(255 255 255 / 0.28));
+  /* 2026-11-26 rebrand: transparent background, true gradient colors, no invert, no tile */
+  filter: drop-shadow(0 1px 2px rgb(20 16 32 / 0.3));
   transition: filter 0.18s ease;
-}
-:root[data-theme='light'] .os-mark,
-:root[data-theme='light'] .os-mark-link:hover .os-mark {
-  filter: invert(1) drop-shadow(0 1px 1px rgb(0 0 0 / 0.08));
 }
 :root[data-theme='frost'] .os-mark,
 :root[data-theme='grey-frost'] .os-mark {
   filter: drop-shadow(0 0 2px rgb(190 215 255 / 0.7)) drop-shadow(0 0 14px rgb(120 180 255 / 0.45));
 }
 .os-mark-link:hover .os-mark {
-  filter: drop-shadow(0 0 2px rgb(255 255 255 / 0.7)) drop-shadow(0 0 16px rgb(255 255 255 / 0.4));
+  filter: drop-shadow(0 0 3px rgb(255 255 255 / 0.7)) drop-shadow(0 0 16px rgb(167 139 250 / 0.5));
 }
 /* The rail size of the mark and the rail buttons live in the "S09 resizable
    sidebar" block (one sidebar DOM, html[data-sidebar='rail']). */
@@ -8913,19 +8911,21 @@ a.h6-card { display: block; color: inherit; }
 /* Mode: dark (base), plus shape, type, space and motion. */
 :root[data-ui='glados'] {
   color-scheme: dark;
-  --g-bg: #18191d;
-  --g-bg-lift: rgba(255, 255, 255, 0.05);
-  --g-card: #222429;
-  --g-card-2: #2a2d33;
-  --g-well: #1d1f23;
-  --g-ink: #ecf2fa;
-  --g-ink-inverse: #111113;
-  --g-muted: #a8b2c1;
-  --g-dim: #737c8b;
-  --g-line: rgba(205, 215, 232, 0.08);
-  --g-ring: rgba(205, 215, 232, 0.24);
-  --g-track: #32353c;
-  --g-track-soft: #4a4e57;
+  /* Dark neutrals: the validated Match & Co dark set (clone tokens 34/34 AA) —
+     a lavender-tinted near-neutral, never a saturated indigo field. */
+  --g-bg: #141020;
+  --g-bg-lift: rgba(250, 247, 255, 0.06);
+  --g-card: #1B1526;
+  --g-card-2: #221B30;
+  --g-well: #191423;
+  --g-ink: #FAF7FF;
+  --g-ink-inverse: #141020;
+  --g-muted: #C7BCE0;
+  --g-dim: #8E83A8;
+  --g-line: rgba(199, 188, 224, 0.1);
+  --g-ring: rgba(199, 188, 224, 0.28);
+  --g-track: #2E2542;
+  --g-track-soft: #3E3452;
   --g-scrim: rgba(0, 0, 0, 0.55);
   --g-shadow: 0 24px 48px rgba(0, 0, 0, 0.45); /* no top-edge highlight: glass is lit from the bottom (glass pack) */
   --g-shadow-sm: 0 10px 24px rgba(0, 0, 0, 0.35);
@@ -8965,7 +8965,7 @@ a.h6-card { display: block; color: inherit; }
   --g-state-sent: var(--g-badge);
 
   /* Viz stages (GVizStage) and diffs (GDiff). */
-  --g-viz-stage: #1c1d22;
+  --g-viz-stage: #191326;
   --g-viz-ink: color-mix(in srgb, var(--g-ink) 55%, transparent);
   --g-viz-hud: color-mix(in srgb, var(--g-card-2) 72%, transparent);
   --g-diff-del-bg: color-mix(in srgb, var(--g-err) 14%, transparent);
@@ -9011,22 +9011,23 @@ a.h6-card { display: block; color: inherit; }
 /* Mode: light. */
 :root[data-ui='glados'][data-mode='light'] {
   color-scheme: light;
-  --g-bg: #e8e8eb;
-  --g-bg-lift: rgba(255, 255, 255, 0.55);
-  --g-card: #f6f6f8;
+  /* Light neutrals: the brand pack's soft-white (#FAF7FF) family. */
+  --g-bg: #F2EDF9;
+  --g-bg-lift: rgba(255, 255, 255, 0.6);
+  --g-card: #FAF7FF;
   --g-card-2: #ffffff;
-  --g-well: #efeff2;
-  --g-ink: #1d1d1f;
+  --g-well: #F4EFFA;
+  --g-ink: #1B1526;
   --g-ink-inverse: #ffffff;
   --g-muted: #636368;
-  --g-dim: #a1a1a6;
-  --g-line: rgba(29, 29, 31, 0.07);
-  --g-ring: rgba(29, 29, 31, 0.18);
-  --g-track: #e9e9ed;
-  --g-track-soft: #c9c9cf;
-  --g-scrim: rgba(29, 29, 31, 0.22);
-  --g-shadow: 0 24px 48px rgba(16, 16, 24, 0.07), 0 1px 2px rgba(16, 16, 24, 0.03);
-  --g-shadow-sm: 0 10px 24px rgba(16, 16, 24, 0.06), 0 1px 2px rgba(16, 16, 24, 0.03);
+  --g-dim: #A49AB8;
+  --g-line: rgba(27, 21, 38, 0.08);
+  --g-ring: rgba(27, 21, 38, 0.22);
+  --g-track: #EBE4F4;
+  --g-track-soft: #CBC2D9;
+  --g-scrim: rgba(27, 21, 38, 0.24);
+  --g-shadow: 0 24px 48px rgba(20, 16, 32, 0.07), 0 1px 2px rgba(20, 16, 32, 0.03);
+  --g-shadow-sm: 0 10px 24px rgba(20, 16, 32, 0.06), 0 1px 2px rgba(20, 16, 32, 0.03);
   --g-ok: #1b7535;
   --g-warn: #9c4f00;
   --g-err: #b9322a;
@@ -9040,34 +9041,40 @@ a.h6-card { display: block; color: inherit; }
   --g-diff-add-fg: #17672e;
 }
 
-/* Palette: ice (default). Frost re-key, S00 §5.2. */
+/* Palette: ice (default) — the Match & Co identity: lavender #a78bfa with
+   coral #ff6b8b and apricot #ffb17a from the brand pack's four colours
+   (soft-white #faf7ff is the light ground family). Display label: Orchid. */
 :root[data-ui='glados'][data-accent='ice'],
 :root[data-ui='glados']:not([data-accent]) {
-  --g-accent: #9fc6ff;
-  --g-accent-rgb: 159, 198, 255;
-  --g-accent-2: #5f86c9;
-  --g-badge: #cfe4ff;
-  --g-badge-ink: #06111f;
-  --g-hero-a: radial-gradient(85% 36% at 78% 108%, #cfe4ff 0%, rgba(207, 228, 255, 0) 100%), linear-gradient(180deg, #1d3152 0%, #2b4a7e 62%, #4f78bd 100%);
-  --g-hero-b: radial-gradient(80% 36% at 18% 108%, #c7b8ff 0%, rgba(199, 184, 255, 0) 100%), linear-gradient(160deg, #222f48 0%, #33528f 68%, #5d7fd0 100%);
-  --g-hero-c: radial-gradient(90% 34% at 50% 110%, #9fc6ff 0%, rgba(159, 198, 255, 0) 100%), linear-gradient(180deg, #27416b 0%, #34548f 68%, #6e96f2 100%);
-  --g-series-1: #9fc6ff;
-  --g-series-2: #6ee7ff;
+  --g-accent: #a78bfa;
+  --g-accent-rgb: 167, 139, 250;
+  /* accent-strong/interactive: the pack's accessible lavender adaptation. */
+  --g-accent-2: #7056B1;
+  --g-badge: #c7bce0;
+  --g-badge-ink: #241c36;
+  /* Heroes: the brand's dark lavender-neutral ground with the pack's lavender
+     / coral-family / apricot glows as gradient moments — no saturated indigo
+     field (the linear stops are the dark neutral set, not hues). */
+  --g-hero-a: radial-gradient(85% 36% at 78% 108%, #c7bce0 0%, rgba(199, 188, 224, 0) 100%), linear-gradient(180deg, #141020 0%, #1B1526 62%, #2E2542 100%);
+  --g-hero-b: radial-gradient(80% 36% at 18% 108%, #ffb17a 0%, rgba(255, 177, 122, 0) 100%), linear-gradient(160deg, #141020 0%, #1B1526 68%, #221B30 100%);
+  --g-hero-c: radial-gradient(90% 34% at 50% 110%, #a78bfa 0%, rgba(167, 139, 250, 0) 100%), linear-gradient(180deg, #141020 0%, #1B1526 68%, #221B30 100%);
+  --g-series-1: #a78bfa;
+  --g-series-2: #ff6b8b;
   --g-series-3: #c7b8ff;
-  --g-series-4: #cfe4ff;
-  --g-series-5: #5f86c9;
+  --g-series-4: #ffb98a;
+  --g-series-5: #7056B1;
   --g-series-6: #8a939f;
 }
 :root[data-ui='glados'][data-accent='ice'][data-mode='light'],
 :root[data-ui='glados'][data-mode='light']:not([data-accent]) {
-  --g-accent: #3a6fc4;
-  --g-accent-rgb: 58, 111, 196;
-  --g-accent-2: #27416b;
-  --g-series-1: #3a6fc4;
-  --g-series-2: #0a7f9e;
-  --g-series-3: #7458d0;
-  --g-series-4: #6a80a6;
-  --g-series-5: #27416b;
+  --g-accent: #7056b1;
+  --g-accent-rgb: 112, 86, 177;
+  --g-accent-2: #4e3a86;
+  --g-series-1: #7056b1;
+  --g-series-2: #c63652;
+  --g-series-3: #6b4fa8;
+  --g-series-4: #b86a14;
+  --g-series-5: #3d2c60;
   --g-series-6: #6b7380;
 }
 
@@ -9881,7 +9888,7 @@ button.g-tl-dot, button.g-tl-cluster { cursor: pointer; }
    (the kit's GSegmented) is drawn from the Classic tokens of the active
    theme instead; the Classic theme cards keep their own look. */
 :root[data-ui='glados'] {
-  --g-swatch-ice: radial-gradient(85% 36% at 78% 108%, #cfe4ff 0%, rgba(207, 228, 255, 0) 100%), linear-gradient(180deg, #1d3152 0%, #2b4a7e 62%, #4f78bd 100%);
+  --g-swatch-ice: radial-gradient(85% 36% at 78% 108%, #c7bce0 0%, rgba(199, 188, 224, 0) 100%), linear-gradient(180deg, #141020 0%, #1B1526 62%, #2E2542 100%);
   --g-swatch-lime: radial-gradient(85% 36% at 22% 108%, #e7b35d 0%, rgba(231, 179, 93, 0) 100%), linear-gradient(180deg, #0f5a26 0%, #136a2a 62%, #2f9a45 100%);
   --g-swatch-ember: radial-gradient(85% 36% at 22% 108%, #ffc861 0%, rgba(255, 200, 97, 0) 100%), linear-gradient(180deg, #6e0f1a 0%, #9c1b25 62%, #d8392f 100%);
   --g-swatch-mint: radial-gradient(85% 36% at 78% 108%, #b8ffe6 0%, rgba(184, 255, 230, 0) 100%), linear-gradient(180deg, #04402c 0%, #065a3b 62%, #0a8a5c 100%);
@@ -14353,83 +14360,87 @@ textarea.lab2c-input { height: auto; min-height: 96px; padding: 10px 12px; line-
    Every colour below L0.1 and L0.3 is a token. Lane fo/style, 2026-10-13.
    ════════════════════════════════════════════════════════════════════════════ */
 
-/* L0.1 tokens. Monolith: white on black, colour is status only. */
+/* L0.1 tokens. Monolith: white on black, colour is status only — the surfaces
+   come from the Match & Co dark lavender-neutral set (bg #141020, card #1B1526,
+   card-2 #221B30, well #191423, border/track #2E2542/#3E3452, ink #FAF7FF,
+   muted #C7BCE0, dim #8E83A8); the accent stays near-monochrome white with
+   colour reserved for the tiny status highlights. */
 :root[data-theme='monolith'] {
   color-scheme: dark;
-  --l-bg: #0a0a0a;
-  --l-bg-2: #0a0a0a;
-  --l-surface: #0a0a0a;
-  --l-surface-2: #141414;
-  --l-surface-3: #1c1c1c;
-  --l-border: #242424;
-  --l-border-strong: #3a3a3a;
-  --l-hairline: #1c1c1c;
-  --l-text: #f2f2f2;
-  --l-text-2: #9c9c9c;
-  --l-text-3: #5c5c5c; /* non-essential text only: about 3.0:1 on --l-bg (O8) */
-  --l-accent: #f2f2f2;
-  --l-accent-2: #d4d4d4;
-  --l-accent-ink: #0a0a0a;
-  --l-accent-deep: #f2f2f2;
-  --l-accent-soft: rgba(242, 242, 242, 0.06);
-  --l-accent-line: rgba(242, 242, 242, 0.25);
+  --l-bg: #141020;
+  --l-bg-2: #141020;
+  --l-surface: #141020;
+  --l-surface-2: #1B1526;
+  --l-surface-3: #221B30;
+  --l-border: #2E2542;
+  --l-border-strong: #3E3452;
+  --l-hairline: #221B30;
+  --l-text: #FAF7FF;
+  --l-text-2: #C7BCE0;
+  --l-text-3: #8E83A8; /* non-essential text only: about 5.3:1 on --l-bg (O8) */
+  --l-accent: #FAF7FF;
+  --l-accent-2: #C7BCE0;
+  --l-accent-ink: #141020;
+  --l-accent-deep: #FAF7FF;
+  --l-accent-soft: rgba(250, 247, 255, 0.06);
+  --l-accent-line: rgba(250, 247, 255, 0.25);
   --l-ok: #2fd36f;
   --l-warn: #ffb000;
   --l-err: #ff2d3f;
-  --l-brain-1: #f2f2f2;
-  --l-brain-2: #9c9c9c;
-  --l-brain-3: #5c5c5c;
+  --l-brain-1: #FAF7FF;
+  --l-brain-2: #C7BCE0;
+  --l-brain-3: #8E83A8;
   --l-insight-ink: #ffffff;
-  --l-insight-base: #0a0a0a;
+  --l-insight-base: #141020;
   --l-scrim: rgba(0, 0, 0, 0.6);
   --l-shadow-slab: 0 1px 2px rgb(0 0 0 / 0.4), 0 24px 70px -18px rgb(0 0 0 / 0.6);
   --l-shadow-lift: 0 8px 22px rgba(0, 0, 0, 0.6);
   --l-shadow-pop: 0 24px 60px rgba(0, 0, 0, 0.75);
 }
 
-/* Daylight: white cards lifted off a cool blue-white canvas; real colour returns to the viz. */
+/* Daylight: the brand's soft-white card lifted off the #F2EDF9 canvas; real colour returns to the viz. */
 :root[data-theme='daylight'] {
   color-scheme: light;
-  --l-bg: #f2f6f9;
-  --l-bg-2: #e9eff5;
-  --l-surface: #ffffff;
-  --l-surface-2: #e9eff4;
-  --l-surface-3: #dce6ee;
-  --l-border: #cfdce6;
-  --l-border-strong: #afc3d2;
-  --l-hairline: #e3eaf1;
-  --l-text: #16222c;
-  --l-text-2: #47596b;
-  --l-text-3: #70839a; /* non-essential text only */
-  --l-accent: #4db3de;
-  --l-accent-2: #2f93c0;
-  --l-accent-ink: #16222c;
-  --l-accent-deep: #18668a; /* the sky accent as text: 5:1 on white */
-  --l-accent-soft: rgba(77, 179, 222, 0.1);
-  --l-accent-line: rgba(77, 179, 222, 0.32);
+  --l-bg: #F2EDF9;
+  --l-bg-2: #EBE4F4;
+  --l-surface: #FAF7FF;
+  --l-surface-2: #F4EFFA;
+  --l-surface-3: #EBE4F4;
+  --l-border: #D8CFE6;
+  --l-border-strong: #CBC2D9;
+  --l-hairline: #EAE3F4;
+  --l-text: #1B1526;
+  --l-text-2: #636368;
+  --l-text-3: #8E83A8; /* non-essential text only */
+  --l-accent: #A78BFA;
+  --l-accent-2: #7056B1;
+  --l-accent-ink: #1B1526;
+  --l-accent-deep: #7056B1; /* the accessible lavender as text: 5:1 on white */
+  --l-accent-soft: rgba(167, 139, 250, 0.1);
+  --l-accent-line: rgba(167, 139, 250, 0.3);
   /* status inks darkened from FO's #17924e / #b7791f / #d92d20 just enough for 4.5:1 as text on the tinted badge grounds */
   --l-ok: #12793f;
   --l-warn: #946117;
   --l-err: #c42a1e;
-  --l-brain-1: #6d5cf0;
-  --l-brain-2: #4db3de;
-  --l-brain-3: #2dbdaf;
+  --l-brain-1: #A78BFA;
+  --l-brain-2: #FF6B8B;
+  --l-brain-3: #7056B1;
   --l-insight-ink: #ffffff;
-  --l-insight-base: #1d2a35;
-  --l-scrim: rgba(22, 34, 44, 0.32);
-  --l-shadow-slab: 0 1px 2px rgb(22 34 44 / 0.06), 0 24px 70px -24px rgb(22 34 44 / 0.22);
-  --l-shadow-lift: 0 8px 22px rgba(22, 34, 44, 0.14);
-  --l-shadow-pop: 0 24px 60px rgba(22, 34, 44, 0.22);
+  --l-insight-base: #1B1526;
+  --l-scrim: rgba(27, 21, 38, 0.24);
+  --l-shadow-slab: 0 1px 2px rgb(27 21 38 / 0.06), 0 24px 70px -24px rgb(27 21 38 / 0.22);
+  --l-shadow-lift: 0 8px 22px rgba(27, 21, 38, 0.14);
+  --l-shadow-pop: 0 24px 60px rgba(27, 21, 38, 0.22);
 }
 
 /* Theme-independent Legacy constants, and the picker swatches (shown in every style). */
 :root {
-  --l-swatch-monolith: #0a0a0a;
-  --l-swatch-monolith-ink: #f2f2f2;
+  --l-swatch-monolith: #141020;
+  --l-swatch-monolith-ink: #FAF7FF;
   --l-swatch-monolith-dot: #2fd36f;
-  --l-swatch-daylight: #f2f6f9;
-  --l-swatch-daylight-ink: #16222c;
-  --l-swatch-daylight-dot: #4db3de;
+  --l-swatch-daylight: #F2EDF9;
+  --l-swatch-daylight-ink: #1B1526;
+  --l-swatch-daylight-dot: #A78BFA;
   --l-r-chip: 999px; /* glass pack: chips are pills */
   --l-r-ctl: 6px;
   --l-r-card: 8px;
@@ -14452,22 +14463,22 @@ textarea.lab2c-input { height: auto; min-height: 96px; padding: 10px 12px; line-
    (docs/projects/founderos-ui, lane fo/style). */
 :root[data-theme='daylight'] {
   color-scheme: light;
-  --bg: #f4f5f7;
-  --bg-2: #eceef1;
-  --surface: #ffffff;
-  --surface-2: #eef0f3;
-  --surface-3: #e3e6ea;
-  --border: #d9dde3;
-  --border-strong: #c2c8d0;
-  --hairline: #e6e9ee;
-  --text: #15171a;
-  --text-2: #5d6470;
-  --text-3: #8a919c;
-  --accent: #0a8f63;
-  --accent-2: #16a878;
+  --bg: #F2EDF9;
+  --bg-2: #EBE4F4;
+  --surface: #FAF7FF;
+  --surface-2: #F4EFFA;
+  --surface-3: #EBE4F4;
+  --border: #D8CFE6;
+  --border-strong: #CBC2D9;
+  --hairline: #EAE3F4;
+  --text: #1B1526;
+  --text-2: #636368;
+  --text-3: #8E83A8;
+  --accent: #7056B1;
+  --accent-2: #4E3A86;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(10, 143, 99, 0.1);
-  --accent-line: rgba(10, 143, 99, 0.4);
+  --accent-soft: rgba(112, 86, 177, 0.1);
+  --accent-line: rgba(112, 86, 177, 0.4);
   --ok: #1f9d4a;
   --warn: #c98a1c;
   --err: #d93a3e;
@@ -14477,8 +14488,8 @@ textarea.lab2c-input { height: auto; min-height: 96px; padding: 10px 12px; line-
   --ramp-2: #8fa9e8;
   --ramp-3: #5b4bd1;
   --ramp-4: #a548d6;
-  --elevated: #ffffff;
-  --elevated-border: #d9dde3;
+  --elevated: #FAF7FF;
+  --elevated-border: #D8CFE6;
   --shadow-pop: 0 12px 32px rgba(20, 24, 32, 0.16);
   --brain-1: #5b4bd1;
   --brain-2: #4f7ee6;
@@ -14492,24 +14503,24 @@ textarea.lab2c-input { height: auto; min-height: 96px; padding: 10px 12px; line-
   --funnel-s3: #7ea0ee;
   --funnel-s5: #c9ccd4;
   --funnel-s6: #dadde3;
-  --accent-rgb: 10 143 99;
+  --accent-rgb: 112 86 177;
   --warn-text: #8a5a0e;
-  --venture-a: #2f7fd0;
-  --venture-b: #0a8f63;
+  --venture-a: #4E3A86;
+  --venture-b: #7056B1;
   --glass-line-rgb: 40 60 55;
   --glass-a: rgba(255, 255, 255, 0.72);
   --glass-b: rgba(246, 248, 250, 0.8);
   --glass-c: rgba(238, 240, 243, 0.9);
-  --glass-v-line-rgb: 91 75 209;
-  --glass-v-top: rgba(91, 75, 209, 0.1);
-  --glass-v-a: rgba(243, 241, 252, 0.8);
-  --glass-v-b: rgba(236, 235, 248, 0.86);
-  --glass-v-c: rgba(230, 229, 244, 0.92);
+  --glass-v-line-rgb: 112 86 177;
+  --glass-v-top: rgba(112, 86, 177, 0.1);
+  --glass-v-a: rgba(246, 242, 252, 0.8);
+  --glass-v-b: rgba(240, 235, 250, 0.86);
+  --glass-v-c: rgba(235, 229, 248, 0.92);
   --glass-label: #6a6f85;
   --glass-chip-bg: rgba(255, 255, 255, 0.85);
-  --tile-glow-a-rgb: 91 75 209;
-  --tile-glow-b-rgb: 91 75 209;
-  --tile-glow-c-rgb: 91 75 209;
+  --tile-glow-a-rgb: 112 86 177;
+  --tile-glow-b-rgb: 112 86 177;
+  --tile-glow-c-rgb: 112 86 177;
   --social-instagram: #d12a66;
   --social-tiktok: #0f9ea8;
   --social-twitter: #1a86d0;
@@ -14526,7 +14537,7 @@ textarea.lab2c-input { height: auto; min-height: 96px; padding: 10px 12px; line-
   --wf-canvas-edge: #e4e7ec;
   --wf-modal-a: #ffffff;
   --wf-modal-b: #f1f3f6;
-  --wf-port: #d6ece3;
+  --wf-port: #EAE2F6;
   --wf-on-a: #0a8f63;
   --wf-on-b: #086f4d;
   --wf-on-ink: #ffffff;
@@ -14534,12 +14545,12 @@ textarea.lab2c-input { height: auto; min-height: 96px; padding: 10px 12px; line-
   --wf-rail-a: #dff3ea;
   --wf-rail-b: #c9e9da;
   --wf-mark-deep: #0a8f63;
-  --wf-primary-a: #2a3fa8;
-  --wf-primary-b: #1b2a7a;
-  --wf-primary-hover-a: #3350c9;
-  --wf-primary-hover-b: #21338f;
+  --wf-primary-a: #4E3A86;
+  --wf-primary-b: #38295E;
+  --wf-primary-hover-a: #7056B1;
+  --wf-primary-hover-b: #4E3A86;
   --wf-primary-ink: #ffffff;
-  --wf-primary-line-rgb: 42 63 168;
+  --wf-primary-line-rgb: 112 86 177;
   --wf-human-a: #4f7ee6;
   --wf-human-b: #5b4bd1;
   --wf-hue-violet: #6f3fb5;
@@ -14568,12 +14579,12 @@ textarea.lab2c-input { height: auto; min-height: 96px; padding: 10px 12px; line-
   --wf-run-b: #d3ecdf;
   --wf-run-hover-a: #d3ecdf;
   --wf-run-hover-b: #c3e3d1;
-  --mist-rgb: 40 70 60;
+  --mist-rgb: 55 48 84;
   --cold-hover-rgb: 60 120 220;
   --live-badge-rgb: 20 140 95;
   --diff-add-rgb: 31 157 74;
   --h6-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 248, 250, 0.95) 55%, rgba(238, 240, 243, 0.98) 100%);
-  --h6-glow-bg: radial-gradient(ellipse 70% 46% at 42% 0%, rgba(10, 143, 99, 0.12), rgba(244, 245, 247, 0) 70%);
+  --h6-glow-bg: radial-gradient(ellipse 70% 46% at 42% 0%, rgba(112, 86, 177, 0.12), rgba(242, 237, 249, 0) 70%);
   --h6-teal: #0e8f80;
   --h6-live-green: #148a5f;
   --h6-mint: #0a8f63;
@@ -14583,8 +14594,8 @@ textarea.lab2c-input { height: auto; min-height: 96px; padding: 10px 12px; line-
   --send-activity: #3c6fd6;
   --brain-core-light: #ffffff;
   --brain-core-dark: #0a8f63;
-  --skh-glow-bg: radial-gradient(ellipse 62% 58% at 50% 46%, rgba(10, 143, 99, 0.14), rgba(10, 143, 99, 0.05) 55%, rgba(0, 0, 0, 0) 78%);
-  --gbr-glow-bg: radial-gradient(ellipse 62% 54% at 50% 42%, rgba(10, 143, 99, 0.16), rgba(10, 143, 99, 0.06) 55%, rgba(0, 0, 0, 0) 78%);
+  --skh-glow-bg: radial-gradient(ellipse 62% 58% at 50% 46%, rgba(112, 86, 177, 0.14), rgba(112, 86, 177, 0.05) 55%, rgba(0, 0, 0, 0) 78%);
+  --gbr-glow-bg: radial-gradient(ellipse 62% 54% at 50% 42%, rgba(112, 86, 177, 0.16), rgba(112, 86, 177, 0.06) 55%, rgba(0, 0, 0, 0) 78%);
   --gbr-input-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 243, 246, 0.95) 100%);
   --gbr-circle-bg: radial-gradient(circle at 42% 36%, rgba(236, 248, 243, 0.95), rgba(222, 236, 230, 0.98) 70%);
   --gbr-mint-bright: #0a5a41;
@@ -14604,17 +14615,17 @@ textarea.lab2c-input { height: auto; min-height: 96px; padding: 10px 12px; line-
   --seq-3: #3cb98f;
   --seq-4: #8fd9bd;
   --seq-5: #cdeee0;
-  --gbr-tint-a: 90 110 105;
-  --gbr-tint-b: 60 95 80;
-  --gbr-tint-c: 20 70 50;
-  --gbr-tint-d: 10 143 99;
-  --gbr-tint-e: 40 80 65;
+  --gbr-tint-a: 96 89 112;
+  --gbr-tint-b: 66 58 88;
+  --gbr-tint-c: 28 22 46;
+  --gbr-tint-d: 112 86 177;
+  --gbr-tint-e: 46 39 68;
   --wft-node-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.9) 0%, rgba(246, 248, 250, 0.92) 55%, rgba(238, 240, 243, 0.95) 100%);
   --wft-node-bg-hover: linear-gradient(165deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 248, 250, 0.98) 55%, rgba(238, 240, 243, 1) 100%);
-  --kc-glow-bg: radial-gradient(ellipse 66% 60% at 50% 46%, rgba(10, 143, 99, 0.12), rgba(10, 143, 99, 0.04) 56%, rgba(0, 0, 0, 0) 80%);
-  --kc-tint-rgb: 60 80 75;
+  --kc-glow-bg: radial-gradient(ellipse 66% 60% at 50% 46%, rgba(112, 86, 177, 0.12), rgba(112, 86, 177, 0.04) 56%, rgba(0, 0, 0, 0) 80%);
+  --kc-tint-rgb: 78 68 100;
   --drift-empty-border-rgb: 91 75 209;
-  --sidebar-hover-ink: #0d1b2e;
+  --sidebar-hover-ink: #1B1526;
 }
 :root[data-theme='daylight'] .bg-os-surface {
   background-image: none;
@@ -14627,9 +14638,9 @@ textarea.lab2c-input { height: auto; min-height: 96px; padding: 10px 12px; line-
 }
 :root[data-theme='daylight'] .os-sidebar a:hover {
   color: var(--sidebar-hover-ink);
-  background: linear-gradient(90deg, rgba(10, 143, 99, 0.1), rgba(10, 143, 99, 0.03) 55%, transparent);
+  background: linear-gradient(90deg, rgba(112, 86, 177, 0.1), rgba(112, 86, 177, 0.03) 55%, transparent);
   box-shadow:
-    inset 0 0 0 1px rgba(10, 143, 99, 0.22),
+    inset 0 0 0 1px rgba(112, 86, 177, 0.22),
     0 8px 20px -10px rgba(20, 24, 32, 0.25);
 }
 :root[data-theme='daylight'] .os-sidebar a:hover svg {
@@ -14981,13 +14992,13 @@ textarea.lab2c-input { height: auto; min-height: 96px; padding: 10px 12px; line-
   --r-panel: var(--l-r-tile);
 }
 :root[data-theme='monolith'] {
-  --accent-rgb: 242 242 242;
-  --mist-rgb: 242 242 242;
-  --glass-line-rgb: 242 242 242;
-  --glass-v-line-rgb: 242 242 242;
-  --tile-glow-a-rgb: 242 242 242;
-  --tile-glow-b-rgb: 156 156 156;
-  --tile-glow-c-rgb: 92 92 92;
+  --accent-rgb: 250 247 255;
+  --mist-rgb: 250 247 255;
+  --glass-line-rgb: 250 247 255;
+  --glass-v-line-rgb: 250 247 255;
+  --tile-glow-a-rgb: 250 247 255;
+  --tile-glow-b-rgb: 199 188 224;
+  --tile-glow-c-rgb: 142 131 168;
   /* the data ramp neutralised: colour is status only */
   --ramp-1: var(--l-text);
   --ramp-2: var(--l-text-2);
@@ -15005,14 +15016,14 @@ textarea.lab2c-input { height: auto; min-height: 96px; padding: 10px 12px; line-
   --funnel-s6: var(--l-surface-3);
 }
 :root[data-theme='daylight'] {
-  /* Daylight's sky accent is a fill colour; Classic also sets text in --accent, so Classic gets the deep sky (5:1 on white) */
+  /* the accent as text: the accessible lavender (5:1 on white) */
   --accent: var(--l-accent-deep);
   --accent-2: var(--l-accent-deep);
   --accent-ink: var(--l-insight-ink);
-  --accent-rgb: 24 102 138;
-  --mist-rgb: 22 34 44;
-  --glass-line-rgb: 22 34 44;
-  --glass-v-line-rgb: 22 34 44;
+  --accent-rgb: 112 86 177;
+  --mist-rgb: 27 21 38;
+  --glass-line-rgb: 27 21 38;
+  --glass-v-line-rgb: 112 86 177;
   --ramp-1: var(--l-accent);
   --ramp-2: var(--l-brain-1);
   --ramp-3: var(--l-brain-3);

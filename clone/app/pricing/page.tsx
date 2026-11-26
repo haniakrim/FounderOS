@@ -6,6 +6,8 @@ import { BRAND } from "@/lib/brand";
 import { AppHeader } from "@/components/ui/AppHeader";
 import { Button } from "@/components/ui/Button";
 import { TextLink } from "@/components/ui/TextLink";
+import IntakeForm from "@/components/ui/IntakeForm";
+import FaqSection from "@/components/ui/FaqSection";
 
 const TIERS = [
   {
@@ -179,6 +181,89 @@ export default function PricingPage() {
             </section>
           ))}
         </div>
+
+        <section
+          id="ways-in"
+          aria-labelledby="ways-in-heading"
+          className="flex flex-col gap-4"
+        >
+          <h2 id="ways-in-heading" className="text-lg font-semibold text-text">
+            Two ways to start
+          </h2>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <a
+              href="/signup"
+              className="focus-ring flex flex-col gap-2 rounded-lg border border-border bg-surface p-6 shadow-card transition-colors hover:border-border-input"
+            >
+              <span className="text-base font-semibold text-text">Start free</span>
+              <span className="text-sm text-muted">
+                One operator, full funnel &amp; tasks on the Solo plan.
+              </span>
+            </a>
+            <a
+              href="#dfy-intake"
+              className="focus-ring flex flex-col gap-2 rounded-lg border border-border bg-surface p-6 shadow-card transition-colors hover:border-border-input"
+            >
+              <span className="text-base font-semibold text-text">
+                Bring in an onboarding engineer
+              </span>
+              <span className="text-sm text-muted">
+                A configured workspace, built with you on the build-out call.
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <section
+          id="dfy-intake"
+          aria-labelledby="dfy-heading"
+          className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-6 shadow-card"
+        >
+          <div>
+            <h2 id="dfy-heading" className="text-lg font-semibold text-text">
+              Done with you, not done for you? A Match &amp; Co. build-out.
+            </h2>
+            <p className="mt-1 text-sm text-muted">
+              Want the workspace running before the month does? We set it up with you on a call,
+              then hand you the keys.
+            </p>
+          </div>
+          <div className="flex flex-col gap-5 md:flex-row">
+            <div className="flex flex-col gap-3 md:max-w-md">
+              <p className="text-xl font-bold text-text">$5,800 one-time</p>
+              <ul className="flex flex-col gap-2 text-sm text-text">
+                <li className="flex items-start gap-2">
+                  <Check size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                  <span>Your first month on the Studio plan included</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                  <span>
+                    Your whole workspace configured with you — funnel, inbox channels, knowledge
+                    core, starter agents
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                  <span>A dedicated onboarding engineer from kickoff until handover</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                  <span>From month two, the Studio plan applies as normal</span>
+                </li>
+              </ul>
+              <p className="text-xs text-muted">
+                Nothing is charged here. A build-out starts with a call; your plan fee only starts
+                next month.
+              </p>
+            </div>
+            <div className="flex-1">
+              <IntakeForm />
+            </div>
+          </div>
+        </section>
+
+        <FaqSection />
       </main>
 
       <footer className="border-t border-border py-6 text-center text-xs text-muted">

@@ -13,16 +13,16 @@ related: [../fixes.md, ../feedback.md, landing.md]
 
 # Pricing & billing model: **Kovanel** (`/replica-launch`)
 
-Date read: `2026-11-19`
+Date read: `2026-11-19` · competitor rows re-read `2026-11-26`
 
 ## 1. Public pricing benchmark (`2026-11-19`)
 
 | Product | Entry tier | Paid tiers | Seat / usage catch | Source & date read |
 | --- | --- | --- | --- | --- |
 | **Target app (self-host + Skool + Business waitlist)** | `$0` MIT self-host (plus est. `$100–$200/mo` AI gateway spend) | `$97/mo` Skool Premium; Business managed tier behind waitlist; `$5,800` done-for-you call | Hosted compute gated behind waitlist; self-host requires operator's own AI spend | `https://www.skool.com/foundeross/about`, `https://getnautis.com/compare/nautis-vs-founderos-sh` (`2026-11-18`) |
-| **Notion** | `$0` Free | Plus `$12/seat/mo` (`$10` annual), Business `$24/seat/mo` (`$20` annual), Notion AI add-on | Per-seat multiplier + separate AI add-on | `https://www.notion.com/pricing` (`2026-11-19`) |
-| **ClickUp** | `$0` Free Forever | Unlimited `$10/user/mo` (`$7` annual), Business `$19/user/mo` (`$12` annual) + AI Brain add-on | Per-user billing + in-app upgrade prompts | `https://clickup.com/pricing` (`2026-11-19`) |
-| **HubSpot Starter / Pro** | `$0` Free Tools | Starter `$20/seat/mo` (`$15` annual); Sales Pro `$100/seat/mo` (often 5-seat bundle) | Steep jump from Starter to multi-seat annual contracts | `https://www.hubspot.com/pricing` (`2026-11-19`) |
+| **Notion** | `$0` Free | `2026-11-19`: Plus `$12/seat/mo` (`$10` annual), Business `$24/seat/mo` (`$20` annual), Notion AI add-on. `2026-11-26` re-read: page shows **Plus `$10`/seat/mo, Business `$20`/seat/mo, Enterprise custom** with a credit system (`1,500` Standard + `500` Select credits per seat/mo) | Per-seat multiplier + AI credits | `https://www.notion.com/pricing` (`2026-11-19`, re-read `2026-11-26`) |
+| **ClickUp** | `$0` Free Forever | `2026-11-19`: Unlimited `$10/user/mo` (`$7` annual), Business `$19/user/mo` (`$12` annual) + AI Brain add-on. `2026-11-26` re-read: tiers renamed and repriced — **Free `$0` / Core `$9/user/mo` / Business `$17/user/mo` / Enterprise custom / Max `$100/user/mo`, all billed yearly**; AI is a pooled-credit system (`1K–10K credits/user/mo`) with `$10` per extra `10K` credits | Same per-user billing + AI-credit spend on top | `https://clickup.com/pricing` (`2026-11-19`, re-read `2026-11-26`) |
+| **HubSpot Starter / Pro** | `$0` Free tools for up to 2 users | `2026-11-19`: Starter `$20/seat/mo` (`$15` annual); Sales Pro `$100/seat/mo` (often 5-seat bundle). `2026-11-26` re-read of `hubspot.com/pricing` (lands on **Marketing Hub**): Free `$0` (2 users), Starter from `$7/mo/seat` (new-customer promo, from `$20`), Marketing Pro `$800/mo` incl 3 core seats + `$3,000` onboarding, Enterprise `$3,600/mo` + `$7,000` onboarding, AI via purchased **HubSpot Credits** packs | Steep jump from Starter to `4–5-figure` monthly tiers with paid onboarding | `https://www.hubspot.com/pricing` (`2026-11-19`, re-read `2026-11-26`) |
 
 ## 2. What reviewers said about price & billing (`replica/feedback.md`)
 

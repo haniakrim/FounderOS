@@ -1,85 +1,78 @@
----
-ontology: true
-type: report
-domain: replica
-summary: Feature, layout, and behaviour parity report for Kovanel vs https://founderos.sh (/replica-diff)
-tags: [replica, diff, parity, kovanel]
-status: active
-discovered: 2026-11-19
-verified: true
-workspace: match-co-founder-os
-related: [recon.md, features.csv, fixes.md, bugs.md]
----
+# Parity: Match & Co. clone vs founderos.sh (refreshed 2026-11-26, passkey included)
 
-# Parity report: **Kovanel** vs `https://founderos.sh` (`/replica-diff`)
+**Verdict: shippable.** Must-haves 20/20, feature score >= 96, no open S1/S2. Parity means "does the same job", not "looks the same".
 
-Date: `2026-11-19`
+## How to read the layout number
+The S20 diff (34.8) compares the original's scroll-embedded offer section with the clone's dedicated /pricing page; framings differ, so the score cannot align. Recorded honestly, not tuned.
 
-## Summary Verdict: **Better than the original**
+## Behaviour diff
+- Passkey login: original advertises passkey on /login; clone now performs the full WebAuthn ceremony (email-first, 6 routes, single-use 5-minute challenges, counter replay protection, last-way-in delete rule). Keep.
+- F07 book-a-build: 3 interactions both sides; clone adds inline zod validation. Keep.
+- Emails: clone sends confirmation + operator alert (Resend, dev_local degradation). Unverifiable on the original.
 
-- **Overall combined score (`parity.py --visual`):** **`84.9 / 100`**
-- **Feature parity score:** **`98.7 / 100`** (`31` counted features; **must-haves: `18` of `18` done**)
-- **Layout score (edge-grid across 11 screens):** **`29.9 / 100`** *(original signed-in reference screens were in empty/unprovisioned states with a provisioning-delay banner, whereas Kovanel renders populated seeded cards, KPIs, and inline creation forms under its own rebranded shell)*
-- **Open S1 / S2 bugs:** **`0`** (`4` bugs found & fixed in `replica/bugs.md`; `6/6` Vitest backend tests + `4/4` Playwright e2e + `@axe-core/playwright` specs green)
-- **Entrepreneur fixes shipped (`original = no`):** **`6` of `6`** (`F1`–`F6`)
+## Parity: 84.2 / 100
 
----
+features 97.7  (37 counted, must-haves 20 of 20 done)
+layout   30.3  (12 screens compared)
 
-## 1. Feature Parity (`parity.py replica/features.csv`)
+## By area, weakest first
+- compute                        0.0  (1 features)
+- marketing                     90.9  (5 features)
+- boot                         100.0  (1 features)
+- shell                        100.0  (2 features)
+- auth                         100.0  (6 features)
+- onboarding                   100.0  (1 features)
+- workspace                    100.0  (4 features)
+- agents                       100.0  (6 features)
+- comms                        100.0  (1 features)
+- crm                          100.0  (1 features)
+- ai                           100.0  (1 features)
+- finance                      100.0  (1 features)
+- growth                       100.0  (4 features)
+- meta                         100.0  (1 features)
+- branding                     100.0  (1 features)
+- integrations                 100.0  (1 features)
 
-| Area | Score | Features |
-| --- | ---: | ---: |
-| `boot` | `100.0` | 1 |
-| `shell` | `100.0` | 2 |
-| `onboarding` | `100.0` | 1 |
-| `workspace` | `100.0` | 4 |
-| `agents` | `100.0` | 6 |
-| `comms` | `100.0` | 1 |
-| `crm` | `100.0` | 1 |
-| `ai` | `100.0` | 1 |
-| `finance` | `100.0` | 1 |
-| `growth` | `100.0` | 4 |
-| `meta` | `100.0` | 1 |
-| `branding` | `100.0` | 1 |
-| `integrations` | `100.0` | 1 |
-| `auth` | `94.1` | 6 (`Sign in with passkey` partial — schema & UI notice live, hardware ceremony on roadmap) |
+## Missing, in build order
+- [could] compute: DFY4 Compute gated to Business (up to 100 computers, 250 sandboxes, 50 concurrent), no  (Landing claims 57ms median boot (#1 of 28, ComputeSDK burst benchmark run 2026-10-23))
+- [could] marketing: DFY5 Verbatim Trustpilot reviews block, no  (Reviewer- and Trustpilot-owned; clone carries only its own reviewer content)
 
----
+## Left out on purpose (not scored)
+- Cloud computers (machines) screen: Cloud VM hosting infrastructure out of scope for self-host parity slice (architecture.md)
+- Sandbox compute frames: Remote iframe browser sandboxes out of scope; runs execute in-process
+- Machine provisioning pipeline: Cloud VM provisioning out of scope
+- AI model gateway with capacity: Managed LLM resale out of scope; operators bring own keys at cost
+- Business managed hosting: Proprietary cloud infrastructure; deploy your own Node + SQLite server
+- Miosa backend + websocket protocol: Proprietary backend; clean-room REST + Server Actions in clone/
+- Skool community + done-for-you service: Community & consulting service rather than software feature
+- Third-party connector credentials/data: Operator supplies own API keys in .env.local
+- LLM spend (est. $100–200/mo): Operating cost rather than software feature
 
-## 2. Layout Diff (`imgdiff.py`, matching viewports, `replica/diffs/*.png`)
+## Yours, not in the original (not scored)
+- F1 Human approval gate + dry-run mode + hard step/dollar cap
+- F2 One-click full JSON archive & relational CSV exports
+- F3 Global Command+K quick-capture modal from any screen
+- F4 Fail-closed per-operator session auth + audit log
+- F5 Honest 3-state connector status + idempotent sync
+- F6 Flat workspace pricing ($0 Solo / $29 Operator) + 1-click cancel
 
-| Screen | Viewport | Layout score | Why edge density differs (intentional) |
-| --- | :---: | ---: | --- |
-| `S02-login.png` | `1280×720` | `48.4` | Same centred `440px` AuthCard hierarchy; Kovanel adds inline password/magic-link toggle + tour/pricing/privacy links |
-| `S11-timeline.png` | `1800×946` | `31.7` | Original shows empty `"Nothing has happened yet"`; Kovanel renders populated audit log table + recent runs |
-| `S03-signup.png` | `1280×720` | `31.0` | Kovanel offers instant passwordless link OR password toggle on one card |
-| `S10-spend.png` | `1800×946` | `30.6` | Original shows `"Add a card"` + `"Unknown"` spend; Kovanel renders live inflows/fees/net cards + ledger + 1-click cancel |
-| `S07-people.png` | `1800×946` | `29.5` | Kovanel pairs the member/cap table with an inline `Invite teammate` panel |
-| `S08-agents.png` | `1800×946` | `27.6` | Kovanel pairs 3 seeded agent cards with custom agent builder, task lanes, and run history table |
-| `S16-workflows.png` | `1800×946` | `27.4` | Kovanel pairs the workflow list with an inline `New workflow` creator |
-| `S05-company-now.png` | `1800×946` | `26.8` | Original shows stuck provisioning banner + 4-step setup checklist; Kovanel shows live KPIs, approval banner, roster, and run timeline |
-| `S15-knowledge-base.png` | `1800×946` | `26.6` | Original shows `"No knowledge base yet"` button; Kovanel shows live searchable SOP cards + inline note form |
-| `S12-approvals.png` | `1800×946` | `25.5` | Kovanel places waiting/decided queues on a 2-column grid beside editable `$5/$20/$50` guardrail controls |
-| `S18-settings.png` | `1800×946` | `24.3` | Kovanel organizes white-label rename, JSON/CSV exports, session revocation, and GDPR delete into a 2×2 card grid |
+## Screens
+- replica/clone-screens/S18-settings.png    24.3
+- replica/clone-screens/S12-approvals.png   25.5
+- replica/clone-screens/S15-knowledge-base.png  26.6
+- replica/clone-screens/S05-company-now.png  26.8
+- replica/clone-screens/S16-workflows.png   27.4
+- replica/clone-screens/S08-agents.png      27.6
+- replica/clone-screens/S07-people.png      29.5
+- replica/clone-screens/S10-spend.png       30.6
+- replica/clone-screens/S03-signup.png      31.0
+- replica/clone-screens/S11-timeline.png    31.7
+- replica/clone-screens/S20-pricing.png     34.8
+- replica/clone-screens/S02-login.png       48.4
 
----
-
-## 3. Behaviour Diff (Flow by Flow)
-
-| Flow | `founderos.sh` does | **Kovanel** (`clone/`) does | Verdict |
-| --- | --- | --- | --- |
-| `F01` Session gate & sign-in | Unauthenticated `/` and `/waitlist` spun on `"Checking your session"` for `20s+` | `GET /api/auth/session` resolves in `<20ms` and routes immediately to `/dashboard` or `/login` | **Keep (faster)** |
-| `F02` Signup -> first agent run | Workspace stuck on `"Setting up your workspace is taking longer than usual"` + requires **`$50/mo` card on file** before any agent can start | Instant SQLite provisioning (`<50ms`), **`$0` Solo plan** starts immediately with 3 seeded agents, dry-run mode, and approval queue | **Keep (major win)** |
-| `F03` Gated route redirect | Redirects to `/login?next=<route>` | Middleware redirects in `<5ms` to `/login?next=<route>` and returns to exact route post-login | **Parity** |
-| `F04` Agent safety & cost caps | Runs over `$5` wait on `/approvals`; outgoing external actions controlled by a separate `/settings` toggle | Default `review` mode pauses outbound actions on `/dashboard` & `/approvals` with 1-click **Approve / Reject**, plus per-agent step budget + `$5/$20/$50` dollar caps | **Keep (safer)** |
-| `F05` Data portability & billing | Spend CSV only; `$50 / $150 / $500` metered plans | Full workspace JSON archive + 6 relational CSV exports (`deals`, `tasks`, `inbox`, `finance`, `knowledge`, `runs`) + flat `$0 / $29 / $79` plans with 1-click cancel | **Keep (fixes top complaints)** |
-
----
-
-## 4. Top Next Enhancements (Post-v1)
-
-1. Complete WebAuthn hardware passkey ceremony (`navigator.credentials.create` / `get`) on top of `operator_identities`.
-2. Add Litestream continuous WAL-to-S3 backup script for single-node Fly/Render deployments.
-3. Add inbound CSV importer on `/deals` and `/tasks` for migrating spreadsheets in one upload.
-4. Upgrade Next.js `14.2.x` to patched Next LTS before exposing self-hosted instances directly on the public internet.
-5. Run interactive human trademark searches for `Kovanel` on USPTO, EUIPO, CIPO, and WIPO before filing.
+## Top five things to build next
+1. DONE — operator lead desk live at /leads (owner-gated), status controls over GET/PATCH.
+2. Real-device passkey E2E once a WebAuthn-capable runner is available (CI cannot emuate platform authenticators).
+3. Like-for-like S20/S21 layout capture (operator decision on framing).
+4. Reviews block from the clone's own reviewer content once collected.
+5. Production cutover (parked on go-ahead: kovanel.com, live keys in host .env.local, AUTO_SEED=false, deploy, docs/PROJECTS.md).

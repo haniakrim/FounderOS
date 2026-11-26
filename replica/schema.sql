@@ -260,3 +260,28 @@ create table webhook_events (
 );
 
 -- boot recovery: runs left 'running' by a crash flip to 'failed' at startup
+
+-- done-for-you intake (recon S20/S21/F07, 2026-11-26) ---------------------------
+-- Public lead capture for the Done for You offer. Prospects submit before
+-- signup, so no owner row. Access: operator-only read; the data layer checks
+-- the session is the company's owner operator for any SELECT or UPDATE.
+create table build_requests (
+  id             text primary key,                       -- uuid
+  name           text not null,
+  email          text not null,                          -- unique while open
+  company_name   text not null,
+  team_size      text not null
+                 check (team_size in ('just_me','2_5','6_15','16_50','50_plus')),
+  note           text not null default '',
+  source         text not null default 'dfy_form',
+  created_at     integer not null default (unixepoch()),
+  status         text not null default 'new'
+                 check (status in ('new','replied','booked','won','archived')),
+  updated_at     integer not null default (unixepoch())
+);
+create index idx_build_requests_status on build_requests (status, created_at);
+-- one open request per email: dup submissions bounce at the DB; repeat
+-- prospects allowed once an older request reaches won/archived
+create unique index idx_build_requests_open_email
+  on build_requests (lower(email))
+  where status in ('new','replied','booked');

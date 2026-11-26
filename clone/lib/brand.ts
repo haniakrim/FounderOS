@@ -1,10 +1,10 @@
 export const BRAND = {
-  name: "Kovanel",
-  tagline: "Draft-first agents, hard budget caps, and one calm workspace for small companies.",
+  name: "Match & Co.",
+  tagline: "Your AI Workforce. On Demand.",
   shortPitch:
-    "Run your client pipeline, unified inbox, tasks, finance, and human-approved agents from one calm workspace.",
-  themeStorageKey: "kovanel.theme",
-  supportEmail: "support@kovanel.com",
-  legalEntity: "Kovanel",
-  domain: "kovanel.com",
+    "Bots That Work. Match & Co. puts an on-demand AI workforce — inbox, pipeline, tasks, finance — in one workspace.",
+  themeStorageKey: "matchco.theme",
+  supportEmail: "support@matchco.example",
+  legalEntity: "Match & Co.",
+  domain: "matchco.example",
 } as const;

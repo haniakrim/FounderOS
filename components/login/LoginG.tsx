@@ -25,12 +25,12 @@ function Frame({ brandName, mark, children }: { brandName: string; mark: string;
   );
 }
 
-export function LoginFormG({ brandName, mark }: { brandName: string; mark: string }) {
+export function LoginFormG({ brandName, mark, tagline }: { brandName: string; mark: string; tagline?: string }) {
   const { password, setPassword, error, busy, submit } = useLogin();
   return (
     <Frame brandName={brandName} mark={mark}>
       <h1 className="kg-login-title">Sign in</h1>
-      <p className="kg-cap">Operator console · sign in to continue</p>
+      <p className="kg-cap">{tagline ?? 'Operator console · sign in to continue'}</p>
       <form onSubmit={submit} className="kg-login-form">
         <GField label="Operator password" htmlFor="login-password" error={error ?? undefined}>
           <GInput

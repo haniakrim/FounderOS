@@ -36,7 +36,7 @@ describe('AppearancePicker (AC00.5, AC00.21)', () => {
     const colour = group(html, 'appset-colour-label');
     const mode = group(html, 'Mode');
     expect(style.found && colour.found && mode.found).toBe(true);
-    expect(colour.radios).toEqual(['Ice', 'Lime', 'Ember', 'Mint']);
+    expect(colour.radios).toEqual(['Orchid', 'Lime', 'Ember', 'Mint']);
     expect(colour.checked).toEqual(['Ember']);
     expect(mode.radios).toEqual(['Dark', 'Light', 'System']);
     expect(mode.checked).toEqual(['System']);

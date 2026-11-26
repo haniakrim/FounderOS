@@ -44,3 +44,14 @@ public/content-media/ad-engine/
 
 # Everything under data/ is per-machine state; none of it is ever tracked.
 /data/
+
+# unlazy gate ledgers and orchestration state (local only)
+.unlazy/
+.unlazy-hook-state.json
+
+# local tooling state, never published
+.base-ast/
+.claude/tdd-guard/
+
+# Cutover handoff form (operator fills live keys; never committed)
+.env.cutover
