@@ -24,7 +24,9 @@ function ensureOperator(passwordHash: string | null = null): string {
     passwordHash ? "realpassword1" : undefined,
   );
   if (passwordHash === null) {
-    getDb().prepare(`update operators set password_hash = null where id = ?`).run(op.id);
+    getDb()
+      .prepare(`update operators set password_hash = null where id = ?`)
+      .run(op.id);
   }
   return op.id;
 }
@@ -50,14 +52,20 @@ describe("passkey store", () => {
     resetPasskeyForTests();
   });
 
-  it("stores and lists a passkey with its label and backup state", () => {
+  it("stores and lists a passkey with its label, backup state, and register time", () => {
     const opA = ensureOperator();
-    upsertPasskeyIdentity(opA, fixture());
+    const registeredAt = 1_700_000_000_000;
+    upsertPasskeyIdentity(
+      opA,
+      fixture({ createdAt: registeredAt, label: "Laptop" }),
+    );
     const items = listPasskeys(opA);
     expect(items).toHaveLength(1);
     expect(items[0].id).toBe("cred_A");
-    expect(items[0].label).toBe("Test passkey");
+    expect(items[0].label).toBe("Laptop");
     expect(items[0].backedUp).toBe(true);
+    // regression: createdAt comes from the credential JSON, never a db column
+    expect(items[0].createdAt).toBe(registeredAt);
   });
 
   it("round-trips the credential through getPasskeyByCredentialId", () => {
@@ -90,12 +98,16 @@ describe("passkey store", () => {
   it("delete rules allow a delete only when another way in survives", () => {
     const opF = ensureOperator("realpassword1");
     upsertPasskeyIdentity(opF, fixture({ credentialId: "cred_E" }));
-    getDb().prepare(`update operators set password_hash = null where id = ?`).run(opF);
+    getDb()
+      .prepare(`update operators set password_hash = null where id = ?`)
+      .run(opF);
     expect(credentialDeleteRules(opF, "cred_E")).toEqual({
       hasOtherPasskey: false,
       hasPassword: false,
     });
-    getDb().prepare(`update operators set password_hash = 'x' where id = ?`).run(opF);
+    getDb()
+      .prepare(`update operators set password_hash = 'x' where id = ?`)
+      .run(opF);
     expect(credentialDeleteRules(opF, "cred_E").hasPassword).toBe(true);
   });
 });
