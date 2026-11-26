@@ -84,21 +84,24 @@ export function listPasskeys(operatorId: string): PasskeySummary[] {
     .all(operatorId) as Array<{
     externalUid: string;
     credential: string | null;
-    createdAt: number;
   }>;
   return rows.map((row) => {
     let label = "Passkey";
     let backedUp = false;
+    let createdAt = 0;
     try {
       const info = JSON.parse(
         row.credential ?? "{}",
       ) as Partial<PasskeyCredential>;
       if (typeof info.label === "string" && info.label) label = info.label;
       if (typeof info.backedUp === "boolean") backedUp = info.backedUp;
+      // operator_identities has no created_at column; the credential JSON is
+      // the only stored record of when the passkey was registered.
+      if (typeof info.createdAt === "number") createdAt = info.createdAt;
     } catch {
       // unparsable credential JSON lists with defaults
     }
-    return { id: row.externalUid, label, createdAt: row.createdAt, backedUp };
+    return { id: row.externalUid, label, createdAt, backedUp };
   });
 }
 
