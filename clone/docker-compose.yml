@@ -1,6 +1,9 @@
 services:
   app:
-    build: .
+    # Context is the repo root: globals.css imports ../replica/design (see Dockerfile).
+    build:
+      context: ..
+      dockerfile: clone/Dockerfile
     image: matchco-workspace
     container_name: matchco-workspace
     ports:
