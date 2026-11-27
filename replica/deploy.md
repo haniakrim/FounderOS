@@ -2,6 +2,49 @@
 
 Date: `2026-11-19` · re-verified `2026-11-26`  App root: `clone/`  Go from user: **not yet** *(awaiting operator go-ahead per `/replica-deploy` & `AGENTS.md`)*
 
+## 2026-11-28 preflight re-run
+
+Every automated check was re-run against the current `main` (`9c3b1bb`). All pass. Deploy is still waiting on the operator's go.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Production build | `npm --prefix ./clone run build` | exit 0, standalone assets copied |
+| E2E + axe | `npx playwright test` (prod build served on `127.0.0.1:4110`) | 4 passed / 4 |
+| Unit / isolation | `npm --prefix ./clone test` | 16 passed / 16 (3 files) |
+| Parity | `parity.py replica/features.csv` | 97.7, must-haves 20 of 20, exit 0 |
+| Rebrand sweep | `sweep.py clone --config replica/brand.json` | Clean, exit 0 |
+| Store listing | `listing.py replica/launch/listing.json` | 0 errors, 0 warnings, exit 0 |
+| Open S1/S2 bugs | `replica/bugs.md` | none open |
+
+Note: the Playwright config has no `webServer`, so the suite needs the app already running on port 4110 (for example `PORT=4110 HOSTNAME=127.0.0.1 node .next/standalone/server.js`). Without it, all 4 tests fail with `ERR_CONNECTION_REFUSED`.
+
+
+### Docker / Coolify cutover (2026-11-28)
+
+Image verified locally: `docker build -f clone/Dockerfile -t matchco-workspace .` from the repo root exits 0. The container serves `/welcome` 200, `/login` 200, `/pricing` 200, `/dashboard` 307 (gated). Fixed `clone/docker-compose.yml`: `build: .` pointed at `clone/`, which fails (`"/replica": not found`); the context is now `..` with `dockerfile: clone/Dockerfile`. `docker compose build` exits 0.
+
+**Blocker: repository.** `origin` is `github.com/Bennettxai/FounderOS`, the original app's repository. Do not push the Kovanel clone there. Create a private repository you own, then run `git remote add kovanel <url>` and `git push kovanel main`.
+
+**Coolify steps (operator, in the Coolify dashboard; field names may differ by Coolify version):**
+1. New Resource -> your private repository -> branch `main` -> build pack **Dockerfile**.
+2. Base directory `/`, Dockerfile location `/clone/Dockerfile`. The build needs the repository root because `globals.css` imports `../replica/design`.
+3. Exposed port `3000`.
+4. Persistent storage: mount a volume at `/data`. The SQLite database is `/data/workspace.db`, and migrations apply on boot.
+5. Environment variables (live values only here, never committed): `AUTO_SEED=false`, `RESEND_API_KEY`, `EMAIL_FROM`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `PASSKEY_RP_ID=kovanel.com`, `PASSKEY_ORIGINS=https://kovanel.com`, plus the rest of `clone/.env.example`.
+6. Domain `https://kovanel.com`. Coolify issues the HTTPS certificate once DNS resolves.
+7. Turn on scheduled backups of the `/data` volume.
+
+**DNS (at your registrar):**
+
+| Type | Name | Value |
+| --- | --- | --- |
+| A | `@` | your Coolify server's public IPv4 |
+| CNAME | `www` | `kovanel.com` (redirect `www` to the apex in Coolify) |
+| TXT | `@` | SPF from your email provider (Resend) |
+| CNAME/TXT | per provider | DKIM records from Resend |
+| TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:dmarc@kovanel.com` (tighten to `quarantine` once reports are clean) |
+
+**After the first deploy:** add the Stripe live webhook `https://kovanel.com/api/webhooks/stripe` and the Google OAuth redirect URIs for `https://kovanel.com`. Make one real purchase and refund it. Add an uptime check on `/welcome` and `/login`. Run signup on a phone.
 ## 2026-11-26 re-verification (full local pass)
 
 - `npm --prefix ./clone run typecheck` -> exit `0`
